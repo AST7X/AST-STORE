@@ -6,7 +6,7 @@
 
   /* ---------- 1. Animations 3D sur tout le site ---------- */
   function scan3d(root) {
-    (root || document).querySelectorAll(".pc:not(.t3),.tl:not(.t3),.ban:not(.t3),.pkc:not(.t3)").forEach(function (el) {
+    (root || document).querySelectorAll(".tl:not(.t3),.ban:not(.t3)").forEach(function (el) {
       el.classList.add("t3");
     });
     (root || document).querySelectorAll(".ttl:not(.f3),h2.s:not(.f3)").forEach(function (el) {
@@ -96,11 +96,11 @@
   }
 
   function watch() {
-    scan3d(); ring3d(); cover(); cdFlip();
+    scan3d(); ring3d(); cdFlip();
     var t = 0;
     new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = 0; scan3d(); ring3d(); cover(); }, 60);
+      t = setTimeout(function () { t = 0; scan3d(); ring3d(); }, 60);
     }).observe(document.body, { childList: true, subtree: true });
     // petit effet "flip" sur le compteur du panier
     var cnt = document.getElementById("cnt");
@@ -201,14 +201,16 @@
   /* caméra par étape */
   var step = -1, prog = 0;
   function applyCam() {
-    var s = STEPS[step], c = s.cam, frac = prog * N - step;
-    var ry = c.ry + (RM ? 0 : (frac - 0.5) * 10);
-    var tx = -(c.f[0] - 50) * c.s, ty = -(c.f[1] - 50) * c.s;
-    cam.style.transform = "translate(" + tx.toFixed(2) + "%," + ty.toFixed(2) + "%) scale(" + c.s + ") rotateY(" + ry.toFixed(2) + "deg) rotateX(" + c.rx + "deg)";
+    var s = STEPS[step], c = s.cam, frac = prog * N - step, mob = innerWidth < 820;
+    var ry = c.ry + (RM ? 0 : (frac - 0.5) * 10), sc = mob ? Math.min(c.s, 1.2) : c.s, k = mob ? 0.55 : 1;
+    var tx = -(c.f[0] - 50) * sc * k, ty = -(c.f[1] - 50) * sc * k;
+    cam.style.transform = "translate(" + tx.toFixed(2) + "%," + ty.toFixed(2) + "%) scale(" + sc + ")" + (mob ? "" : " rotateY(" + ry.toFixed(2) + "deg) rotateX(" + c.rx + "deg)");
     big.style.transform = "translateX(" + (-prog * 18).toFixed(2) + "vw)";
   }
   function readScroll() {
     var r = H.getBoundingClientRect();
+    var st = r.top > 0 ? "pre" : (r.bottom <= innerHeight ? "post" : "pin");
+    if (st !== H.dataset.st) { H.dataset.st = st; H.classList.toggle("pin", st === "pin"); H.classList.toggle("post", st === "post"); }
     prog = Math.min(1, Math.max(0, -r.top / total()));
     var s = Math.min(N - 1, Math.floor(prog * N));
     bar.style.transform = "scaleX(" + prog.toFixed(4) + ")";
@@ -242,7 +244,8 @@
       var r = stage.getBoundingClientRect();
       tx0 = ((e.clientX - r.left) / r.width - 0.5) * 16; ty0 = -((e.clientY - r.top) / r.height - 0.5) * 12; setTilt();
     }, { passive: true });
-    stage.addEventListener("pointerdown", function (e) { dragX = e.clientX; vx = 0; tilt.style.transition = "none"; });
+    stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; dragX = e.clientX; vx = 0; tilt.style.transition = "none"; });
+    addEventListener("pointercancel", function () { dragX = null; spin = 0; tilt.style.transition = ""; setTilt(); });
     addEventListener("pointerup", function () {
       if (dragX == null) return; dragX = null; tilt.style.transition = "";
       if (Math.abs(vx) > 6 || Math.abs(spin) > 30) setColor((ci + (vx < 0 ? COLS.length - 1 : 1)) % COLS.length);

@@ -2,7 +2,9 @@ html,body{overflow-x:clip!important}
 .w{overflow-x:visible!important}
 /* ===== Intro 3D Attack Shark X3 (photos réelles) ===== */
 .x3h{position:relative;height:calc(100svh + 6 * 70svh);width:100vw;margin:0 0 0 calc(50% - 50vw);background:radial-gradient(90% 70% at 68% 42%,#fffdf8 0%,#efebe2 45%,#d9d4c8 100%);color:#1a1a17;overflow-x:clip}
-.x3s{position:sticky;top:0;height:100svh;overflow:hidden}
+.x3s{position:absolute;top:0;left:0;right:0;height:100svh;overflow:hidden;z-index:1}
+.x3h.pin .x3s{position:fixed}
+.x3h.post .x3s{top:auto;bottom:0}
 .x3s::before{content:"";position:absolute;left:-50%;right:-50%;bottom:-10%;height:62%;background:linear-gradient(#b8952a26 1px,transparent 1px) 0 0/100% 54px,linear-gradient(90deg,#b8952a26 1px,transparent 1px) 0 0/54px 100%;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%);pointer-events:none;animation:x3grid 8s linear infinite}
 @keyframes x3grid{to{background-position:0 54px,0 0}}
 .x3big{position:absolute;right:-2vw;top:50%;translate:0 -50%;font:italic 900 min(34vw,420px)/.8 "Arial Narrow",Impact,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.5px #c9a22740;letter-spacing:-.04em;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -69,6 +71,12 @@ html,body{overflow-x:clip!important}
 @keyframes x3wh{60%{transform:translateY(9px);opacity:0}}
 .x3bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#c9a227,#f0d27a);transform-origin:0 50%;transform:scaleX(0);z-index:4}
 @media (max-width:820px){
+.x3h{height:calc(100svh + 6 * 55svh)}
+.x3cam,.x3m,.x3t{transform-style:flat}
+.x3im.out{transform:scale(.8);opacity:0;filter:none}
+.x3im.in0{transform:scale(1.12);opacity:0}
+.x3im{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.x3stage{touch-action:auto;cursor:default}
 .x3stage{left:50%;top:25svh;width:88vw}
 .x3big{top:30%;font-size:58vw;right:-6vw}
 .x3txt{left:12px;right:12px;width:auto;top:47svh;bottom:auto;translate:none;height:auto}
@@ -79,6 +87,20 @@ html,body{overflow-x:clip!important}
 .x3dots{right:8px;top:25svh}
 .x3hint{display:none}
 .x3l{font-size:.72rem;padding:6px 9px}
+}
+@media (max-width:820px) and (max-height:700px){
+.x3stage{top:21svh;width:78vw}
+.x3dots{top:21svh}
+.x3txt{top:39svh}
+.x3p{padding:12px 14px}
+.x3p h2{font-size:1.5rem;margin-bottom:8px}
+.x3p p{font-size:.85rem}
+.x3n{margin-bottom:8px}
+.x3sw{margin:10px 0 4px}.x3sw button{width:28px;height:28px}
+.x3pr{font-size:1.2rem;margin:4px 0 10px}
+.x3cta .btn{padding:10px 14px;font-size:.85rem}
+.x3st b{font-size:1.2rem}.x3st div{padding:8px 6px}
+.x3p ul{margin-top:8px}
 }
 /* ===== Animations 3D du site ===== */
 .lg,.car,#bans,#cats,#res,#gc,#hype{perspective:1100px}
@@ -119,7 +141,8 @@ html,body{overflow-x:clip!important}
 .btn:hover{transform:perspective(300px) translateZ(8px) rotateX(8deg);box-shadow:0 10px 18px #0000002a}
 .btn:active{transform:perspective(300px) translateZ(-6px) rotateX(-6deg);box-shadow:none}
 .pc .pi img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pc:hover .pi img{transform:scale(1.08) rotate(-3deg)}
+.pc:hover .pi img{transform:scale(1.06)}
+.pc.rv{rotate:none!important}
 .car:not(.wrap) .pc{transition:rotate .25s ease-out,scale .25s ease-out,box-shadow .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .tli{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .tl:hover .tli{transform:perspective(300px) translateZ(30px) rotateY(-18deg) rotateX(8deg)}
