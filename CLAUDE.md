@@ -18,3 +18,6 @@ Langue du site et des échanges : **français**.
 - Garder le site léger sur mobile (la majorité des clients) et tester en 390 px de large.
 - Respecter `prefers-reduced-motion` pour toute nouvelle animation.
 - Tester en local : `python3 -m http.server` puis ouvrir http://localhost:8000.
+
+## Mise en ligne
+- Après chaque modification de `css/x3.css` ou `js/x3.js`, changer le `?v=` dans `index.html` pour que les téléphones chargent la nouvelle version (GitHub Pages garde les fichiers en cache 10 min).
