@@ -112,7 +112,7 @@ html,body{overflow-x:clip!important}
 .t3.tilt::after{opacity:1}
 .pc.t3.tilt{box-shadow:0 24px 40px #0003}
 .f3{opacity:0;transform:perspective(600px) rotateX(-75deg);transform-origin:50% 0;transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.f3.in{opacity:1;transform:none}
+.f3.xin{opacity:1;transform:none}
 .ban .big{animation:bn3 6s ease-in-out infinite;transform-style:preserve-3d}
 @keyframes bn3{0%,100%{transform:perspective(400px) rotateY(-22deg) rotateX(8deg) translateY(0)}50%{transform:perspective(400px) rotateY(22deg) rotateX(-6deg) translateY(-8px)}}
 #dov.on #dbox{animation:pop3d .6s cubic-bezier(.2,.8,.2,1)}
@@ -231,7 +231,7 @@ html,body{overflow-x:clip!important}
 /* ===== Titres : soulignement doré ===== */
 .ttl.f3{position:relative}
 .ttl.f3::after{content:"";display:block;height:4px;width:64px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,#c9a227,#f0d27a);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s .3s cubic-bezier(.2,.8,.2,1)}
-.ttl.f3.in::after{transform:scaleX(1)}
+.ttl.f3.xin::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.adv .tr,#why .lg.l3 .tli{animation:none}}
 .lg.l5 .tl.rv,#why .tl.rv{rotate:none!important}
 /* ===== Téléphone : intro stable, sans toucher, comme une vidéo ===== */
@@ -247,3 +247,40 @@ html,body{overflow-x:clip!important}
 .x3stage{pointer-events:none}
 }
 @keyframes kb{from{transform:scale(.95)}to{transform:scale(1.05)}}
+/* ===== Animations raffinées (style Apple) : fondus, flou, mouvements courts ===== */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+/* on retire les effets 3D saccadés */
+.rv,.rv.l,.rv.r,.rv:nth-child(odd),.rv:nth-child(even),.tl.rv,.tl.rv.r,.pc.rv{rotate:none!important;translate:0 22px;opacity:0;filter:blur(6px);transition:opacity .9s var(--ease),translate 1s var(--ease),filter .9s var(--ease)!important}
+.rv.vis,.car .pc.rv.vis,.tl.rv.vis{translate:0 0;opacity:1;filter:none}
+.f3{transform:none;opacity:1;clip-path:inset(0 0 100% 0);translate:0 18px;transition:clip-path 1s var(--ease),translate 1s var(--ease)}
+.f3.xin{clip-path:inset(0 0 -20% 0);translate:0 0}
+.logo .mk{animation:none}
+.ban .big{animation:bnf 6s ease-in-out infinite}
+@keyframes bnf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ban h3,.ban p{transform:none}
+.qb:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0000001a}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #00000024}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.tl:hover .tli{transform:none}
+#dov.on #dbox,#pov.on .ps,#pov.on>div{animation:sheet .55s var(--ease)}
+@keyframes sheet{from{opacity:0;transform:translateY(28px) scale(.98)}}
+.cdn b.fl{animation:cdfade .45s var(--ease)}
+@keyframes cdfade{from{opacity:0;transform:translateY(-40%)}}
+.flip3{animation:cdfade .45s var(--ease)}
+/* apparitions en cascade */
+.xrv{opacity:0;translate:0 26px;filter:blur(8px);transition:opacity 1s var(--ease) var(--d,0ms),translate 1.1s var(--ease) var(--d,0ms),filter 1s var(--ease) var(--d,0ms)}
+.xrv.xin{opacity:1;translate:0 0;filter:none}
+.lg.l5 .tl.xrv{transition:opacity 1s var(--ease) var(--d,0ms),translate 1.1s var(--ease) var(--d,0ms),filter 1s var(--ease) var(--d,0ms),border-color .3s}
+.lg.l5 .tl .tli{transition:transform 1.2s var(--ease)}
+.lg.l5 .tl:hover .tli{transform:scale(1.05)}
+.lg.l5 .tl:hover{border-color:#c9a22766}
+/* composition sobre à la place de la vitrine qui tournait */
+.hero2 .pxs.sb{position:relative;height:clamp(240px,62vw,420px)!important;overflow:visible!important;perspective:none}
+.sb .sbg{position:absolute;left:50%;top:52%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#fffdf6 0%,#f0ebdf 55%,transparent 72%)}
+.sb img{position:absolute;display:block;height:auto;filter:drop-shadow(0 28px 24px #0000002e);transition:transform 1.6s var(--ease) .15s,opacity 1.2s var(--ease) .15s}
+.sb .sb1{width:58%;left:6%;top:8%;opacity:0;transform:translate(-30px,10px) scale(.94)}
+.sb .sb2{width:72%;right:0;bottom:6%;opacity:0;transform:translate(30px,20px) scale(.96)}
+.sb.xin .sb1{opacity:.95;transform:none}
+.sb.xin .sb2{opacity:1;transform:none;transition-delay:.35s}
+.sb.xrv{filter:none;translate:none}
+@media (prefers-reduced-motion:reduce){.xrv,.rv,.f3,.sb img{opacity:1!important;translate:none!important;filter:none!important;clip-path:none!important;transform:none!important}.ban .big{animation:none}}

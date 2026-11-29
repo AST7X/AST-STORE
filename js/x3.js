@@ -6,17 +6,17 @@
 
   /* ---------- 1. Animations 3D sur tout le site ---------- */
   function scan3d(root) {
-    (root || document).querySelectorAll("#why .tl:not(.t3),.ban:not(.t3)").forEach(function (el) {
+    (root || document).querySelectorAll(".t3-none").forEach(function (el) {
       el.classList.add("t3");
     });
     (root || document).querySelectorAll(".ttl:not(.f3),h2.s:not(.f3)").forEach(function (el) {
       if (el.closest(".x3h")) return;
       el.classList.add("f3");
-      if (fO) fO.observe(el); else el.classList.add("in");
+      if (fO) fO.observe(el); else el.classList.add("xin");
     });
   }
   var fO = window.IntersectionObserver ? new IntersectionObserver(function (es) {
-    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); fO.unobserve(en.target); } });
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("xin"); fO.unobserve(en.target); } });
   }, { threshold: 0.2 }) : null;
 
   if (FINE && !RM) {
@@ -88,6 +88,19 @@
     var t = e.target.closest && e.target.closest(".lg.l5 .tl"); if (!t) return;
     var r = t.getBoundingClientRect(); t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
+
+  /* ---------- 1d. Apparitions en cascade (style Apple) ---------- */
+  var rO = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("xin"); rO.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
+  function reveal() {
+    document.querySelectorAll(".lg.l5 .tl:not(.xrv),#why .tl:not(.xrv),.ban:not(.xrv),.sb:not(.xrv),.hero2 .hl:not(.xrv),.hero2 .hs:not(.xrv),.hero2 .hc:not(.xrv),.adv:not(.xrv),.cd:not(.xrv)").forEach(function (el) {
+      el.classList.add("xrv");
+      var sib = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--d", Math.min(sib, 6) * 90 + "ms");
+      if (rO) rO.observe(el); else el.classList.add("xin");
+    });
+  }
   function cover() {
     if (RM) return;
     document.querySelectorAll(".car:not(.wrap):not([data-cf])").forEach(function (c) {
@@ -118,11 +131,11 @@
   }
 
   function watch() {
-    scan3d(); ring3d(); cdFlip(); extras();
+    scan3d(); cdFlip(); extras(); reveal();
     var t = 0;
     new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = 0; scan3d(); ring3d(); }, 60);
+      t = setTimeout(function () { t = 0; scan3d(); reveal(); }, 60);
     }).observe(document.body, { childList: true, subtree: true });
     // petit effet "flip" sur le compteur du panier
     var cnt = document.getElementById("cnt");
