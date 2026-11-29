@@ -1,0 +1,78 @@
+html,body{overflow-x:clip!important}
+.w{overflow-x:visible!important}
+/* ===== Intro 3D Attack Shark X3 ===== */
+.x3h{position:relative;height:calc(100svh + 6 * 72svh);width:100vw;margin:0 0 0 calc(50% - 50vw);background:radial-gradient(120% 80% at 70% 30%,#2a2210 0%,#121110 45%,#070707 100%);color:#f4f1e8;overflow-x:clip}
+.x3s{position:sticky;top:0;height:100svh;overflow:hidden}
+.x3s canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.x3s canvas:active{cursor:grabbing}
+.x3s::before{content:"";position:absolute;inset:0;background:linear-gradient(#c9a22712 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#c9a22712 1px,transparent 1px) 0 0/56px 100%;transform:perspective(500px) rotateX(62deg) translateY(36%) scale(2.2);transform-origin:50% 100%;mask:linear-gradient(transparent,#000 70%);-webkit-mask:linear-gradient(transparent,#000 70%);pointer-events:none;animation:x3grid 9s linear infinite}
+@keyframes x3grid{to{background-position:0 56px,0 0}}
+.x3fb{position:absolute;right:6%;top:50%;width:min(46vw,440px);translate:0 -50%;display:none;filter:drop-shadow(0 30px 40px #0009);animation:x3flt 5s ease-in-out infinite}
+.x3h.nogl .x3fb{display:block}.x3h.nogl canvas{display:none}
+@keyframes x3flt{50%{transform:translateY(-14px) rotate(-4deg)}}
+.x3top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,calc(50vw - 500px));z-index:3;pointer-events:none}
+.x3tag{font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c9a227;border:1px solid #c9a22766;border-radius:99px;padding:8px 12px;background:#0006;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.x3skip{pointer-events:auto;border:0;background:#ffffff14;color:#f4f1e8;border-radius:99px;padding:9px 14px;font:600 .8rem system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.x3skip:hover{background:#ffffff26}
+.x3txt{position:absolute;z-index:2;left:max(16px,calc(50vw - 500px));top:50%;translate:0 -50%;width:min(40vw,400px);pointer-events:none}
+.x3p{position:absolute;left:0;top:50%;width:100%;opacity:0;transform:perspective(700px) translateY(-30%) rotateX(-40deg) translateZ(-60px);transform-origin:50% 100%;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.x3p.on{opacity:1;transform:perspective(700px) translateY(-50%);pointer-events:auto}
+.x3p.gone{transform:perspective(700px) translateY(-70%) rotateX(40deg) translateZ(-60px)}
+.x3n{font:700 .74rem/1 system-ui,sans-serif;letter-spacing:.2em;color:#c9a227;text-transform:uppercase;margin:0 0 12px}
+.x3p h2{margin:0 0 12px;font:italic 900 clamp(2rem,5vw,3.6rem)/.95 "Arial Narrow",Impact,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em;background:linear-gradient(100deg,#fff 30%,#f0d27a 60%,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.x3p p{margin:0;font-size:1.02rem;line-height:1.5;color:#d9d4c6}
+.x3p ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.x3p li{font:600 .8rem system-ui,sans-serif;padding:7px 11px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff1f}
+.x3sw{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+.x3sw button{width:34px;height:34px;border-radius:50%;border:2px solid #0b0b0b;box-shadow:0 0 0 1px #ffffff40;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.x3sw button.on{box-shadow:0 0 0 2px #f0d27a;transform:scale(1.12)}
+.x3cn{font-size:.85rem;color:#bdb7a8}
+.x3pr{font:800 1.5rem system-ui,sans-serif;margin:8px 0 14px;color:#fff}
+.x3cta{display:flex;gap:10px;flex-wrap:wrap}
+.x3cta .btn{padding:13px 18px;background:linear-gradient(135deg,#f0d27a,#c9a227)!important;color:#1a1300!important;border:0;font-family:system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.x3cta .btn.gh{background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff40}
+.x3lab{position:absolute;inset:0;pointer-events:none;z-index:2}
+.x3lab svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.x3lab line{stroke:#f0d27a;stroke-width:1.4;stroke-dasharray:4 4}
+.x3lab circle{fill:#f0d27a}
+.x3lab .rg{fill:none;stroke:#f0d27a;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:x3ring 1.6s ease-out infinite}
+@keyframes x3ring{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.x3l{position:absolute;left:0;top:0;translate:-50% -50%;white-space:nowrap;font:700 .8rem system-ui,sans-serif;color:#0b0b0b;background:linear-gradient(135deg,#f0d27a,#c9a227);padding:7px 11px;border-radius:10px;box-shadow:0 8px 20px #0007;opacity:0;transition:opacity .35s}
+.x3l.on{opacity:1}
+.x3l small{display:block;font-weight:600;font-size:.68rem;opacity:.75}
+.x3dots{position:absolute;right:max(14px,calc(50vw - 520px));top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:10px;z-index:3}
+.x3dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:#ffffff40;cursor:pointer;transition:height .3s,background .3s}
+.x3dots button.on{height:28px;background:#c9a227}
+.x3hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:3;font:600 .75rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#bdb7a8;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s;pointer-events:none}
+.x3hint i{width:22px;height:34px;border:2px solid #bdb7a8;border-radius:12px;position:relative}
+.x3hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#f0d27a;animation:x3wh 1.4s ease-in-out infinite}
+@keyframes x3wh{60%{transform:translateY(9px);opacity:0}}
+.x3bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#c9a227,#f0d27a);transform-origin:0 50%;transform:scaleX(0);z-index:3}
+@media (max-width:820px){
+.x3txt{left:12px;right:12px;width:auto;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));translate:none;height:44%}.x3tag{display:none}.x3top{justify-content:flex-end}
+.x3p{top:auto;bottom:0;transform:perspective(700px) translateY(20%) rotateX(-40deg);background:#0b0b0bcc;border:1px solid #ffffff1a;border-radius:20px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.x3p.on{transform:none}.x3p.gone{transform:perspective(700px) translateY(-14%) rotateX(30deg)}
+.x3p h2{font-size:1.9rem}.x3p p{font-size:.92rem}
+.x3dots{right:8px;top:38%}
+.x3hint{display:none}
+.x3fb{left:50%;right:auto;top:30%;translate:-50% -50%;width:68vw}
+}
+/* ===== Animations 3D du site ===== */
+.lg,.car,#bans,#cats,#res,#gc,#hype{perspective:1100px}
+.rv{rotate:x 24deg;transform-origin:50% 100%;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.7,.2,1),rotate .9s cubic-bezier(.2,.7,.2,1)}
+.rv.vis,.car .pc.rv.vis{rotate:none}
+.t3{position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform}
+.t3.tilt{transition:transform .08s linear,box-shadow .3s}
+.t3::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff55,transparent 55%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;z-index:1}
+.t3.tilt::after{opacity:1}
+.pc.t3.tilt{box-shadow:0 24px 40px #0003}
+.f3{opacity:0;transform:perspective(600px) rotateX(-75deg);transform-origin:50% 0;transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.f3.in{opacity:1;transform:none}
+.ban .big{animation:bn3 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes bn3{0%,100%{transform:perspective(400px) rotateY(-22deg) rotateX(8deg) translateY(0)}50%{transform:perspective(400px) rotateY(22deg) rotateX(-6deg) translateY(-8px)}}
+#dov.on #dbox{animation:pop3d .6s cubic-bezier(.2,.8,.2,1)}
+#pov.on .ps,#pov.on>div{animation:pop3d .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop3d{from{opacity:0;transform:perspective(900px) rotateX(22deg) translateY(50px) scale(.95)}}
+.flip3{animation:flip3 .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip3{from{transform:perspective(500px) rotateY(180deg)}}
+@media (prefers-reduced-motion:reduce){.rv{rotate:none!important}.f3{opacity:1;transform:none}.ban .big,.x3s::before,.x3fb{animation:none}.t3{transform:none!important}}
