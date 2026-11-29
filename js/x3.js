@@ -6,7 +6,7 @@
 
   /* ---------- 1. Animations 3D sur tout le site ---------- */
   function scan3d(root) {
-    (root || document).querySelectorAll(".tl:not(.t3),.ban:not(.t3)").forEach(function (el) {
+    (root || document).querySelectorAll("#why .tl:not(.t3),.ban:not(.t3)").forEach(function (el) {
       el.classList.add("t3");
     });
     (root || document).querySelectorAll(".ttl:not(.f3),h2.s:not(.f3)").forEach(function (el) {
@@ -66,6 +66,28 @@
     }
     requestAnimationFrame(fr);
   }
+
+  /* ---------- 1c. Barre de progression, bandeau avantages, lumière sur les catégories ---------- */
+  function extras() {
+    if (!document.querySelector(".pgbar")) {
+      var pg = document.createElement("div"); pg.className = "pgbar"; document.body.appendChild(pg);
+      var pr0 = 0;
+      addEventListener("scroll", function () { if (pr0) return; pr0 = requestAnimationFrame(function () { pr0 = 0; var h = document.documentElement.scrollHeight - innerHeight; pg.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0).toFixed(4) + ")"; }); }, { passive: true });
+    }
+    var land = document.getElementById("land");
+    if (land && !document.querySelector(".adv")) {
+      var fr = "75 000 FCFA"; try { if (window.f && window.FREE) fr = f(FREE); } catch (e) {}
+      var it = ["🚚 Livraison offerte dès " + fr, "🧡 Paiement Orange Money", "💬 Commande sur WhatsApp", "🎁 Cartes cadeaux : code envoyé par WhatsApp", "⭐ Packs setup complets", "📍 Livraison partout au Mali"];
+      var h = it.map(function (x) { return "<span>" + x + "</span>"; }).join("");
+      var d = document.createElement("div"); d.className = "adv"; d.setAttribute("aria-label", "Nos avantages");
+      d.innerHTML = '<div class="tr">' + h + h + "</div>";
+      land.parentNode.insertBefore(d, land);
+    }
+  }
+  document.addEventListener("pointermove", function (e) {
+    var t = e.target.closest && e.target.closest(".lg.l5 .tl"); if (!t) return;
+    var r = t.getBoundingClientRect(); t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
   function cover() {
     if (RM) return;
     document.querySelectorAll(".car:not(.wrap):not([data-cf])").forEach(function (c) {
@@ -96,7 +118,7 @@
   }
 
   function watch() {
-    scan3d(); ring3d(); cdFlip();
+    scan3d(); ring3d(); cdFlip(); extras();
     var t = 0;
     new MutationObserver(function () {
       if (t) return;
@@ -122,7 +144,7 @@
     USB: ["Port USB-C", "Charge et mode filaire"], DG: ["Dongle 2.4G", "Sans fil sans latence"]
   };
   var STEPS = [
-    { t: "Attack Shark <b>X3</b>", n: "Nouveau chez AST Gaming", s: "La souris sans fil ultra-légère. Fais défiler pour la découvrir sous tous les angles.", li: ["49 g", "26 000 DPI", "Tri-mode"], a: [], cam: { f: [50, 50], s: 1, ry: -10, rx: 6 }, auto: 1 },
+    { t: "Attack Shark <b>X3</b>", n: "Nouveau chez AST Gaming", s: "La souris sans fil ultra-légère, présentée sous tous les angles.", li: ["49 g", "26 000 DPI", "Tri-mode"], a: [], cam: { f: [50, 50], s: 1, ry: -10, rx: 6 }, auto: 1 },
     { t: "Clic gauche et <b>clic droit</b>", n: "01 · Les clics", s: "Deux grands boutons pour un clic net et rapide à chaque tir.", a: ["L", "R"], cam: { f: [36, 44], s: 1.3, ry: 12, rx: 10 } },
     { t: "La <b>molette</b>", n: "02 · Molette", s: "Défilement cranté et précis pour changer d’arme, avec un clic central.", a: ["W"], cam: { f: [34, 40], s: 1.55, ry: 16, rx: 14 } },
     { t: "Boutons <b>latéraux</b>", n: "03 · Sous le pouce", s: "Deux boutons sur le côté : avancer, reculer, ou tes raccourcis en jeu.", a: ["S1", "S2"], cam: { f: [58, 46], s: 1.4, ry: -16, rx: 4 } },
@@ -133,7 +155,7 @@
   var ci = 0, N = STEPS.length;
   COLS.forEach(function (c) { var i = new Image(); i.src = "img/x3/" + c[2] + ".webp"; });
 
-  var txt = H.querySelector(".x3txt"), dots = H.querySelector(".x3dots"), lab = H.querySelector(".x3lab"), bar = H.querySelector(".x3bar"), hint = H.querySelector(".x3hint");
+  var txt = H.querySelector(".x3txt"), dots = H.querySelector(".x3dots"), lab = H.querySelector(".x3lab"), bar = H.querySelector(".x3bar");
   var stage = H.querySelector(".x3stage"), cam = H.querySelector(".x3cam"), tilt = H.querySelector(".x3t"), im = H.querySelector(".x3im"), rfl = H.querySelector(".x3rf img"), shine = H.querySelector(".x3sh"), big = H.querySelector(".x3big");
   var anc = {};
   Object.keys(AP).forEach(function (k) { var d = document.createElement("i"); d.className = "x3a"; d.style.left = AP[k][0] + "%"; d.style.top = AP[k][1] + "%"; tilt.appendChild(d); anc[k] = d; });
@@ -192,47 +214,72 @@
     var l = document.getElementById("land") || H.nextElementSibling;
     if (l) window.scrollTo({ top: l.getBoundingClientRect().top + scrollY - 10, behavior: "smooth" });
   };
-  function total() { return Math.max(1, H.offsetHeight - innerHeight); }
-  function goStep(i) {
-    var top = H.getBoundingClientRect().top + scrollY;
-    window.scrollTo({ top: top + (i + 0.5) / N * total(), behavior: "smooth" });
-  }
 
-  /* caméra par étape */
-  var step = -1, prog = 0;
+  /* ---- lecture automatique, comme une vidéo ---- */
+  var DUR = [5600, 3800, 3600, 3800, 4000, 4400, 12000];
+  var COLAT = { 1: 0, 3: 1, 5: 2 }; // la souris change de coloris pendant la vidéo
+  var step = -1, el = 0, playing = true, stopEnd = false, onScreen = true, last = 0;
+  var seg = H.querySelector(".x3seg"), pp = H.querySelector(".x3pp");
+  seg.innerHTML = STEPS.map(function () { return "<span><i></i></span>"; }).join("");
+  var segs = [].slice.call(seg.children);
+  segs.forEach(function (sp, i) { sp.onclick = function () { setStep(i); }; });
+  function goStep(i) { setStep(i); }
   function applyCam() {
-    var s = STEPS[step], c = s.cam, frac = prog * N - step, mob = innerWidth < 820;
-    var ry = c.ry + (RM ? 0 : (frac - 0.5) * 10), sc = mob ? Math.min(c.s, 1.2) : c.s, k = mob ? 0.55 : 1;
+    var s = STEPS[step], c = s.cam, mob = innerWidth < 820;
+    var sc = mob ? Math.min(c.s, 1.2) : c.s, k = mob ? 0.55 : 1;
     var tx = -(c.f[0] - 50) * sc * k, ty = -(c.f[1] - 50) * sc * k;
-    cam.style.transform = "translate(" + tx.toFixed(2) + "%," + ty.toFixed(2) + "%) scale(" + sc + ")" + (mob ? "" : " rotateY(" + ry.toFixed(2) + "deg) rotateX(" + c.rx + "deg)");
-    big.style.transform = "translateX(" + (-prog * 18).toFixed(2) + "vw)";
+    cam.style.transform = "translate(" + tx.toFixed(2) + "%," + ty.toFixed(2) + "%) scale(" + sc + ")" + (mob ? "" : " rotateY(" + c.ry + "deg) rotateX(" + c.rx + "deg)");
+    big.style.transform = "translateX(" + (-step * 3) + "vw)";
   }
-  function readScroll() {
-    var r = H.getBoundingClientRect();
-    var st = r.top > 0 ? "pre" : (r.bottom <= innerHeight ? "post" : "pin");
-    if (st !== H.dataset.st) { H.dataset.st = st; H.classList.toggle("pin", st === "pin"); H.classList.toggle("post", st === "post"); }
-    prog = Math.min(1, Math.max(0, -r.top / total()));
-    var s = Math.min(N - 1, Math.floor(prog * N));
-    bar.style.transform = "scaleX(" + prog.toFixed(4) + ")";
-    hint.style.opacity = prog > 0.02 ? 0 : 1;
-    if (s !== step) {
-      step = s;
-      pan.forEach(function (p, i) { p.classList.toggle("on", i === s); p.classList.toggle("gone", i < s); });
-      dots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === s); });
-      if (STEPS[s].buy) syncBuy();
-    }
+  function countUp(p) {
+    p.querySelectorAll(".x3st b").forEach(function (b) {
+      var fin = b.dataset.v || (b.dataset.v = b.textContent), m = fin.match(/\d+/); if (!m || RM) return;
+      var n = +m[0], t0 = performance.now();
+      (function f(t) { var k = Math.min(1, (t - t0) / 1200); k = 1 - Math.pow(1 - k, 3); b.textContent = fin.replace(m[0], Math.round(n * k)); if (k < 1) requestAnimationFrame(f); })(t0);
+    });
+  }
+  function setStep(s) {
+    step = s; el = 0;
+    pan.forEach(function (p, i) { p.classList.toggle("on", i === s); p.classList.toggle("gone", i < s); });
+    dots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === s); });
+    segs.forEach(function (sp, i) { sp.firstChild.style.transform = "scaleX(" + (i < s ? 1 : 0) + ")"; });
+    if (STEPS[s].buy) syncBuy();
+    if (STEPS[s].st) countUp(pan[s]);
+    if (COLAT[s] != null && COLAT[s] !== ci) setColor(COLAT[s]);
+    if (s === 0 && !RM) { H.classList.remove("cine"); void H.offsetWidth; H.classList.add("cine"); setTimeout(function () { H.classList.remove("cine"); }, 2600); }
     applyCam();
   }
-  addEventListener("scroll", readScroll, { passive: true });
-  addEventListener("resize", readScroll);
-  readScroll();
+  function setPlay(v) { playing = v; pp.textContent = v ? "❚❚" : "▶"; pp.setAttribute("aria-label", v ? "Pause" : "Lecture"); H.classList.toggle("paused", !v); }
+  pp.onclick = function () { if (step === N - 1 && el >= DUR[step]) { stopEnd = false; setStep(0); setPlay(true); return; } setPlay(!playing); };
+  function tick(ts) {
+    requestAnimationFrame(tick);
+    var dt = last ? Math.min(100, ts - last) : 0; last = ts;
+    if (!playing || !onScreen || document.hidden) return;
+    el += dt;
+    var d = DUR[step];
+    segs[step].firstChild.style.transform = "scaleX(" + Math.min(1, el / d).toFixed(4) + ")";
+    bar.style.transform = "scaleX(" + ((step + Math.min(1, el / d)) / N).toFixed(4) + ")";
+    if (el >= d) {
+      if (step < N - 1) setStep(step + 1);
+      else if (!stopEnd) setStep(0);
+      else { el = d; setPlay(false); }
+    }
+  }
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(H);
+  // toucher l'image : à droite = suivant, à gauche = précédent (comme les stories)
+  H.querySelector(".x3s").addEventListener("click", function (e) {
+    if (e.target.closest("button,.x3p,a,.x3seg")) return;
+    var r = H.getBoundingClientRect(), right = e.clientX > r.left + r.width / 2;
+    setStep(right ? Math.min(N - 1, step + 1) : Math.max(0, step - 1));
+  });
+  buyP.addEventListener("click", function () { stopEnd = true; });
+  setStep(0); setPlay(true); requestAnimationFrame(tick);
 
   /* tours automatiques sur l'écran d'accueil */
   setInterval(function () {
-    if (RM || document.hidden || flipping || !STEPS[step] || !STEPS[step].auto) return;
-    var r = H.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    if (RM || document.hidden || flipping || !playing || !onScreen || !STEPS[step] || !STEPS[step].auto || el < 2400) return;
     setColor((ci + 1) % COLS.length);
-  }, 3200);
+  }, 1500);
 
   /* inclinaison à la souris / au doigt, et lancer pour faire un tour */
   var tx0 = 0, ty0 = 0, dragX = null, spin = 0, vx = 0;
