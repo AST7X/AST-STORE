@@ -234,3 +234,16 @@ html,body{overflow-x:clip!important}
 .ttl.f3.in::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.adv .tr,#why .lg.l3 .tli{animation:none}}
 .lg.l5 .tl.rv,#why .tl.rv{rotate:none!important}
+/* ===== Téléphone : intro stable, sans toucher, comme une vidéo ===== */
+@media (hover:none),(max-width:820px){
+.x3m{animation:none}
+.x3m.kb{animation:kb 4.4s ease-out both}
+.x3sh{display:none}
+.x3im{filter:drop-shadow(0 18px 16px #0000002a);transition:opacity .5s ease}
+.x3im.out,.x3im.in0{opacity:0;transform:none;filter:drop-shadow(0 18px 16px #0000002a)}
+.x3pp{display:none}
+.x3s{cursor:default}
+.x3seg span{pointer-events:none}
+.x3stage{pointer-events:none}
+}
+@keyframes kb{from{transform:scale(.95)}to{transform:scale(1.05)}}

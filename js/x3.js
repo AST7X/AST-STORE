@@ -222,7 +222,8 @@
   var seg = H.querySelector(".x3seg"), pp = H.querySelector(".x3pp");
   seg.innerHTML = STEPS.map(function () { return "<span><i></i></span>"; }).join("");
   var segs = [].slice.call(seg.children);
-  segs.forEach(function (sp, i) { sp.onclick = function () { setStep(i); }; });
+  var TOUCH = window.matchMedia && matchMedia("(hover: none)").matches;
+  segs.forEach(function (sp, i) { sp.onclick = function () { if (!TOUCH) setStep(i); }; });
   function goStep(i) { setStep(i); }
   function applyCam() {
     var s = STEPS[step], c = s.cam, mob = innerWidth < 820;
@@ -247,6 +248,7 @@
     if (STEPS[s].st) countUp(pan[s]);
     if (COLAT[s] != null && COLAT[s] !== ci) setColor(COLAT[s]);
     if (s === 0 && !RM) { H.classList.remove("cine"); void H.offsetWidth; H.classList.add("cine"); setTimeout(function () { H.classList.remove("cine"); }, 2600); }
+    var m = H.querySelector(".x3m"); m.classList.remove("kb"); void m.offsetWidth; m.classList.add("kb");
     applyCam();
   }
   function setPlay(v) { playing = v; pp.textContent = v ? "❚❚" : "▶"; pp.setAttribute("aria-label", v ? "Pause" : "Lecture"); H.classList.toggle("paused", !v); }
@@ -268,7 +270,7 @@
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(H);
   // toucher l'image : à droite = suivant, à gauche = précédent (comme les stories)
   H.querySelector(".x3s").addEventListener("click", function (e) {
-    if (e.target.closest("button,.x3p,a,.x3seg")) return;
+    if (TOUCH || e.target.closest("button,.x3p,a,.x3seg")) return;
     var r = H.getBoundingClientRect(), right = e.clientX > r.left + r.width / 2;
     setStep(right ? Math.min(N - 1, step + 1) : Math.max(0, step - 1));
   });
@@ -279,7 +281,7 @@
   setInterval(function () {
     if (RM || document.hidden || flipping || !playing || !onScreen || !STEPS[step] || !STEPS[step].auto || el < 2400) return;
     setColor((ci + 1) % COLS.length);
-  }, 1500);
+  }, 2200);
 
   /* inclinaison à la souris / au doigt, et lancer pour faire un tour */
   var tx0 = 0, ty0 = 0, dragX = null, spin = 0, vx = 0;
