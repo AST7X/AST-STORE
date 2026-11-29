@@ -290,3 +290,9 @@ html,body{overflow-x:clip!important}
 .x3t img{image-rendering:auto;backface-visibility:hidden}
 /* bannières défilantes souris/claviers/casques retirées (doublon des catégories) */
 #bans{display:none!important}
+/* composition : clavier Attack Shark 68HE + souris VXE Dragonfly R1 */
+.sb img{cursor:pointer}
+.sb .sb1{width:84%;left:2%;top:12%;border-radius:18px;box-shadow:0 30px 50px -18px #0000005c,0 0 0 1px #00000014;filter:none;transform:translate(-24px,14px) scale(.97)}
+.sb .sb2{width:23%;right:5%;left:auto;top:auto;bottom:2%;transform:translate(24px,26px) scale(.96);filter:drop-shadow(0 26px 20px #00000045)}
+.sb.xin .sb1{opacity:1}
+.sb .sbg{width:92%}
