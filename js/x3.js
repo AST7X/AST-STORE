@@ -37,12 +37,70 @@
   }
   function reset3(el) { el.classList.remove("tilt"); el.style.transform = ""; }
 
+  /* ---------- 1b. Vitrine 3D tournante, coverflow, compte à rebours ---------- */
+  function ring3d() {
+    var box = document.querySelector(".hero2 .pxs");
+    if (!box || box.querySelector(".rg3")) return;
+    var L = [["img/x3/x3o.webp", "souris"], ["img/c/tz3.webp", "casque"], ["img/x3/x3b.webp", "souris"], ["img/c/hb.webp", "casque"], ["img/x3/x3r.webp", "souris"], ["img/x3/x3w.webp", "souris"]];
+    var rg = document.createElement("div"); rg.className = "rg3";
+    rg.innerHTML = '<div class="flr"></div><div class="flr b"></div>' + L.map(function (x) { return '<div class="it" data-c="' + x[1] + '"><img src="' + x[0] + '" alt="" loading="lazy" decoding="async"></div>'; }).join("");
+    box.appendChild(rg);
+    var its = [].slice.call(rg.querySelectorAll(".it")), a = 0, vis = true, drag = null, v = 0.0035;
+    its.forEach(function (el) { el.onclick = function () { if (window.go) go(el.dataset.c); }; });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) requestAnimationFrame(fr); }, {}).observe(box);
+    box.addEventListener("pointerdown", function (e) { drag = e.clientX; });
+    addEventListener("pointermove", function (e) { if (drag == null) return; var d = e.clientX - drag; drag = e.clientX; a += d * 0.008; v = d * 0.0006 || v; }, { passive: true });
+    addEventListener("pointerup", function () { drag = null; });
+    function fr() {
+      if (!vis) return; requestAnimationFrame(fr);
+      if (drag == null && !RM) { a += v; v += (0.0035 - v) * 0.02; }
+      var w = box.clientWidth, R = Math.min(w * 0.4, 230), iw = Math.max(130, Math.min(200, w * 0.42));
+      rg.style.setProperty("--iw", iw + "px");
+      its.forEach(function (el, i) {
+        var t = a + i / its.length * Math.PI * 2, x = Math.sin(t) * R, z = Math.cos(t) * R, k = (z / R + 1) / 2;
+        el.style.transform = "translate3d(" + x.toFixed(1) + "px," + (Math.sin(t * 2 + a) * 6 + (k - 0.5) * R * 0.5).toFixed(1) + "px," + z.toFixed(1) + "px) rotateY(" + (Math.sin(t) * 25).toFixed(1) + "deg)";
+        el.style.opacity = (0.35 + k * 0.65).toFixed(2);
+        el.style.zIndex = Math.round(k * 100);
+        el.style.filter = "brightness(" + (0.75 + k * 0.25).toFixed(2) + ")";
+      });
+    }
+    requestAnimationFrame(fr);
+  }
+  function cover() {
+    if (RM) return;
+    document.querySelectorAll(".car:not(.wrap):not([data-cf])").forEach(function (c) {
+      c.dataset.cf = 1;
+      var raf = 0;
+      function up() {
+        raf = 0;
+        var r = c.getBoundingClientRect(), cx = r.left + r.width / 2;
+        c.querySelectorAll(".pc").forEach(function (p) {
+          if (p.classList.contains("tilt")) return;
+          var q = p.getBoundingClientRect(), d = ((q.left + q.width / 2) - cx) / (r.width / 2);
+          d = Math.max(-1.2, Math.min(1.2, d));
+          p.style.rotate = "y " + (-d * 22).toFixed(1) + "deg";
+          p.style.scale = (1 - Math.abs(d) * 0.08).toFixed(3);
+        });
+      }
+      c.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(up); }, { passive: true });
+      addEventListener("resize", up);
+      setTimeout(up, 400);
+    });
+  }
+  function cdFlip() {
+    ["cd-d", "cd-h", "cd-m", "cd-s"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || el.dataset.fl) return; el.dataset.fl = 1;
+      var last = el.textContent;
+      new MutationObserver(function () { if (el.textContent === last) return; last = el.textContent; el.classList.remove("fl"); void el.offsetWidth; el.classList.add("fl"); }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+  }
+
   function watch() {
-    scan3d();
+    scan3d(); ring3d(); cover(); cdFlip();
     var t = 0;
     new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = 0; scan3d(); }, 60);
+      t = setTimeout(function () { t = 0; scan3d(); ring3d(); cover(); }, 60);
     }).observe(document.body, { childList: true, subtree: true });
     // petit effet "flip" sur le compteur du panier
     var cnt = document.getElementById("cnt");

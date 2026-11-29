@@ -69,14 +69,14 @@ html,body{overflow-x:clip!important}
 @keyframes x3wh{60%{transform:translateY(9px);opacity:0}}
 .x3bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#c9a227,#f0d27a);transform-origin:0 50%;transform:scaleX(0);z-index:4}
 @media (max-width:820px){
-.x3stage{left:50%;top:31%;width:92vw}
+.x3stage{left:50%;top:25svh;width:88vw}
 .x3big{top:30%;font-size:58vw;right:-6vw}
-.x3txt{left:12px;right:12px;width:auto;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));translate:none;height:44%}
-.x3p{top:auto;bottom:0;transform:perspective(700px) translateY(20%) rotateX(-40deg);background:#ffffffd9;border:1px solid #1a1a1714;border-radius:20px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px #0000001a}
+.x3txt{left:12px;right:12px;width:auto;top:47svh;bottom:auto;translate:none;height:auto}
+.x3p{top:0;bottom:auto;transform:perspective(700px) translateY(20%) rotateX(-40deg);background:#ffffffd9;border:1px solid #1a1a1714;border-radius:20px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px #0000001a}
 .x3p.on{transform:none}.x3p.gone{transform:perspective(700px) translateY(-14%) rotateX(30deg)}
 .x3p h2{font-size:1.9rem}.x3p p{font-size:.92rem}
 .x3tag{display:none}.x3top{justify-content:flex-end}
-.x3dots{right:8px;top:30%}
+.x3dots{right:8px;top:25svh}
 .x3hint{display:none}
 .x3l{font-size:.72rem;padding:6px 9px}
 }
@@ -99,3 +99,38 @@ html,body{overflow-x:clip!important}
 .flip3{animation:flip3 .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes flip3{from{transform:perspective(500px) rotateY(180deg)}}
 @media (prefers-reduced-motion:reduce){.rv{rotate:none!important}.f3{opacity:1;transform:none}.ban .big,.x3s::before,.x3m,.x3sh,.x3ring{animation:none}.t3{transform:none!important}}
+/* ===== Vitrine 3D tournante (remplace les images mal placées du haut) ===== */
+.hero2 .pxs{overflow:visible!important;perspective:1000px}
+.hero2 .px{display:none!important}
+.rg3{position:absolute;inset:0;transform-style:preserve-3d}
+.rg3 .it{position:absolute;left:50%;top:50%;width:var(--iw,170px);aspect-ratio:1/0.62;margin:calc(var(--iw,170px)*-.31) 0 0 calc(var(--iw,170px)*-.5);will-change:transform,opacity;cursor:pointer}
+.rg3 .it img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 14px #00000040);display:block;pointer-events:none}
+.rg3 .it::after{content:"";position:absolute;left:15%;right:15%;bottom:-14%;height:16%;background:radial-gradient(closest-side,#00000030,transparent)}
+.rg3 .flr{position:absolute;left:50%;top:62%;width:min(92%,460px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid #c9a22766;transform:rotateX(76deg);background:radial-gradient(closest-side,#c9a22714,transparent 70%)}
+.rg3 .flr.b{width:min(70%,340px);border-style:dashed;animation:x3spin2 18s linear infinite}
+@keyframes x3spin2{to{transform:rotateX(76deg) rotateZ(360deg)}}
+@media (max-width:719px){.hero2 .pxs{height:300px!important;margin-top:18px}}
+/* ===== Encore plus de 3D ===== */
+.strip{transform:perspective(700px) rotateX(16deg) rotateZ(-2deg);transform-origin:50% 50%}
+.strip+.strip{transform:perspective(700px) rotateX(-14deg) rotateZ(1.5deg)}
+.qb{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.qb:hover{transform:perspective(300px) translateZ(14px) rotateX(10deg);box-shadow:0 10px 18px #0002}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}
+.btn:hover{transform:perspective(300px) translateZ(8px) rotateX(8deg);box-shadow:0 10px 18px #0000002a}
+.btn:active{transform:perspective(300px) translateZ(-6px) rotateX(-6deg);box-shadow:none}
+.pc .pi img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .pi img{transform:scale(1.08) rotate(-3deg)}
+.car:not(.wrap) .pc{transition:rotate .25s ease-out,scale .25s ease-out,box-shadow .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.tli{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tl:hover .tli{transform:perspective(300px) translateZ(30px) rotateY(-18deg) rotateX(8deg)}
+.tl.rv{rotate:y 70deg;transform-origin:0 50%}
+.tl.rv.r{transform-origin:100% 50%;rotate:y -70deg}
+.tl.rv.vis{rotate:none}
+.cdn b{display:inline-block}
+.cdn b.fl{animation:cdflip .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes cdflip{from{transform:perspective(200px) rotateX(-100deg);opacity:.2}}
+.ban h3,.ban p{transform:translateZ(30px)}
+.logo .mk{animation:mk3 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes mk3{0%,70%,100%{transform:perspective(200px) rotateY(0)}80%{transform:perspective(200px) rotateY(180deg)}90%{transform:perspective(200px) rotateY(360deg)}}
+#n-cart.bump,.n-cart.bump{animation:cdflip .6s}
+@media (prefers-reduced-motion:reduce){.strip,.strip+.strip{transform:none}.logo .mk,.rg3 .flr.b{animation:none}.tl.rv{rotate:none!important}}
