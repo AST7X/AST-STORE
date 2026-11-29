@@ -240,7 +240,7 @@
   function goStep(i) { setStep(i); }
   function applyCam() {
     var s = STEPS[step], c = s.cam, mob = innerWidth < 820;
-    var sc = mob ? Math.min(c.s, 1.2) : c.s, k = mob ? 0.55 : 1;
+    var sc = mob ? Math.min(c.s, 1.2) : Math.min(c.s, 1.3), k = mob ? 0.55 : 1;
     var tx = -(c.f[0] - 50) * sc * k, ty = -(c.f[1] - 50) * sc * k;
     cam.style.transform = "translate(" + tx.toFixed(2) + "%," + ty.toFixed(2) + "%) scale(" + sc + ")" + (mob ? "" : " rotateY(" + c.ry + "deg) rotateX(" + c.rx + "deg)");
     big.style.transform = "translateX(" + (-step * 3) + "vw)";

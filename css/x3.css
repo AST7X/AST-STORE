@@ -284,3 +284,7 @@ html,body{overflow-x:clip!important}
 .sb.xin .sb2{opacity:1;transform:none;transition-delay:.35s}
 .sb.xrv{filter:none;translate:none}
 @media (prefers-reduced-motion:reduce){.xrv,.rv,.f3,.sb img{opacity:1!important;translate:none!important;filter:none!important;clip-path:none!important;transform:none!important}.ban .big{animation:none}}
+/* ===== Netteté de l'intro : pas d'animation continue sur l'image zoomée ===== */
+.x3m,.x3m.kb{animation:none!important}
+.x3cam{transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+.x3t img{image-rendering:auto;backface-visibility:hidden}
