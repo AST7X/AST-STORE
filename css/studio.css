@@ -241,3 +241,21 @@ html[data-skin="studio"] .srch input[type=search]::-webkit-search-cancel-button{
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 html[data-skin="studio"] :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:10px}
 @media(prefers-reduced-motion:reduce){.totop{transition:none}}
+/* fiche produit : achat toujours visible, rassurance */
+.dsheet .bt{position:sticky;bottom:0;z-index:2;background:var(--sf,#fff);margin:6px -16px -18px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln,#0001)}
+.trust{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.trust span{font-size:.74rem;color:var(--mut,#666);background:var(--sf2,#f5f5f5);border:1px solid var(--ln,#0001);border-radius:999px;padding:5px 10px}
+.stk.fsh{color:#5fbf7a;font-weight:600}
+html[data-skin="studio"]:not([data-mode="dark"]) .stk.fsh{color:#2e7d32}
+/* panier vide */
+.empt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 8px}
+.empi{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;background:var(--sf2,#f5f5f5);border:1px solid var(--ln,#0001);margin-bottom:4px}
+.empt b{font-family:var(--disp,inherit);font-size:1.25rem;letter-spacing:-.02em}
+.empt small{color:var(--mut,#666);max-width:24em}
+.empt .btn{margin-top:10px;width:auto!important}
+.dsheet{overflow:clip}
+.totop{left:auto;right:16px;bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.dsheet .bt{box-shadow:0 40px 0 var(--sf,#fff),0 -18px 30px -18px var(--shd,#0003)}
+.dsheet .bt .stk{font-size:.74rem}
+html[data-skin="studio"] .stk.fsh{color:#6fcf8a}
+html[data-skin="studio"]:not([data-mode="dark"]) .stk.fsh{color:#2e7d32}
