@@ -259,3 +259,28 @@ html[data-skin="studio"]:not([data-mode="dark"]) .stk.fsh{color:#2e7d32}
 .dsheet .bt .stk{font-size:.74rem}
 html[data-skin="studio"] .stk.fsh{color:#6fcf8a}
 html[data-skin="studio"]:not([data-mode="dark"]) .stk.fsh{color:#2e7d32}
+/* ---------- suivi de commande ---------- */
+.trk{display:flex;gap:10px;margin:14px 0 18px}
+.trk .in{flex:1;min-width:0;margin:0;padding:14px 18px;border-radius:999px!important;font:600 1rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.trk .btn{width:auto!important;flex:0 0 auto;margin:0}
+.trkl{display:flex;flex-wrap:wrap;gap:8px}
+.trkc{padding:22px!important}
+.trks{margin:6px 0 14px;color:var(--mut)}.trks b{color:var(--tx)}
+.tl5{list-style:none;margin:0 0 16px;padding:0;position:relative}
+.tl5 li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:0 0 18px;opacity:.45}
+.tl5 li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--ln2)}
+.tl5 li:last-child::before{display:none}
+.tl5 li>span{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);border:1px solid var(--ln2);font-size:1.1rem;position:relative;z-index:1}
+.tl5 li b{display:block;font-family:var(--disp,inherit);letter-spacing:-.01em;margin-top:2px}
+.tl5 li small{color:var(--mut)}
+.tl5 li.ok,.tl5 li.now{opacity:1}
+.tl5 li.ok::before{background:var(--ac)}
+.tl5 li.now>span{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+.trkd{padding:12px 14px;border-radius:16px;background:var(--sf2);border:1px solid var(--ln);margin-bottom:14px;font-size:.92rem}
+.trki{margin:0 0 14px}.trki summary{cursor:pointer;color:var(--mut);font-size:.9rem;margin-bottom:6px}
+.trkc .btn.wa{display:block;text-align:center}
+.trkb{margin-right:8px}
+/* liens du bas de page */
+.flk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 auto 14px;max-width:720px}
+.flk a{color:var(--mut);text-decoration:none;font-size:.85rem}
+.flk a:hover{color:var(--tx);text-decoration:underline}
