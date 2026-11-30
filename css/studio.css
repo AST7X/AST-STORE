@@ -284,3 +284,18 @@ html[data-skin="studio"]:not([data-mode="dark"]) .stk.fsh{color:#2e7d32}
 .flk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 auto 14px;max-width:720px}
 .flk a{color:var(--mut);text-decoration:none;font-size:.85rem}
 .flk a:hover{color:var(--tx);text-decoration:underline}
+/* confirmation de commande, numéro à copier, produits similaires */
+.okb{border-color:color-mix(in srgb,#6fcf8a 45%,transparent)!important}
+.okb b:first-child{display:block;color:#6fcf8a;font-family:var(--disp,inherit);font-size:1.1rem;margin-bottom:4px}
+html[data-skin="studio"]:not([data-mode="dark"]) .okb b:first-child{color:#2e7d32}
+.okb p{margin:6px 0}
+button.cpn{font:inherit;font-weight:700;color:inherit;background:var(--sf2,#f5f5f5);border:1px dashed var(--ln2,#0003);border-radius:8px;padding:1px 8px;cursor:pointer}
+button.cpn::after{content:" ⧉";opacity:.6;font-weight:400}
+.sim{margin:14px 0 6px}
+.sim>b{display:block;font-family:var(--disp,inherit);letter-spacing:-.01em;margin-bottom:8px}
+.simr{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.simr::-webkit-scrollbar{display:none}
+.simr button{flex:0 0 118px;text-align:left;background:var(--sf2,#f5f5f5);border:1px solid var(--ln,#0001);border-radius:16px;padding:8px;color:var(--tx,#111);cursor:pointer;font:inherit}
+.simr img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px}
+.simr span{display:block;font-size:.78rem;font-weight:600;line-height:1.2;max-height:2.4em;overflow:hidden}
+.simr small{color:var(--mut,#666);font-size:.74rem}
