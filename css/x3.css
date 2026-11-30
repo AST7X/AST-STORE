@@ -310,12 +310,45 @@ html,body{overflow-x:clip!important}
 .rb-nw{background:linear-gradient(135deg,#f0d27a,#c9a227);color:#1a1300}
 .rb-pm{background:#d6332a;color:#fff}
 .pi .hrt{z-index:3}
-.promo3{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 0 4px;padding:18px 20px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#3a2d0c,#121110 60%);color:#f4f1e8;border:1px solid #c9a22755}
-.promo3 small{display:block;font:700 .7rem system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f0d27a}
-.promo3 b{display:block;font:italic 900 1.6rem/1.05 "Arial Narrow",Impact,system-ui,sans-serif;text-transform:uppercase;margin:6px 0}
-.promo3 span{color:#d9d4c6;font-size:.9rem}
-.promo3 strong{color:#fff;letter-spacing:.08em}
-.promo3 .btn{background:linear-gradient(135deg,#f0d27a,#c9a227)!important;color:#1a1300!important}
+/* ===== Offre AST7X : carte premium noir & or (bloc promo + compte à rebours) ===== */
+.promo3,#cd.cd{position:relative;overflow:hidden;isolation:isolate;color:#f4f1e8!important;border:0!important;border-radius:22px!important;
+background:radial-gradient(90% 120% at 0% 0%,#3b2d0b 0%,#17140d 45%,#0b0a08 100%) padding-box,linear-gradient(135deg,#f6dc8c,#8a6a17 35%,#2a2214 60%,#e9c868) border-box!important;
+border:1px solid transparent!important;box-shadow:0 18px 40px -18px #000c,0 0 0 1px #0000,inset 0 1px 0 #ffffff14}
+.promo3::before,#cd.cd::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50% 80% at 100% 100%,#c9a22722,transparent 70%)}
+.promo3::after,#cd.cd::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,#fff1c41c 50%,transparent);animation:p3sh 6s 1.2s var(--ease,ease) infinite}
+@keyframes p3sh{0%{left:-60%}28%,100%{left:120%}}
+.promo3{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px 26px;margin:14px 0 6px;padding:24px 26px}
+.p3l small,#cd #cd-t small{display:block;font:600 .68rem/1 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e8c96a}
+.p3l b{display:block;margin:10px 0 8px;font:700 1.15rem/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;color:#f4f1e8}
+.p3l b i,#cd #cd-t i{font-style:normal;font-weight:800;font-size:2.6em;line-height:.9;letter-spacing:-.04em;display:inline-block;vertical-align:-.12em;margin-right:.12em;
+background:linear-gradient(180deg,#fff4cf 0%,#f0d27a 45%,#b88a1b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p3l span{display:block;font-size:.85rem;color:#bdb6a4}
+.p3r{display:flex;flex-direction:column;gap:10px;min-width:220px}
+.p3c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:10px 16px;border-radius:14px;border:1.5px dashed #e8c96a99;background:#ffffff08;transition:border-color .3s,background .3s}
+.p3c span{grid-column:1;font:600 .6rem system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a79f8b}
+.p3c strong{grid-column:1;font:800 1.35rem/1.1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.22em;color:#fff}
+.p3c em{grid-column:2;grid-row:1/3;font:600 .72rem system-ui,sans-serif;font-style:normal;color:#e8c96a;padding:6px 10px;border-radius:999px;background:#e8c96a1a;transition:background .3s,color .3s}
+.p3c:hover,.p3c:focus-visible{border-color:#f0d27a;background:#ffffff0f}
+.p3c.ok{border-style:solid;border-color:#7ad69a}.p3c.ok em{background:#7ad69a;color:#0b2414}.p3c.ok em{font-size:0}.p3c.ok em::after{content:"Copié ✓";font-size:.72rem}
+.promo3 .btn.p3b,#cd.cd .btn.p3b{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;margin:0;width:auto;padding:14px 22px!important;border:0!important;border-radius:999px!important;
+background:linear-gradient(180deg,#f7de91,#d9ad3c 55%,#b8891c)!important;color:#1a1300!important;font:700 .95rem system-ui,-apple-system,sans-serif!important;letter-spacing:0!important;text-transform:none!important;
+box-shadow:0 10px 24px -10px #e0b34acc,inset 0 1px 0 #fff7;transition:transform .35s var(--ease,ease),box-shadow .35s,filter .35s}
+.btn.p3b span{display:inline-block;transition:transform .35s var(--ease,ease)}
+.btn.p3b:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px #e0b34ae6,inset 0 1px 0 #fff8;filter:brightness(1.05)}
+.btn.p3b:hover span{transform:translateX(4px)}.btn.p3b:active{transform:translateY(0) scale(.98)}
+/* compte à rebours en haut */
+#cd.cd{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:12px 20px!important;padding:16px 18px!important;margin:10px 0!important}
+#cd #cd-t{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+#cd #cd-t span{font:600 .95rem system-ui,sans-serif;color:#e9e4d6}#cd #cd-t i{font-size:1.9em}
+.p3k{all:unset;cursor:pointer;font:800 .95rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.16em;color:#fff;padding:4px 10px;margin-left:4px;border-radius:9px;border:1.5px dashed #e8c96a99;transition:border-color .3s}
+.p3k:hover,.p3k.ok{border-color:#f0d27a}.p3k.ok{border-style:solid}
+#cd .cdn{gap:8px!important}
+#cd .cdn span{background:#ffffff0a!important;border:1px solid #ffffff14;border-radius:12px!important;padding:6px 4px!important;color:#a79f8b!important;font:600 .58rem system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;min-width:52px}
+#cd .cdn b{display:block!important;margin-bottom:2px;font:700 1.3rem/1.15 system-ui,-apple-system,sans-serif!important;color:#fff!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+@media(max-width:600px){
+.promo3{grid-template-columns:1fr;padding:22px 18px}.p3r{min-width:0}.promo3 .btn.p3b{width:100%}
+#cd.cd{grid-template-columns:1fr}#cd #cd-t small{letter-spacing:.16em}#cd .btn.p3b{width:100%}#cd .cdn b{font-size:1.15rem!important}#cd #cd-t{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.promo3::after,#cd.cd::after{animation:none;display:none}.btn.p3b,.btn.p3b span{transition:none}}
 /* visuels produits : fond propre et léger zoom au survol */
 .pi{background:#f4f2ed}
 .sl1 img{image-rendering:auto}
