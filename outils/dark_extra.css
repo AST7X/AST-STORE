@@ -1,0 +1,6 @@
+/* retouches manuelles */
+html[data-mode="dark"]{color-scheme:dark}
+html[data-mode="dark"] body{background:#0f0e0c;color:#ece7dc}
+html[data-mode="dark"] img{color-scheme:normal}
+html[data-mode="dark"] .ask{background:linear-gradient(180deg,#ffffff08,#ffffff00)}
+html[data-mode="dark"] .akin{background:#171511}

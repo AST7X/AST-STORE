@@ -19,8 +19,14 @@ Langue du site et des échanges : **français**.
 - Respecter `prefers-reduced-motion` pour toute nouvelle animation.
 - Tester en local : `python3 -m http.server` puis ouvrir http://localhost:8000.
 
+## Mode sombre, fidélité, contact
+- Mode sombre : bouton ☾/☀ en haut (`togMode()`, attribut `data-mode="dark"` sur `<html>`, choix gardé dans `localStorage` `ast_mode`). Le clair reste le mode par défaut.
+- `css/dark.css` est **généré** : après un changement de couleurs dans `index.html` ou `css/x3.css`, lancer `python3 outils/gendark.py` (retouches manuelles dans `outils/dark_extra.css`), puis changer son `?v=`.
+- Fidélité « AST Club » : `var FID` (1 point / 1 000 FCFA hors livraison, 100 points = 5 000 FCFA). Points calculés depuis les commandes du compte : validés quand le statut n’est plus « Envoyée sur WhatsApp », points utilisés notés dans le champ `promo` (« Fidélité : N pts »). Commande annulée ou remboursée = pas de points.
+- Section « Tu ne trouves pas ton produit ? » (`askR()`, aussi quand une recherche ne donne rien) : envoie le nom du produit sur WhatsApp.
+
 ## Mise en ligne
-- Après chaque modification de `css/x3.css` ou `js/x3.js`, changer le `?v=` dans `index.html` pour que les téléphones chargent la nouvelle version (GitHub Pages garde les fichiers en cache 10 min).
+- Après chaque modification de `css/x3.css`, `css/dark.css` ou `js/x3.js`, changer le `?v=` dans `index.html` pour que les téléphones chargent la nouvelle version (GitHub Pages garde les fichiers en cache 10 min).
 
 ## Référencement (SEO)
 - `<head>` : titre, description, Open Graph, canonical et données structurées de la boutique (`OnlineStore`, Bamako, Mali) en JSON-LD.
