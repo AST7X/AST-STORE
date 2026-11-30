@@ -296,3 +296,31 @@ html,body{overflow-x:clip!important}
 .sb .sb2{width:23%;right:5%;left:auto;top:auto;bottom:2%;transform:translate(24px,26px) scale(.96);filter:drop-shadow(0 26px 20px #00000045)}
 .sb.xin .sb1{opacity:1}
 .sb .sbg{width:92%}
+/* ===== À la une : best-sellers, nouveautés, promos ===== */
+.tabs3{display:flex;gap:8px;margin:6px 0 4px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tabs3::-webkit-scrollbar{display:none}
+.tabs3 button{flex:0 0 auto;border:1.5px solid #1a1a17;background:transparent;color:#1a1a17;border-radius:99px;padding:10px 16px;font:700 .85rem system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.tabs3 button.on{background:#1a1a17;color:#fff}
+.selp{display:none}
+.selp.on{display:block;animation:selIn .6s cubic-bezier(.16,1,.3,1)}
+@keyframes selIn{from{opacity:0;transform:translateY(14px)}}
+.selp .pc.rv{opacity:1;filter:none;translate:none}
+.rib{position:absolute;top:10px;left:10px;z-index:3;font:800 .62rem/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:99px;box-shadow:0 4px 10px #0000001f}
+.rb-bs{background:#1a1a17;color:#f0d27a}
+.rb-nw{background:linear-gradient(135deg,#f0d27a,#c9a227);color:#1a1300}
+.rb-pm{background:#d6332a;color:#fff}
+.pi .hrt{z-index:3}
+.promo3{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 0 4px;padding:18px 20px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#3a2d0c,#121110 60%);color:#f4f1e8;border:1px solid #c9a22755}
+.promo3 small{display:block;font:700 .7rem system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f0d27a}
+.promo3 b{display:block;font:italic 900 1.6rem/1.05 "Arial Narrow",Impact,system-ui,sans-serif;text-transform:uppercase;margin:6px 0}
+.promo3 span{color:#d9d4c6;font-size:.9rem}
+.promo3 strong{color:#fff;letter-spacing:.08em}
+.promo3 .btn{background:linear-gradient(135deg,#f0d27a,#c9a227)!important;color:#1a1300!important}
+/* visuels produits : fond propre et léger zoom au survol */
+.pi{background:#f4f2ed}
+.sl1 img{image-rendering:auto}
+@media (hover:hover){.pc:hover .pi img{transform:scale(1.05)}}
+/* cartes produits : apparition verticale seulement (évite le décalage des carrousels) */
+.car .pc.rv:nth-child(n){translate:0 22px}
+.car .pc.rv.vis:nth-child(n),.selp .pc.rv:nth-child(n){translate:0 0}
+.rib{top:auto;bottom:10px;left:10px}
