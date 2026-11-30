@@ -233,3 +233,11 @@ html[data-skin="studio"].mswap,html[data-skin="studio"].mswap *{transition:backg
 html[data-skin="studio"] .car.wrap{gap:14px}
 html[data-skin="studio"] .hl{letter-spacing:-.045em;word-spacing:.06em}
 @media(min-width:900px){html[data-skin="studio"] .car .pc{flex:0 0 calc(25% - 12px);max-width:none}html[data-skin="studio"] .car.wrap .pc{flex:0 0 calc(25% - 11px)}}
+/* ---------- petits plus utiles ---------- */
+html[data-skin="studio"] .srch input[type=search]::-webkit-search-cancel-button{display:none}
+.qx{display:none;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:var(--ln2,#0002);color:var(--tx,#111);font-size:.75rem;cursor:pointer;line-height:1}
+.qx.on{display:grid;place-items:center}
+.totop{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln2,#0002);background:var(--glass,#fffc);color:var(--tx,#111);font-size:1.1rem;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px var(--shd,#0003);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s var(--e,ease),transform .4s var(--e,ease)}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+html[data-skin="studio"] :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:10px}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
