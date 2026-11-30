@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<title>Espace gérant · AST Gaming</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0b0b0c;--sf:#151518;--sf2:#1c1c20;--ln:#ffffff14;--ln2:#ffffff26;--tx:#f3f1ec;--mut:#9c998f;--ac:#d9c59a;--ok:#6fcf8a;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1000px;margin:0 auto;padding:20px 16px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+h1{font-size:1.7rem;letter-spacing:-.03em;margin:0}
+h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 4px}
+p.m,small{color:var(--mut)}
+a{color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:20px;margin:16px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.g{grid-template-columns:1fr}}
+label{display:block;font-size:.8rem;color:var(--mut);margin:0 0 6px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln2);border-radius:12px;padding:12px 14px;font:inherit}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border:0;border-radius:999px;padding:12px 20px;font:600 .92rem inherit;font-family:inherit;cursor:pointer;background:var(--tx);color:var(--bg);text-decoration:none}
+.btn.gh{background:transparent;color:var(--tx);border:1px solid var(--ln2)}
+.btn.wa{background:#25d366;color:#04210f}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mut);font-weight:500}
+td select{padding:8px 10px;min-width:180px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--ln);font-size:.78rem}
+.msg{margin-top:10px;font-size:.88rem}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--sf2);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:1.4rem;letter-spacing:-.02em}
+.hide{display:none}
+.scroll{overflow-x:auto}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="w">
+<header><div><h1>Espace gérant</h1><small>AST Gaming · page privée, non référencée</small></div><a class="btn gh" href="./">← Boutique</a></header>
+
+<!-- 1. Message de suivi pour un client -->
+<section class="card">
+<h2>📨 Prévenir un client</h2>
+<p class="m">Prépare en un clic le message WhatsApp pour dire au client où en est sa commande, avec son lien de suivi.</p>
+<div class="g">
+<div><label for="mRef">Numéro de commande</label><input id="mRef" placeholder="MG-ABC123" autocapitalize="characters"></div>
+<div><label for="mNom">Prénom du client (facultatif)</label><input id="mNom" placeholder="Awa"></div>
+<div><label for="mSt">Nouvelle étape</label><select id="mSt"></select></div>
+<div><label for="mTel">Téléphone WhatsApp du client (facultatif)</label><input id="mTel" inputmode="tel" placeholder="70 00 00 00"></div>
+</div>
+<div style="margin-top:12px"><label for="mTxt">Message (modifiable)</label><textarea id="mTxt"></textarea></div>
+<div class="row"><a class="btn wa" id="mWa" target="_blank" rel="noopener" href="#">Ouvrir dans WhatsApp</a><button class="btn gh" id="mCp" type="button">Copier le message</button></div>
+<div class="msg" id="mMsg"></div>
+</section>
+
+<!-- 2. Commandes en ligne (comptes clients) -->
+<section class="card">
+<h2>📦 Commandes des comptes clients</h2>
+<p class="m">Connecte-toi avec ton compte gérant pour voir les commandes enregistrées et changer leur étape. Le client la voit tout de suite sur la page « Suivre ma commande ».</p>
+<div id="lg">
+<div class="g"><div><label for="lE">E-mail</label><input id="lE" type="email" autocomplete="username"></div><div><label for="lP">Mot de passe</label><input id="lP" type="password" autocomplete="current-password"></div></div>
+<div class="row"><button class="btn" id="lB" type="button">Se connecter</button></div>
+</div>
+<div id="adm" class="hide">
+<div class="row" style="margin:0 0 14px;justify-content:space-between;align-items:center"><small id="who"></small><span><button class="btn gh" id="rB" type="button">Actualiser</button> <button class="btn gh" id="oB" type="button">Se déconnecter</button></span></div>
+<div class="stats" id="stats"></div>
+<div class="row" style="margin:14px 0"><input id="fQ" placeholder="Rechercher : numéro, nom, téléphone…" style="flex:1;min-width:200px"><select id="fS" style="width:auto"><option value="">Toutes les étapes</option></select></div>
+<div class="scroll"><table><thead><tr><th>Commande</th><th>Client</th><th>Total</th><th>Étape</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<div class="msg" id="lMsg"></div>
+</section>
+
+<section class="card">
+<h2>💡 Rappels</h2>
+<p class="m">Étapes vues par le client : Envoyée sur WhatsApp → Paiement confirmé → Commandée chez le fournisseur → En route vers le Mali → Livrée. Un statut contenant « Annulée » ou « Remboursement » arrête le suivi.</p>
+<p class="m">Lien de suivi à donner : <code>https://ast7x.github.io/AST-STORE/#suivi=NUMÉRO</code></p>
+</section>
+</div>
+
+<script>
+var SITE="https://ast7x.github.io/AST-STORE/";
+var ST=["Envoyée sur WhatsApp","Paiement confirmé","Commandée chez le fournisseur","En route vers le Mali","Livrée","Annulée","Remboursée"];
+var TXT={
+"Envoyée sur WhatsApp":"nous avons bien reçu ta commande {n}. Pour la lancer, envoie le paiement Orange Money au 79 30 38 41 puis la capture ici.",
+"Paiement confirmé":"ton paiement pour la commande {n} est bien reçu ✅. Nous lançons ta commande.",
+"Commandée chez le fournisseur":"ta commande {n} est passée chez notre fournisseur 🛍️. Livraison estimée : 3 à 4 semaines.",
+"En route vers le Mali":"bonne nouvelle, ta commande {n} est en route vers le Mali ✈️.",
+"Livrée":"ta commande {n} est livrée 🎉. Merci pour ta confiance et bon jeu ! Envoie-nous une photo de ton setup, on adore.",
+"Annulée":"ta commande {n} est annulée. Écris-nous si tu as la moindre question.",
+"Remboursée":"le remboursement de ta commande {n} est effectué. Merci de ta patience."};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function f(n){return (Math.round(+n||0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
+function tel(t){var d=String(t||"").replace(/\D/g,"");if(d.length==8)d="223"+d;return d}
+function waLink(phone,text){var p=tel(phone);return "https://wa.me/"+(p||"")+"?text="+encodeURIComponent(text)}
+function build(ref,nom,st){ref=(ref||"").trim().toUpperCase();var b=(nom?"Bonjour "+nom.trim()+", ":"Bonjour, ")+(TXT[st]||"").replace("{n}",ref||"");if(ref)b+="\n\nSuivre ta commande : "+SITE+"#suivi="+ref;return b+"\n\nAST Gaming"}
+/* --- générateur de message --- */
+ST.forEach(function(s){var o=document.createElement("option");o.textContent=s;$("mSt").appendChild(o);var o2=o.cloneNode(true);$("fS").appendChild(o2)});
+$("mSt").value="Paiement confirmé";
+function gen(){$("mTxt").value=build($("mRef").value,$("mNom").value,$("mSt").value);link()}
+function link(){$("mWa").href=waLink($("mTel").value,$("mTxt").value)}
+["mRef","mNom","mSt"].forEach(function(i){$(i).addEventListener("input",gen);$(i).addEventListener("change",gen)});
+$("mTel").addEventListener("input",link);$("mTxt").addEventListener("input",link);
+$("mCp").onclick=function(){var t=$("mTxt").value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("mMsg").innerHTML='<span class="ok">Message copié ✓</span>'},function(){$("mTxt").select();document.execCommand("copy");$("mMsg").innerHTML='<span class="ok">Message copié ✓</span>'})};
+gen();
+/* --- commandes Supabase --- */
+var C=window.AST_CONFIG||{},sb=null,rows=[];
+function say(t,ok){$("lMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+function loadSB(){return new Promise(function(r){if(!C.SB_URL||!C.SB_KEY)return r(false);if(window.supabase)return r(true);var e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";e.onload=function(){r(true)};e.onerror=function(){r(false)};document.head.appendChild(e)})}
+function telOf(o){var m=String(o.address||"").match(/Tél\s*:\s*([\d\s+]+)/);return m?m[1].trim():""}
+function stats(){var n=rows.length,pend=rows.filter(function(o){return (o.status||"")=="Envoyée sur WhatsApp"}).length,tot=rows.filter(function(o){return !/annul|rembours|envoyée sur/i.test(o.status||"")}).reduce(function(a,o){return a+(+o.total||0)},0),liv=rows.filter(function(o){return /livr/i.test(o.status||"")}).length;
+$("stats").innerHTML='<div class="stat"><small>Commandes</small><b>'+n+'</b></div><div class="stat"><small>À encaisser</small><b>'+pend+'</b></div><div class="stat"><small>Livrées</small><b>'+liv+'</b></div><div class="stat"><small>Ventes payées</small><b>'+f(tot)+'</b></div>'}
+function table(){var q=$("fQ").value.trim().toLowerCase(),fs=$("fS").value,h="";
+rows.filter(function(o){if(fs&&(o.status||"")!=fs)return false;if(!q)return true;return [o.ref,o.name,o.email,o.address,(o.items||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>-1}).forEach(function(o){
+var opts=ST.slice();if(o.status&&opts.indexOf(o.status)<0)opts.unshift(o.status);
+h+='<tr><td><b>'+esc(o.ref)+'</b><br><small>'+esc(new Date(o.created_at).toLocaleDateString("fr-FR"))+'</small></td><td>'+esc(o.name||"")+'<br><small>'+esc(o.email||"")+'</small><br><small>'+esc(telOf(o))+'</small></td><td>'+f(o.total)+'<br><small>'+esc((o.items||[]).length)+' article(s)</small></td><td><select data-id="'+esc(o.id)+'">'+opts.map(function(s){return '<option'+(s==o.status?' selected':'')+'>'+esc(s)+'</option>'}).join("")+'</select></td><td><a class="btn wa" style="padding:8px 14px" target="_blank" rel="noopener" href="'+waLink(telOf(o),build(o.ref,(o.name||"").split(" ")[0],o.status))+'">Prévenir</a></td></tr>'});
+$("tb").innerHTML=h||'<tr><td colspan="5"><small>Aucune commande à afficher.</small></td></tr>';
+[].forEach.call($("tb").querySelectorAll("select"),function(s){s.onchange=function(){save(s.getAttribute("data-id"),s.value,s)}})}
+async function save(id,st,el){el.disabled=true;var r=await sb.from("orders").update({status:st}).eq("id",id).select();el.disabled=false;
+if(r.error||!r.data||!r.data.length){say("Étape non enregistrée : ton compte n’a pas encore le droit de modifier les commandes.",false);await refresh();return}
+rows.forEach(function(o){if(String(o.id)==String(id))o.status=st});stats();table();say("Étape enregistrée ✓ Pense à prévenir le client.",true)}
+async function refresh(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(r.error){say("Impossible de lire les commandes : "+esc(r.error.message),false);rows=[]}else rows=r.data||[];stats();table();
+if(rows.length&&rows.every(function(o){return o.user_id==window.__uid}))say("Tu ne vois que tes propres commandes : l’accès gérant à toutes les commandes n’est pas encore activé dans la base de données.",false)}
+async function enterAdm(u){window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+(async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
+sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
+$("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
+$("rB").onclick=refresh;$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
+$("fQ").oninput=table;$("fS").onchange=table})();
+</script>
+</body>
+</html>
