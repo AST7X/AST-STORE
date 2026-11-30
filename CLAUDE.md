@@ -19,7 +19,12 @@ Langue du site et des échanges : **français**.
 - Respecter `prefers-reduced-motion` pour toute nouvelle animation.
 - Tester en local : `python3 -m http.server` puis ouvrir http://localhost:8000.
 
-## Mode sombre, fidélité, contact
+## Thème « Studio » (actuel, 30/11/2026)
+- `css/studio.css`, chargé en dernier, activé par `data-skin="studio"` sur `<html>`. Sombre par défaut (`data-mode="dark"` écrit dans le HTML), clair via le bouton ☀/☾ (choix gardé dans `localStorage` `ast_mode2`).
+- Couleurs en variables CSS (`--bg`, `--sf`, `--tx`, `--mut`, `--ac` champagne, `--pbg` boutons…) définies pour le clair et le sombre en haut du fichier. Titres en « Inter Tight » (Google Fonts), texte en police système. Aucune rotation, scènes produits éclairées (X3, Dragonfly).
+- Avec ce thème, `css/dark.css` n’est pas chargé. Pour revenir à l’ancien thème crème / noir et or : retirer `data-skin="studio" data-mode="dark"` de `<html>`, remplacer le lien `studio.css` + Google Fonts par `css/dark.css`, et remettre la clé `ast_mode` (voir le commit 64881c0).
+
+## Mode sombre (ancien thème), fidélité, contact
 - Mode sombre : bouton ☾/☀ en haut (`togMode()`, attribut `data-mode="dark"` sur `<html>`, choix gardé dans `localStorage` `ast_mode`). Le clair reste le mode par défaut.
 - `css/dark.css` est **généré** : après un changement de couleurs dans `index.html` ou `css/x3.css`, lancer `python3 outils/gendark.py` (retouches manuelles dans `outils/dark_extra.css`), puis changer son `?v=`.
 - Fidélité « AST Club » : `var FID` (1 point / 1 000 FCFA hors livraison, 100 points = 5 000 FCFA). Points calculés depuis les commandes du compte : validés quand le statut n’est plus « Envoyée sur WhatsApp », points utilisés notés dans le champ `promo` (« Fidélité : N pts »). Commande annulée ou remboursée = pas de points.
