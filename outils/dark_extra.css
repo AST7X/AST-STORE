@@ -4,3 +4,10 @@ html[data-mode="dark"] body{background:#0f0e0c;color:#ece7dc}
 html[data-mode="dark"] img{color-scheme:normal}
 html[data-mode="dark"] .ask{background:linear-gradient(180deg,#ffffff08,#ffffff00)}
 html[data-mode="dark"] .akin{background:#171511}
+/* scènes produits : projecteur clair pour que les souris restent visibles */
+[data-mode="dark"] .x3h{background:#0f0e0c}
+[data-mode="dark"] .x3s{background:radial-gradient(120% 75% at 50% 34%,#efe7d2 0%,#d2c6a9 32%,#7d7259 66%,#25221a 100%)}
+@media (min-width:821px){[data-mode="dark"] .x3s{background:radial-gradient(70% 85% at 64% 44%,#efe7d2 0%,#d2c6a9 32%,#7d7259 66%,#25221a 100%)}}
+[data-mode="dark"] .sb .sbg{background:radial-gradient(closest-side,#efe7d2 0%,#d2c6a9 40%,#7d7259 62%,transparent 74%)}
+[data-mode="dark"] .sb2{filter:drop-shadow(0 0 2px #f3e9d0cc) drop-shadow(0 0 26px #f3e9d0b0) drop-shadow(0 18px 18px #00000080)}
+[data-mode="dark"] .sb .sbg{left:58%;top:58%}
