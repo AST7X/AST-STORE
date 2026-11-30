@@ -21,3 +21,8 @@ Langue du site et des échanges : **français**.
 
 ## Mise en ligne
 - Après chaque modification de `css/x3.css` ou `js/x3.js`, changer le `?v=` dans `index.html` pour que les téléphones chargent la nouvelle version (GitHub Pages garde les fichiers en cache 10 min).
+
+## Référencement (SEO)
+- `<head>` : titre, description, Open Graph, canonical et données structurées de la boutique (`OnlineStore`, Bamako, Mali) en JSON-LD.
+- Les fiches produits pour Google (`Product`, prix en FCFA/XOF) sont générées automatiquement à partir de `P` par `seoLD()` : rien à faire quand un produit change.
+- `sitemap.xml` liste la page et les photos produits : y ajouter la photo d’un nouveau produit (et mettre à jour `lastmod`).
