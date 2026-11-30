@@ -1,23 +1,13 @@
-/* retouches manuelles du mode sombre (façon Apple) */
+/* retouches manuelles */
 html[data-mode="dark"]{color-scheme:dark}
-html[data-mode="dark"] body{background:#000;color:#f3f2ef}
-/* scènes produits : fond gris éclairé pour que les souris noires restent visibles */
-[data-mode="dark"] .x3h{background:#000}
-[data-mode="dark"] .x3s{background:radial-gradient(110% 70% at 50% 34%,#5f6368 0%,#3a3a3c 38%,#1c1c1e 70%,#000 100%)}
-@media (min-width:821px){[data-mode="dark"] .x3s{background:radial-gradient(70% 85% at 64% 44%,#5f6368 0%,#3a3a3c 38%,#1c1c1e 70%,#000 100%)}}
-[data-mode="dark"] .x3im{filter:drop-shadow(0 0 1px #ffffff55) drop-shadow(0 18px 16px #00000080)}
-[data-mode="dark"] .sb .sbg{background:radial-gradient(closest-side,#5f6368 0%,#3a3a3c 45%,#1c1c1e 64%,transparent 74%)}
-[data-mode="dark"] .sb2{filter:drop-shadow(0 0 1px #ffffffaa) drop-shadow(0 0 22px #ffffff40) drop-shadow(0 18px 18px #00000080)}
-[data-mode="dark"] .x3l{background:#2c2c2ee6!important;color:#f3f2ef!important}
-[data-mode="dark"] .x3l small,[data-mode="dark"] .x3l span{color:#a1a1a6!important}
-[data-mode="dark"] .x3n{color:#c8a878!important}
-[data-mode="dark"] .x3p h2,[data-mode="dark"] .x3p h2 b{color:#f3f2ef}
-[data-mode="dark"] .x3skip{background:#ffffff1f!important;color:#f3f2ef!important}
-[data-mode="dark"] .btn.p3b,[data-mode="dark"] .promo3 .btn.p3b,[data-mode="dark"] #cd.cd .btn.p3b,[data-mode="dark"] .club .btn.p3b,[data-mode="dark"] .ask .btn.p3b{background:#3d5a80!important;color:#fff!important}
-[data-mode="dark"] .promo3,[data-mode="dark"] #cd.cd,[data-mode="dark"] .club{background:#1c1c1e!important;color:#f3f2ef!important}
-[data-mode="dark"] .p3c,[data-mode="dark"] .p3k,[data-mode="dark"] #cd .cdn span,[data-mode="dark"] .clr span,[data-mode="dark"] .akin{background:#2c2c2e!important;border-color:#38383a!important;color:#f3f2ef}
-[data-mode="dark"] .ask{background:#1c1c1e}
-[data-mode="dark"] .mk polygon{fill:#000;stroke:#f3f2ef}
-[data-mode="dark"] .mk text{fill:#f3f2ef}
-[data-mode="dark"] .btn.shr,[data-mode="dark"] .bt .btn.shr{background:transparent!important;color:#8fa9c9!important;border:0!important}
-[data-mode="dark"] .x3p h2 b{background:none!important;-webkit-text-fill-color:currentColor}
+html[data-mode="dark"] body{background:#0f0e0c;color:#ece7dc}
+html[data-mode="dark"] img{color-scheme:normal}
+html[data-mode="dark"] .ask{background:linear-gradient(180deg,#ffffff08,#ffffff00)}
+html[data-mode="dark"] .akin{background:#171511}
+/* scènes produits : projecteur clair pour que les souris restent visibles */
+[data-mode="dark"] .x3h{background:#0f0e0c}
+[data-mode="dark"] .x3s{background:radial-gradient(120% 75% at 50% 34%,#efe7d2 0%,#d2c6a9 32%,#7d7259 66%,#25221a 100%)}
+@media (min-width:821px){[data-mode="dark"] .x3s{background:radial-gradient(70% 85% at 64% 44%,#efe7d2 0%,#d2c6a9 32%,#7d7259 66%,#25221a 100%)}}
+[data-mode="dark"] .sb .sbg{background:radial-gradient(closest-side,#efe7d2 0%,#d2c6a9 40%,#7d7259 62%,transparent 74%)}
+[data-mode="dark"] .sb2{filter:drop-shadow(0 0 2px #f3e9d0cc) drop-shadow(0 0 26px #f3e9d0b0) drop-shadow(0 18px 18px #00000080)}
+[data-mode="dark"] .sb .sbg{left:58%;top:58%}
