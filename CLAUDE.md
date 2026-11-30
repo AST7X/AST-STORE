@@ -19,8 +19,12 @@ Langue du site et des échanges : **français**.
 - Respecter `prefers-reduced-motion` pour toute nouvelle animation.
 - Tester en local : `python3 -m http.server` puis ouvrir http://localhost:8000.
 
+## Style
+- Minimaliste façon Apple (choix du client, 30/11/2026) : fond blanc, tuiles gris clair `#f5f5f7`, texte `#1d1d1f`, gris `#6e6e73`, un seul accent bleu `#0071e3` (boutons principaux). Police système (SF Pro / Roboto), titres gras sans italique ni majuscules. Pas de noir et or, pas de rotation.
+- Les réglages de style finaux sont à la fin de `css/x3.css` (« Style minimaliste façon Apple »).
+
 ## Mode sombre, fidélité, contact
-- Mode sombre : bouton ☾/☀ en haut (`togMode()`, attribut `data-mode="dark"` sur `<html>`, choix gardé dans `localStorage` `ast_mode`). Le clair reste le mode par défaut.
+- Mode sombre : bouton ☾/☀ en haut (`togMode()`, attribut `data-mode="dark"` sur `<html>`, choix gardé dans `localStorage` `ast_mode`). Le clair reste le mode par défaut. Sombre façon Apple : noir, tuiles `#1c1c1e`, texte `#f5f5f7` ; la cinématique X3 et la Dragonfly ont un fond gris éclairé pour rester visibles.
 - `css/dark.css` est **généré** : après un changement de couleurs dans `index.html` ou `css/x3.css`, lancer `python3 outils/gendark.py` (retouches manuelles dans `outils/dark_extra.css`), puis changer son `?v=`.
 - Fidélité « AST Club » : `var FID` (1 point / 1 000 FCFA hors livraison, 100 points = 5 000 FCFA). Points calculés depuis les commandes du compte : validés quand le statut n’est plus « Envoyée sur WhatsApp », points utilisés notés dans le champ `promo` (« Fidélité : N pts »). Commande annulée ou remboursée = pas de points.
 - Section « Tu ne trouves pas ton produit ? » (`askR()`, aussi quand une recherche ne donne rien) : envoie le nom du produit sur WhatsApp.
