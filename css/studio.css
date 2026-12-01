@@ -276,6 +276,7 @@ html[data-skin="studio"]:not([data-mode="dark"]) .stk.fsh{color:#2e7d32}
 .tl5 li.ok,.tl5 li.now{opacity:1}
 .tl5 li.ok::before{background:var(--ac)}
 .tl5 li.now>span{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+.trktk{padding:12px 14px;border-radius:16px;background:var(--sf2);border:1px solid var(--ln);margin-bottom:14px;font-size:.92rem;line-height:1.7}.trktk b{color:var(--ac);word-break:break-all}
 .trkd{padding:12px 14px;border-radius:16px;background:var(--sf2);border:1px solid var(--ln);margin-bottom:14px;font-size:.92rem}
 .trki{margin:0 0 14px}.trki summary{cursor:pointer;color:var(--mut);font-size:.9rem;margin-bottom:6px}
 .trkc .btn.wa{display:block;text-align:center}

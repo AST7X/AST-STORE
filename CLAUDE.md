@@ -33,7 +33,7 @@ Langue du site et des échanges : **français**.
 ## Suivi de commande, pages légales, espace gérant
 - Page « Suivre ma commande » : vue `#v-suivi` (`openTrk()`, `trkR()`, `trkGo()`), lien direct `…/AST-STORE/#suivi=MG-XXXXXX` (ajouté au message WhatsApp de commande). Étapes déduites du statut de la commande par `tStep()` : « Envoyée sur WhatsApp » → « Paiement confirmé » → « Commandée chez le fournisseur » → « En route vers le Mali » → « Livrée » (« Annulée » / « Rembours… » = arrêt). Commandes sans compte gardées sur l’appareil dans `localStorage` `mg_gorders`.
 - Pages légales dans « Infos & aide » (`infoR()`) avec ancres `info-cgv`, `info-ret`, `info-conf`, `info-ml`, liens en bas de page (`openInfo(id)`). À compléter si le client fournit RCCM / NIF.
-- `admin.html` (non référencée, non liée) : générateur de message WhatsApp pour prévenir un client + liste des commandes Supabase avec changement d’étape. Pour qu’un compte gérant voie et modifie toutes les commandes, il faut une règle RLS côté Supabase (à faire par le client, rien n’a été changé dans la base), par exemple :
+- `admin.html` (non référencée, non liée) : générateur de message WhatsApp pour prévenir un client + liste des commandes Supabase avec changement d’étape et champ « code de suivi colis » (colonne `orders.tracking`, affichée au client dans « Suivre ma commande » avec lien 17track). Pour qu’un compte gérant voie et modifie toutes les commandes, il faut une règle RLS côté Supabase (à faire par le client, rien n’a été changé dans la base), par exemple :
   `create policy "admin lit" on orders for select using (auth.jwt()->>'email' = 'EMAIL_GERANT');`
   `create policy "admin modifie" on orders for update using (auth.jwt()->>'email' = 'EMAIL_GERANT');`
 

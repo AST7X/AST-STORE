@@ -12,8 +12,10 @@ create table if not exists public.orders (
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   email text, name text, ref text,
   items jsonb, total numeric, promo text, address text, fee numeric,
-  status text not null default 'Envoyée sur WhatsApp'
+  status text not null default 'Envoyée sur WhatsApp',
+  tracking text
 );
+alter table public.orders add column if not exists tracking text;
 create index if not exists orders_ref on public.orders(ref);
 alter table public.orders enable row level security;
 
