@@ -394,9 +394,9 @@ else h+='<p class="sm2" style="margin-top:18px">Astuce : avec un compte, toutes 
 $("v-suivi").innerHTML=h}
 function trkGo(){var i=$("trkn");if(!i)return;var n=i.value.trim().toUpperCase().replace(/\s+/g,"");if(n&&!/^MG-/.test(n))n="MG-"+n.replace(/^MG/,"");i.value=n;var r=$("trkr");if(!n){r.innerHTML="";return}
 try{history.replaceState(history.state,"","#suivi="+n)}catch(e){}
-function show(){var o=allOrders().filter(function(x){return String(x.id).toUpperCase()==n})[0];r.innerHTML=o?trkCard(o):trkNo(n)}
-if(cloud&&uid){r.innerHTML='<div class="box"><small>Recherche…</small></div>';refreshOrders().then(show,show)}else show()}
-function trkNo(n){return '<div class="box trkc"><b>Commande '+esc(n)+' introuvable sur cet appareil</b><p class="sm2">Les commandes passées sans compte ne sont visibles que sur le téléphone utilisé pour commander. Écris-nous, on te répond vite avec le suivi.</p><a class="btn wa" target="_blank" rel="noopener" href="'+wa("Bonjour, je souhaite suivre ma commande "+n+". Où en est-elle ?")+'">Demander le suivi sur WhatsApp</a></div>'}
+function show(x){var o=allOrders().filter(function(y){return String(y.id).toUpperCase()==n})[0];if(x&&x.ref){var u={st:x.status,tk:x.tracking||""};o=o?Object.assign({},o,u):Object.assign({id:x.ref,d:new Date(x.created_at).toLocaleDateString("fr-FR"),items:x.items||[],total:x.total,ad:x.gift?"Cartes cadeaux":""},u)}r.innerHTML=o?trkCard(o):trkNo(n)}
+if(cloud){r.innerHTML='<div class="box"><small>Recherche…</small></div>';(uid?refreshOrders():Promise.resolve()).then(function(){return sb.rpc("track_order",{oref:n})}).then(function(q){show(q&&q.data&&q.data[0])},function(){show()})}else show()}
+function trkNo(n){return '<div class="box trkc"><b>Commande '+esc(n)+' introuvable</b><p class="sm2">Vérifie le numéro reçu dans ton message WhatsApp. Sinon écris-nous, on te répond vite avec le suivi.</p><a class="btn wa" target="_blank" rel="noopener" href="'+wa("Bonjour, je souhaite suivre ma commande "+n+". Où en est-elle ?")+'">Demander le suivi sur WhatsApp</a></div>'}
 function trkCard(o){var k=tStep(o.st),dg=/cartes cadeaux/i.test(o.ad||""),d0=pDate(o.d),m=String(DELAI).match(/(\d+)\D+(\d+)\s*semaine/),h='<div class="box trkc"><div class="row"><b>'+esc(o.id)+'</b><small>'+esc(o.d||"")+'</small></div>';
 h+='<div class="trks">Statut : <b>'+esc(o.st||"Envoyée sur WhatsApp")+'</b></div>';
 if(k<0)h+='<p class="sm2">Cette commande est annulée ou en remboursement. Pour toute question, écris-nous sur WhatsApp.</p>';
@@ -625,7 +625,7 @@ function placeOrder(){
 if(!lastItems.length)return;
 orders.unshift({id:pend,d:new Date().toLocaleDateString("fr-FR"),items:lastItems.slice(),total:lastTotal,pr:lastPromo,ad:lastShip,fee:lastFee,st:"Envoyée sur WhatsApp"});
 if(!cur)sv("mg_gorders",orders.slice(0,30));
-if(cloud&&uid)sb.from("orders").insert({user_id:uid,email:cur,name:CNAME,ref:pend,items:lastItems.slice(),total:lastTotal,promo:lastPromo,address:lastShip,fee:lastFee,status:"Envoyée sur WhatsApp"}).then(function(){});
+if(cloud)sb.from("orders").insert({user_id:uid||null,email:uid?cur:null,name:uid?CNAME:(ship.nom||"").trim(),ref:pend,items:lastItems.slice(),total:lastTotal,promo:lastPromo,address:lastShip,fee:lastFee,status:"Envoyée sur WhatsApp"}).then(function(){});
 cart={};promo="";fidUse=0;save();
 var oid=pend,otot=lastTotal;setTimeout(function(){render();refreshPrices();acctR();openTrk(oid);var r=$("trkr");if(r)r.insertAdjacentHTML("afterbegin",'<div class="box okb"><b>✓ Commande envoyée sur WhatsApp</b><p>Prochaine étape : envoie <b>'+f(otot)+'</b> par Orange Money au <button class="num cpn" onclick="cpNum()">79 30 38 41</button>, puis la capture de confirmation dans la conversation WhatsApp.</p><small>Garde ce numéro pour suivre ta commande : <b>'+oid+'</b></small></div>');toast("✓ Commande envoyée sur WhatsApp")},600);
 }

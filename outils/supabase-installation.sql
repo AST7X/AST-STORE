@@ -40,3 +40,15 @@ create table if not exists public.user_data (
 alter table public.user_data enable row level security;
 create policy "client gère ses données" on public.user_data for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- 5) Commandes sans compte (invités) : enregistrées aussi, et suivi par numéro
+alter table public.orders alter column user_id drop not null;
+create policy "invité ajoute une commande" on public.orders for insert to anon
+  with check (user_id is null and status = 'Envoyée sur WhatsApp');
+create or replace function public.track_order(oref text)
+returns table(ref text, status text, tracking text, created_at timestamptz, total numeric, items jsonb, gift boolean)
+language sql stable security definer set search_path = public as $$
+  select ref, status, tracking, created_at, total, items, coalesce(address ilike 'Cartes cadeaux%', false)
+  from public.orders where ref = upper(trim(oref)) order by created_at desc limit 1;
+$$;
+grant execute on function public.track_order(text) to anon, authenticated;
