@@ -1,4 +1,4 @@
-/* AST Gaming – intro 3D Attack Shark X3 + animations 3D du site */
+/* AST Store – intro 3D Attack Shark X3 + animations 3D du site */
 (function () {
   "use strict";
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -157,7 +157,7 @@
     USB: ["Port USB-C", "Charge et mode filaire"], DG: ["Dongle 2.4G", "Sans fil sans latence"]
   };
   var STEPS = [
-    { t: "Attack Shark <b>X3</b>", n: "Nouveau chez AST Gaming", s: "La souris sans fil ultra-légère, présentée sous tous les angles.", li: ["49 g", "26 000 DPI", "Tri-mode"], a: [], cam: { f: [50, 50], s: 1, ry: -10, rx: 6 }, auto: 1 },
+    { t: "Attack Shark <b>X3</b>", n: "Nouveau chez AST Store", s: "La souris sans fil ultra-légère, présentée sous tous les angles.", li: ["49 g", "26 000 DPI", "Tri-mode"], a: [], cam: { f: [50, 50], s: 1, ry: -10, rx: 6 }, auto: 1 },
     { t: "Clic gauche et <b>clic droit</b>", n: "01 · Les clics", s: "Deux grands boutons pour un clic net et rapide à chaque tir.", a: ["L", "R"], cam: { f: [36, 44], s: 1.3, ry: 12, rx: 10 } },
     { t: "La <b>molette</b>", n: "02 · Molette", s: "Défilement cranté et précis pour changer d’arme, avec un clic central.", a: ["W"], cam: { f: [34, 40], s: 1.55, ry: 16, rx: 14 } },
     { t: "Boutons <b>latéraux</b>", n: "03 · Sous le pouce", s: "Deux boutons sur le côté : avancer, reculer, ou tes raccourcis en jeu.", a: ["S1", "S2"], cam: { f: [58, 46], s: 1.4, ry: -16, rx: 4 } },

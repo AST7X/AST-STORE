@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0c">
-<title>Espace gérant · AST Gaming</title>
+<title>Espace gérant · AST Store</title>
 <link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#0b0b0c;--sf:#151518;--sf2:#1c1c20;--ln:#ffffff14;--ln2:#ffffff26;--tx:#f3f1ec;--mut:#9c998f;--ac:#d9c59a;--ok:#6fcf8a;--bad:#ff8a80;color-scheme:dark}
@@ -47,7 +47,7 @@ td select{padding:8px 10px;min-width:180px}
 </head>
 <body>
 <div class="w">
-<header><div><h1>Espace gérant</h1><small>AST Gaming · page privée, non référencée</small></div><a class="btn gh" href="./">← Boutique</a></header>
+<header><div><h1>Espace gérant</h1><small>AST Store · page privée, non référencée</small></div><a class="btn gh" href="./">← Boutique</a></header>
 
 <!-- 1. Message de suivi pour un client -->
 <section class="card">
@@ -104,7 +104,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function f(n){return (Math.round(+n||0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
 function tel(t){var d=String(t||"").replace(/\D/g,"");if(d.length==8)d="223"+d;return d}
 function waLink(phone,text){var p=tel(phone);return "https://wa.me/"+(p||"")+"?text="+encodeURIComponent(text)}
-function build(ref,nom,st,tk){ref=(ref||"").trim().toUpperCase();var b=(nom?"Bonjour "+nom.trim()+", ":"Bonjour, ")+(TXT[st]||"").replace("{n}",ref||"");if(tk)b+="\n\nCode de suivi du colis : "+tk;if(ref)b+="\n\nSuivre ta commande : "+SITE+"#suivi="+ref;return b+"\n\nAST Gaming"}
+function build(ref,nom,st,tk){ref=(ref||"").trim().toUpperCase();var b=(nom?"Bonjour "+nom.trim()+", ":"Bonjour, ")+(TXT[st]||"").replace("{n}",ref||"");if(tk)b+="\n\nCode de suivi du colis : "+tk;if(ref)b+="\n\nSuivre ta commande : "+SITE+"#suivi="+ref;return b+"\n\nAST Store"}
 /* --- générateur de message --- */
 ST.forEach(function(s){var o=document.createElement("option");o.textContent=s;$("mSt").appendChild(o);var o2=o.cloneNode(true);$("fS").appendChild(o2)});
 $("mSt").value="Paiement confirmé";

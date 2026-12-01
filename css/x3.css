@@ -218,7 +218,7 @@ html,body{overflow-x:clip!important}
 .lg.l5 .tl:hover::after{transform:translateX(4px)}
 @media (min-width:720px){.lg.l5{grid-template-columns:repeat(4,1fr);grid-auto-rows:190px}.lg.l5 .tl{min-height:0}.lg.l5 .tl:first-child{grid-column:span 2;grid-row:span 2;min-height:0}.lg.l5 .tl:first-child h3{font-size:2.2rem}}
 
-/* ===== « Pourquoi AST Gaming » en bande sombre ===== */
+/* ===== « Pourquoi AST Store » en bande sombre ===== */
 #why .lg.l3{background:#0f0f0e;border-radius:26px;padding:10px;gap:10px;grid-template-columns:1fr}
 #why .lg.l3 .tl{background:#181714;border:1px solid #2a2823;color:#f4f1e8;border-radius:18px;padding:20px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
 #why .lg.l3 .tli{grid-row:span 2;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#f0d27a,#8f6b0c);font-size:1.6rem;margin:0!important;box-shadow:0 0 0 6px #c9a2271a,0 0 30px #c9a22744;animation:glw 3s ease-in-out infinite}

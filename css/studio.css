@@ -1,5 +1,5 @@
 /* =====================================================================
-   AST Gaming · thème « Studio »
+   AST Store · thème « Studio »
    Sombre par défaut, clair en option. Typographie forte, beaucoup d'espace,
    produits mis en scène sous une lumière douce. Aucune rotation.
    Pour revenir à l'ancien thème : retirer data-skin="studio" de <html>
@@ -47,6 +47,8 @@ html[data-skin="studio"] .bar button{color:var(--mut)}
 html[data-skin="studio"] .top{padding:16px 0}
 html[data-skin="studio"] .logo{font-weight:700;font-size:1.35rem;letter-spacing:-.03em;color:var(--tx)}
 html[data-skin="studio"] .mk polygon{fill:transparent;stroke:var(--tx);stroke-width:3}
+html[data-skin="studio"] .mk rect{fill:transparent;stroke:var(--ac);stroke-width:2.6}
+html[data-skin="studio"] .logo.lg span{font-weight:600;letter-spacing:-.02em}
 html[data-skin="studio"] .mk text{fill:var(--tx);font-style:normal;font-family:var(--disp);font-weight:800}
 html[data-skin="studio"] .ic{width:42px;height:42px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);color:var(--tx);font-size:1.1rem;transition:background .3s,border-color .3s}
 html[data-skin="studio"] .ic:hover{border-color:var(--ln2)}

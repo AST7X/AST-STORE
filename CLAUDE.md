@@ -1,4 +1,4 @@
-# AST Gaming – boutique en ligne
+# AST Store (ex « AST Gaming ») – boutique en ligne
 
 Site statique publié sur GitHub Pages : https://ast7x.github.io/AST-STORE/
 Boutique d’accessoires gaming au Mali (souris, claviers, casques, tapis, accessoires manette, cartes cadeaux).
