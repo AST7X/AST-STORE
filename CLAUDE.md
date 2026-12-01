@@ -8,7 +8,7 @@ Langue du site et des échanges : **français**.
 - `index.html` : toute la boutique (CSS et JS inline). Données principales dans le script :
   - `var P=[...]` produits (`id`, `c` catégorie, `n` nom, `d` description, `pr` prix, `cols` coloris avec clé d’image `im`, `sz` tailles)
   - `var PK=[...]` packs, `var OFFRE` / `PROMOS` codes promo, `var SPECS` / `ATTR` fiches techniques, `var IM` / `IMT` chemins d’images
-  - Commande via WhatsApp (+223 79 30 38 41), paiement Orange Money, compte client optionnel via Supabase (`config.js`, non versionné ici).
+  - Commande via WhatsApp (+223 79 30 38 41), paiement Orange Money, compte client optionnel via Supabase (`config.js` : URL du projet + clé publishable seulement ; tables et règles créées par `outils/supabase-installation.sql`).
 - `css/x3.css` + `js/x3.js` : intro 3D de la souris Attack Shark X3 (section `#x3h` en haut de la boutique, vraies photos `img/x3/*.webp` détourées sur fond transparent, effets CSS 3D) et animations 3D du site (inclinaison des cartes, titres, fenêtres).
   Les points des étiquettes (clics, molette…) sont en % de la photo dans `AP` de `js/x3.js`.
 - `img/` photos produits (`img/t/` miniatures, `img/c/` détourées), en WebP.

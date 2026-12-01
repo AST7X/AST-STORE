@@ -1,0 +1,40 @@
+-- AST Gaming : installation de la base Supabase (à coller en une fois dans SQL Editor, puis Run)
+-- Avant de lancer : remplace TON_EMAIL (ligne 6) par l'email du compte gérant.
+
+-- 1) Qui est le gérant
+create or replace function public.is_admin() returns boolean
+language sql stable as $$ select coalesce(auth.jwt()->>'email','') = 'TON_EMAIL' $$;
+
+-- 2) Commandes
+create table if not exists public.orders (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  email text, name text, ref text,
+  items jsonb, total numeric, promo text, address text, fee numeric,
+  status text not null default 'Envoyée sur WhatsApp'
+);
+create index if not exists orders_ref on public.orders(ref);
+alter table public.orders enable row level security;
+
+create policy "client lit ses commandes" on public.orders for select using (user_id = auth.uid());
+create policy "client ajoute ses commandes" on public.orders for insert with check (user_id = auth.uid() and status = 'Envoyée sur WhatsApp');
+create policy "admin lit" on public.orders for select using (public.is_admin());
+create policy "admin modifie" on public.orders for update using (public.is_admin());
+
+-- 3) Demande de remboursement par le client (seulement sur ses propres commandes)
+create or replace function public.request_refund(oref text) returns void
+language sql security definer set search_path = public as $$
+  update public.orders set status = 'Remboursement demandé'
+  where ref = oref and user_id = auth.uid();
+$$;
+
+-- 4) Panier, favoris et adresse du client
+create table if not exists public.user_data (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  cart jsonb, idx jsonb, sel jsonb, promo text, ship jsonb, fav jsonb,
+  updated_at timestamptz default now()
+);
+alter table public.user_data enable row level security;
+create policy "client gère ses données" on public.user_data for all
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
