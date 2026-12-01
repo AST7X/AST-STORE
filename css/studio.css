@@ -6,9 +6,9 @@
    et remettre css/dark.css (voir CLAUDE.md).
    ===================================================================== */
 html[data-skin="studio"]{
-  --bg:#f4f2ee;--bg2:#ebe8e2;--sf:#ffffff;--sf2:#f7f5f1;--ln:#1212120f;--ln2:#1212121f;
-  --tx:#121212;--mut:#6b675f;--ac:#8a6d3b;--ac2:#6f5528;--pbg:#121212;--ptx:#ffffff;
-  --st1:#ffffff;--st2:#ebe8e2;--st3:#e2ded6;--glass:#ffffffb8;--shd:#1212121f;
+  --bg:#f2f3f5;--bg2:#e8eaed;--sf:#ffffff;--sf2:#f6f7f9;--ln:#14161a0f;--ln2:#14161a1f;
+  --tx:#16181b;--mut:#6a6e75;--ac:#7d838c;--ac2:#5d636b;--pbg:#16181b;--ptx:#ffffff;
+  --st1:#ffffff;--st2:#e8eaed;--st3:#dfe2e6;--glass:#ffffffb8;--shd:#1212121f;
   --line:var(--ln2);--acc:var(--tx);--acc2:var(--tx);
   --disp:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -16,10 +16,19 @@ html[data-skin="studio"]{
   color-scheme:light;
 }
 html[data-skin="studio"][data-mode="dark"]{
-  --bg:#0b0b0c;--bg2:#111113;--sf:#151518;--sf2:#1c1c20;--ln:#ffffff12;--ln2:#ffffff22;
-  --tx:#f3f1ec;--mut:#9c998f;--ac:#d9c59a;--ac2:#b89b5e;--pbg:#f3f1ec;--ptx:#0b0b0c;
-  --st1:#57524a;--st2:#2a2825;--st3:#0b0b0c;--glass:#16161acc;--shd:#000000a6;
+  --bg:#0b0c0d;--bg2:#111214;--sf:#151619;--sf2:#1c1d21;--ln:#ffffff12;--ln2:#ffffff22;
+  --tx:#f2f3f5;--mut:#9a9da3;--ac:#c9ccd1;--ac2:#a3a8b0;--pbg:#f2f3f5;--ptx:#0b0c0d;
+  --st1:#4f5358;--st2:#26282b;--st3:#0b0c0d;--glass:#16161acc;--shd:#000000a6;
   color-scheme:dark;
+}
+/* Couleurs au choix du client : argent (défaut) ou noir et blanc « Apple » (data-tone="nb", clé ast_tone) */
+html[data-skin="studio"][data-tone="nb"]{
+  --bg:#ffffff;--bg2:#f5f5f7;--sf:#ffffff;--sf2:#f5f5f7;--tx:#1d1d1f;--mut:#6e6e73;--ac:#1d1d1f;--ac2:#000000;--pbg:#1d1d1f;--ptx:#ffffff;
+  --st1:#ffffff;--st2:#f5f5f7;--st3:#ececf0;
+}
+html[data-skin="studio"][data-tone="nb"][data-mode="dark"]{
+  --bg:#000000;--bg2:#0a0a0a;--sf:#1c1c1e;--sf2:#2c2c2e;--tx:#f5f5f7;--mut:#98989d;--ac:#f5f5f7;--ac2:#d2d2d7;--pbg:#f5f5f7;--ptx:#000000;
+  --st1:#3a3a3c;--st2:#1c1c1e;--st3:#000000;
 }
 html[data-skin="studio"] body{background:var(--bg);color:var(--tx);font-family:var(--body);letter-spacing:-.003em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 html[data-skin="studio"] ::selection{background:var(--ac);color:var(--ptx)}
@@ -48,7 +57,9 @@ html[data-skin="studio"] .top{padding:16px 0}
 html[data-skin="studio"] .logo{font-weight:700;font-size:1.35rem;letter-spacing:-.03em;color:var(--tx)}
 html[data-skin="studio"] .mk polygon{fill:transparent;stroke:var(--tx);stroke-width:3}
 html[data-skin="studio"] .mk rect{fill:transparent;stroke:var(--ac);stroke-width:2.6}
-html[data-skin="studio"] .logo.lg span{font-weight:600;letter-spacing:-.02em}
+html[data-skin="studio"] .mk path{stroke:var(--ac);stroke-width:2.8}
+html[data-skin="studio"] .mk .dot{fill:var(--ac)}
+html[data-skin="studio"] .logo.lg .aw{letter-spacing:-.04em;white-space:nowrap;font-weight:400}html[data-skin="studio"] .logo.lg .aw b{font-weight:800}html[data-skin="studio"] .logo.lg .aw u{text-decoration:none;color:var(--ac);font-weight:800}html[data-skin="studio"] .logo.lg .aw i{font-style:normal;font-weight:300}
 html[data-skin="studio"] .mk text{fill:var(--tx);font-style:normal;font-family:var(--disp);font-weight:800}
 html[data-skin="studio"] .ic{width:42px;height:42px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);color:var(--tx);font-size:1.1rem;transition:background .3s,border-color .3s}
 html[data-skin="studio"] .ic:hover{border-color:var(--ln2)}
@@ -302,3 +313,31 @@ button.cpn::after{content:" ⧉";opacity:.6;font-weight:400}
 .simr img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px}
 .simr span{display:block;font-size:.78rem;font-weight:600;line-height:1.2;max-height:2.4em;overflow:hidden}
 .simr small{color:var(--mut,#666);font-size:.74rem}
+
+/* ===== Accent argent / noir et blanc : plus aucune touche dorée (01/12/2026) ===== */
+html[data-skin="studio"] .pgbar,html[data-skin="studio"] .x3bar,html[data-skin="studio"] .x3seg i,html[data-skin="studio"] .ttl.f3::after,html[data-skin="studio"] .lg.l5 .tl::after,html[data-skin="studio"] .x3dots button.on,html[data-skin="studio"] .x3hint i::after{background:var(--ac)!important}
+html[data-skin="studio"] .x3s::before,html[data-skin="studio"] .lg.l5 .tl::before,html[data-skin="studio"] .promo3::before,html[data-skin="studio"] #cd.cd::before,html[data-skin="studio"] .cd::before{background:none!important}
+html[data-skin="studio"] .x3cine b{background:linear-gradient(100deg,var(--tx) 35%,var(--mut) 50%,var(--tx) 65%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html[data-skin="studio"] .x3cine small,html[data-skin="studio"] .x3st b,html[data-skin="studio"] .x3n,html[data-skin="studio"] .x3tag,html[data-skin="studio"] .adv span::after,html[data-skin="studio"] .rb-bs{color:var(--ac)!important}
+html[data-skin="studio"] .x3p h2 b{background:none!important;color:var(--ac)!important;-webkit-text-fill-color:currentColor!important}
+html[data-skin="studio"] .x3big{-webkit-text-stroke-color:var(--ln2)!important}
+html[data-skin="studio"] .x3lab circle{fill:var(--ac)!important}html[data-skin="studio"] .x3lab .rg{stroke:var(--ac)!important}
+html[data-skin="studio"] .x3ring,html[data-skin="studio"] .x3ring.b,html[data-skin="studio"] .rg3 .flr,html[data-skin="studio"] .x3tag{border-color:var(--ln2)!important}
+html[data-skin="studio"] .x3sw button.on{box-shadow:0 0 0 2px var(--ac)!important}
+html[data-skin="studio"] .x3l{border-left-color:var(--ac)!important}
+html[data-skin="studio"] .rb-nw{background:var(--pbg)!important;color:var(--ptx)!important}
+html[data-skin="studio"] .fidu input{accent-color:var(--ac)}
+html[data-skin="studio"] .akin:focus{border-color:var(--ac)!important;box-shadow:0 0 0 4px var(--ln2)!important}
+
+/* ===== Intro X3 identique en mode clair et sombre (01/12/2026) =====
+   La scène X3 garde toujours les couleurs du mode clair, pour que l'animation ne change pas. */
+html[data-skin="studio"][data-mode="dark"] .x3h{
+  --bg:#f2f3f5;--bg2:#e8eaed;--sf:#ffffff;--sf2:#f6f7f9;--ln:#14161a0f;--ln2:#14161a1f;
+  --tx:#16181b;--mut:#6a6e75;--ac:#7d838c;--ac2:#5d636b;--pbg:#16181b;--ptx:#ffffff;
+  --st1:#ffffff;--st2:#e8eaed;--st3:#dfe2e6;--glass:#ffffffb8;--shd:#1212121f;color-scheme:light}
+html[data-skin="studio"][data-tone="nb"][data-mode="dark"] .x3h{
+  --bg:#ffffff;--bg2:#f5f5f7;--sf:#ffffff;--sf2:#f5f5f7;--tx:#1d1d1f;--mut:#6e6e73;--ac:#1d1d1f;--ac2:#000000;--pbg:#1d1d1f;--ptx:#ffffff;
+  --st1:#ffffff;--st2:#f5f5f7;--st3:#ececf0}
+html[data-skin="studio"][data-mode="dark"] .x3h .x3im{filter:drop-shadow(0 26px 22px #0000002e) drop-shadow(0 6px 6px #0000001f)}
+@media(max-width:700px){html[data-skin="studio"][data-mode="dark"] .x3h .x3im{filter:drop-shadow(0 18px 16px #0000002a)}}
+html[data-skin="studio"][data-mode="dark"] a.fab{background:var(--sf2)}
