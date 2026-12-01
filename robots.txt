@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ast7x.github.io/AST-STORE/sitemap.xml
+Sitemap: https://aststore.pages.dev/sitemap.xml

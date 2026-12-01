@@ -1,6 +1,6 @@
 # AST Store (ex « AST Gaming ») – boutique en ligne
 
-Site statique publié sur GitHub Pages : https://ast7x.github.io/AST-STORE/
+Site statique publié sur Cloudflare Pages : https://aststore.pages.dev/ (projet Pages « aststore » relié au dépôt, se redéploie à chaque push sur main). L’ancienne adresse GitHub Pages https://ast7x.github.io/AST-STORE/ redirige vers la nouvelle (script en haut de `index.html` et `admin.html`). Achat prévu de aststore.com : il faudra remplacer `aststore.pages.dev` partout (SITE, seoLD, meta, sitemap, robots).
 Boutique d’accessoires gaming au Mali (souris, claviers, casques, tapis, accessoires manette, cartes cadeaux).
 Langue du site et des échanges : **français**.
 
@@ -14,7 +14,7 @@ Langue du site et des échanges : **français**.
 - `img/` photos produits (`img/t/` miniatures, `img/c/` détourées), en WebP.
 
 ## Règles
-- Pas de build : on édite les fichiers directement, GitHub Pages sert la branche principale.
+- Pas de build : on édite les fichiers directement, Cloudflare Pages (et GitHub Pages pour la redirection) servent la branche principale.
 - Garder le site léger sur mobile (la majorité des clients) et tester en 390 px de large.
 - Respecter `prefers-reduced-motion` pour toute nouvelle animation.
 - Tester en local : `python3 -m http.server` puis ouvrir http://localhost:8000.
@@ -31,7 +31,7 @@ Langue du site et des échanges : **français**.
 - Section « Tu ne trouves pas ton produit ? » (`askR()`, aussi quand une recherche ne donne rien) : envoie le nom du produit sur WhatsApp.
 
 ## Suivi de commande, pages légales, espace gérant
-- Page « Suivre ma commande » : vue `#v-suivi` (`openTrk()`, `trkR()`, `trkGo()`), lien direct `…/AST-STORE/#suivi=MG-XXXXXX` (ajouté au message WhatsApp de commande). Étapes déduites du statut de la commande par `tStep()` : « Envoyée sur WhatsApp » → « Paiement confirmé » → « Commandée chez le fournisseur » → « En route vers le Mali » → « Livrée » (« Annulée » / « Rembours… » = arrêt). Commandes sans compte gardées sur l’appareil dans `localStorage` `mg_gorders`.
+- Page « Suivre ma commande » : vue `#v-suivi` (`openTrk()`, `trkR()`, `trkGo()`), lien direct `https://aststore.pages.dev/#suivi=MG-XXXXXX` (ajouté au message WhatsApp de commande). Étapes déduites du statut de la commande par `tStep()` : « Envoyée sur WhatsApp » → « Paiement confirmé » → « Commandée chez le fournisseur » → « En route vers le Mali » → « Livrée » (« Annulée » / « Rembours… » = arrêt). Commandes sans compte gardées sur l’appareil dans `localStorage` `mg_gorders`.
 - Pages légales dans « Infos & aide » (`infoR()`) avec ancres `info-cgv`, `info-ret`, `info-conf`, `info-ml`, liens en bas de page (`openInfo(id)`). À compléter si le client fournit RCCM / NIF.
 - `admin.html` (non référencée, non liée) : générateur de message WhatsApp pour prévenir un client + liste des commandes Supabase avec changement d’étape et champ « code de suivi colis » (colonne `orders.tracking`, affichée au client dans « Suivre ma commande » avec lien 17track). Commandes sans compte aussi enregistrées (`user_id` null, règle « invité ») ; suivi par numéro depuis n’importe quel appareil via la fonction `track_order`. Pour qu’un compte gérant voie et modifie toutes les commandes, il faut une règle RLS côté Supabase (à faire par le client, rien n’a été changé dans la base), par exemple :
   `create policy "admin lit" on orders for select using (auth.jwt()->>'email' = 'EMAIL_GERANT');`
