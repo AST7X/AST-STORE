@@ -230,8 +230,7 @@ if(w&&o0){w.location.href=waLink(telOf(o0),build(o0.ref,(o0.name||"").split(" ")
 else say("Étape enregistrée ✓ Pense à prévenir le client (bouton « Prévenir »).",true);return true}
 /* Étape suivante en un geste : enregistre puis ouvre WhatsApp avec le message prêt (fenêtre ouverte tout de suite pour ne pas être bloquée) */
 function next(id,st,b){var w=null;try{w=window.open("about:blank","_blank")}catch(e){}save(id,st,b,w)}
-async function refresh(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(r.error){say("Impossible de lire les commandes : "+esc(r.error.message),false);rows=[]}else rows=r.data||[];stats();table();
-if(rows.length&&rows.every(function(o){return o.user_id==window.__uid}))say("Tu ne vois que tes propres commandes : l’accès gérant à toutes les commandes n’est pas encore activé dans la base de données.",false)}
+async function refresh(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(r.error){say("Impossible de lire les commandes : "+esc(r.error.message),false);rows=[]}else rows=r.data||[];stats();table();}
 /* --- avis clients --- */
 var avs=[];function aSay(t,ok){$("aMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
 var AST={attente:"À valider",publie:"Publié",refuse:"Refusé"};
