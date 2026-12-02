@@ -592,3 +592,27 @@ html[data-skin="studio"] .ads .adb{width:100%;margin:2px 0 0;padding:13px}
 .pym button em{flex-basis:100%;font-style:normal;font-weight:500;font-size:.74rem;color:var(--mut)}
 .pym button.on{border-color:var(--tx);background:var(--sf)}
 @media (prefers-reduced-motion:reduce){.pym button{transition:none}}
+
+/* Parrainage (Mon compte + panier) */
+.refb{display:flex;flex-direction:column;gap:12px;margin:16px 0;padding:22px 20px;border-radius:24px;background:var(--sf);border:1px solid var(--ln)}
+.refb>small:first-child{font:600 .7rem var(--body,inherit);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.refb>b{font:700 1.35rem/1.2 var(--disp,inherit);letter-spacing:-.025em;color:var(--tx);margin-top:-6px}
+.refb>b i{font-style:normal;font-weight:800}
+.refb>span{color:var(--mut);font-size:.92rem;line-height:1.45}.refb>span b{color:var(--tx)}
+.refb>.btn{width:100%;justify-content:center}
+.rfc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:18px;background:var(--sf2);border:1px solid var(--ln)}
+.rfc small{display:block;color:var(--mut);font-size:.76rem}
+.rfc strong{display:block;font:700 1.5rem/1.15 var(--disp,inherit);letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--tx)}
+.refb .rfw{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.rfs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rfs>div{padding:12px 8px;border-radius:16px;background:var(--sf2);border:1px solid var(--ln);text-align:center;min-width:0}
+.rfs b{display:block;font:700 1.05rem/1.2 var(--disp,inherit);letter-spacing:-.02em;color:var(--tx);white-space:nowrap}
+.rfs small{display:block;color:var(--mut);font-size:.74rem;margin-top:2px}
+.rfl{list-style:none;margin:0;padding:0}
+.rfl li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--ln);font-size:.9rem}
+.rfl em{font-style:normal;color:var(--mut);font-size:.82rem;text-align:right}.rfl em.ok{color:var(--tx);font-weight:600}
+.rfby{padding:12px 14px;border-radius:14px;background:var(--sf2);font-size:.9rem;color:var(--mut)}.rfby b{color:var(--tx)}
+.rfin small{display:block;color:var(--mut);margin-bottom:8px}.rfin .promo{margin:0}
+.rfn{color:var(--mut);font-size:.78rem;line-height:1.4}
+.rfx{line-height:1.45}
+@media (min-width:900px){.refb{padding:26px 26px}}

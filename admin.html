@@ -102,6 +102,14 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div class="msg" id="kMsg"></div>
 </section>
 
+<!-- 2 ter. Parrainages -->
+<section class="card hide" id="rfc">
+<h2>🎁 Parrainages</h2>
+<p class="m">Un ami invité a 2 000 FCFA sur sa première commande (« Parrainage bienvenue » dans la commande). Le parrain gagne 2 000 FCFA quand la commande de l’ami passe à « Paiement confirmé » ; il les utilise dans son panier (« Crédit parrainage »). Le site exige qu’il reste au moins 2 000 FCFA de produits à payer après réduction. Vérifie ces lignes avant de confirmer un paiement.</p>
+<div class="stats" id="rS" style="margin:12px 0"></div>
+<div id="rL"><small>Chargement…</small></div>
+</section>
+
 <!-- 3. Commandes en ligne (comptes clients) -->
 <section class="card">
 <h2>📦 Commandes des comptes clients</h2>
@@ -253,13 +261,20 @@ h+='<div class="av"><div class="row" style="margin:0;justify-content:space-betwe
 $("kL").innerHTML=h||'<small>'+(fs=="a"?"Aucun panier à relancer pour le moment 👍":"Rien ici pour le moment.")+'</small>';
 [].forEach.call($("kL").querySelectorAll("a[data-k]"),function(a){a.addEventListener("click",function(){var c=cks[+a.getAttribute("data-k")];sb.rpc("cart_mark",{k:c.k,del:false}).then(function(){c.relanced_at=new Date().toISOString();setTimeout(ckR,400)})})});
 [].forEach.call($("kL").querySelectorAll("button[data-d]"),function(b){b.onclick=async function(){var c=cks[+b.getAttribute("data-d")];b.disabled=true;var r=await sb.rpc("cart_mark",{k:c.k,del:true});if(r.error){b.disabled=false;$("kMsg").textContent="Non retiré : "+r.error.message;return}cks.splice(cks.indexOf(c),1);ckR()}})}
+async function rfLoad(){var r=await sb.rpc("ref_list");
+if(r.error){$("rL").innerHTML='<small>'+(/ref_list/.test(r.error.message)?"Pas encore activé : lance outils/supabase-parrainage.sql dans Supabase (SQL Editor).":"Impossible de lire les parrainages : "+esc(r.error.message))+'</small>';return}
+var d=r.data||[],pm={},nv=0,h="";d.forEach(function(x){if(x.filleul_paye)nv++;var k=x.parrain_email||"?";if(!pm[k])pm[k]={n:x.parrain,e:k,g:x.gagne,u:x.utilise,f:[]};pm[k].f.push(x)});
+var tg=0,tu=0;Object.keys(pm).forEach(function(k){tg+=pm[k].g;tu+=pm[k].u});
+$("rS").innerHTML='<div class="stat"><small>Amis invités</small><b>'+d.length+'</b><i>'+nv+' avec commande payée</i></div><div class="stat"><small>Crédits gagnés</small><b>'+f(tg)+'</b><i>par les parrains</i></div><div class="stat"><small>Crédits à utiliser</small><b>'+f(Math.max(0,tg-tu))+'</b><i>'+f(tu)+' déjà utilisés</i></div>';
+Object.keys(pm).forEach(function(k){var p=pm[k];h+='<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(p.n||"Sans nom")+'</b><span class="pill">Reste '+f(Math.max(0,p.g-p.u))+'</span></div><small>'+esc(p.e)+' · gagné '+f(p.g)+' · utilisé '+f(p.u)+'</small><ul style="margin:8px 0 0;padding-left:18px">'+p.f.map(function(x){return '<li><small><b>'+esc(x.filleul||"Sans nom")+'</b> ('+esc(x.filleul_email||"")+') · invité le '+new Date(x.created_at).toLocaleDateString("fr-FR")+' · '+(x.filleul_paye?'✓ commande payée':'pas encore de commande payée')+(x.bienvenue?' · bienvenue utilisée sur '+esc(x.bienvenue):'')+'</small></li>'}).join("")+'</ul></div>'});
+$("rL").innerHTML=h||'<small>Aucun parrainage pour le moment.</small>'}
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("kF").onchange=ckR;ckLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
-$("rB").onclick=function(){pvC={};refresh();ckLoad()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
+$("rB").onclick=function(){pvC={};refresh();ckLoad();rfLoad()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
 $("fQ").oninput=table;$("fS").onchange=table})();
 </script>
 </body>

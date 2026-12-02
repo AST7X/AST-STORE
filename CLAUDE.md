@@ -77,3 +77,9 @@ Langue du site et des échanges : **français**.
 - Le site enregistre le panier dès qu'il contient des produits **et** un téléphone (`cartSync()` appelée par `render()`, 2,5 s après le dernier changement) → `rpc/cart_save` (clé aléatoire par appareil `localStorage` `ast_ck`). Panier vidé = ligne effacée ; commande envoyée = `cart_done` (`placeOrder()`).
 - `admin.html` rubrique « 🛒 Paniers abandonnés » (`ckLoad()`, `cart_list` réservé à `is_admin()`) : nom, téléphone, contenu, total, « Relancer sur WhatsApp » (message prêt `ckMsg()`, note « relancé » via `cart_mark`) et « Retirer ».
 - SQL : `outils/supabase-paniers.sql` (table `carts`, paniers effacés après 60 jours). Mention ajoutée dans Confidentialité.
+
+## Parrainage (02/12/2026)
+- « Invite un ami : 2 000 FCFA pour toi et pour lui » (`var REF={val:2000,min:2000}`, `refSt`, `refH()` dans Mon compte, `refLoad()` / `refClaim()` / `refIn()`). Lien `https://aststore.pages.dev/#ref=CODE` (gardé dans `localStorage` `ast_ref` jusqu'à la connexion) ou code tapé dans Mon compte avant la 1re commande.
+- L'ami : 2 000 FCFA sur une commande (« Parrainage bienvenue : −2 000 FCFA » dans `promo`). Le parrain : 2 000 FCFA par ami dont une commande est payée, utilisés dans le panier (« Crédit parrainage : −N FCFA »). Compte requis pour les deux.
+- **Règle du client** : parrainage et points fidélité ne s'appliquent que s'il reste au moins `REF.min` (2 000 FCFA) de produits à payer après réduction, hors cartes cadeaux (`room` dans `render()`).
+- SQL : `outils/supabase-parrainage.sql` (tables `ref_codes`, `referrals`, fonctions `ref_my`, `ref_claim`, `ref_list` gérant ; déjà lancé le 02/12). Anti-abus : pas soi-même, pas à deux sens, pas un compte qui a déjà commandé, max 10 filleuls/jour/parrain. `admin.html` rubrique « 🎁 Parrainages » (`rfLoad()`).
