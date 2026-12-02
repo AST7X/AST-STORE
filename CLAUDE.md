@@ -58,3 +58,7 @@ Langue du site et des échanges : **français**.
 - Bouton rond WhatsApp `#waf` (`wafUp()`, styles en bas de `css/studio.css`) : caché pendant l’intro X3 et dans le panier, message prérempli selon la page, petite étiquette « Une question ? » une fois par visite.
 - Vues produits / visites : `pvAdd(id)` (0 = visite du site, une fois par session) → `rpc/pv_add`. SQL : `outils/supabase-stats.sql` (table `product_views` par jour, `pv_stats` et `pv_days` réservées à `is_admin()`).
 - `admin.html` rubrique « Statistiques » : période, chiffre d’affaires (commandes payées = statut après « Envoyée sur WhatsApp », hors annulées/remboursées), panier moyen, attente de paiement, visites, courbe des ventes, produits les plus commandés (lu dans le texte des `items`) et les plus vus.
+
+## Panier et paiement (02/12/2026)
+- Vue `#v-cart` en 3 étapes numérotées (`.ckh`/`.ckn`) : 1 Mon panier, 2 Livraison (✓ quand l’adresse est complète, `#ckn2.ok`), 3 Paiement. Sur ordinateur (≥ 900 px) : panier + livraison à gauche, paiement à droite (`.ckg`). Livraison et paiement cachés quand le panier est vide (`ckShow()`).
+- Bloc Orange Money `#paybox` rendu par `payR(total, tp, ok)` à chaque `render()` : montant à envoyer, numéro + bouton « Copier », 4 étapes, lien « Déjà payé ? Envoyer la preuve ». Bouton final « Commander sur WhatsApp » (`.cta`, icône `WAI`) sous le paiement. Styles en bas de `css/studio.css`.

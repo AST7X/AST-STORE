@@ -432,3 +432,62 @@ html[data-skin="studio"] .btn.rvb,.btn.rvb{background:transparent;color:var(--tx
 .totop{bottom:calc(142px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.waf,.waf span{transition:none}}
 .totop{right:20px}
+
+/* ---------- Panier et paiement (02/12/2026) ---------- */
+html[data-skin="studio"] .ckh{display:flex;align-items:center;gap:12px}
+.ckn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--pbg);color:var(--ptx);font:700 .9rem/1 var(--disp,inherit);letter-spacing:0;transition:background .4s var(--e),color .4s var(--e)}
+.ckn.ok{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ln2);font-size:0}
+.ckn.ok::after{content:"✓";font-size:.95rem}
+html[data-skin="studio"] .row.tot{padding-top:16px}
+html[data-skin="studio"] .row.tot b:first-child{font-size:1.05rem}
+html[data-skin="studio"] .row.tot .pr{font-size:1.7rem;letter-spacing:-.03em}
+html[data-skin="studio"] .promo .in::placeholder{text-transform:none;letter-spacing:0}
+/* Bloc Orange Money */
+html[data-skin="studio"] .box.pay{padding:22px;display:flex;flex-direction:column;gap:18px}
+.pyh{display:flex;align-items:center;gap:12px}
+.pyh b{display:block;font-family:var(--disp,inherit);font-size:1.1rem;letter-spacing:-.01em}
+.pyh small{display:block;color:var(--mut);font-size:.84rem;line-height:1.4;margin-top:2px}
+.omb{flex:0 0 auto;width:40px;height:40px;border-radius:11px;background:#ff7900;color:#fff;display:flex;align-items:center;justify-content:center;font:800 .78rem/1 var(--disp,inherit);letter-spacing:.02em}
+.pyc{border-radius:18px;background:var(--sf2);border:1px solid var(--ln);overflow:hidden}
+.pya{padding:18px 18px 14px;text-align:center}
+.pya small,.pyn small{display:block;color:var(--mut);font-size:.78rem;letter-spacing:.01em}
+.pya strong{display:block;font:700 2.3rem/1.1 var(--disp,inherit);letter-spacing:-.04em;margin-top:4px;color:var(--tx)}
+.pyn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--ln2)}
+.pyn b{display:block;font:700 1.35rem/1.2 var(--disp,inherit);letter-spacing:.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.pyk{position:relative;flex:0 0 auto;border:0;border-radius:999px;padding:11px 18px;background:var(--pbg);color:var(--ptx);font:600 .88rem/1 var(--body,inherit);cursor:pointer;overflow:hidden;transition:transform .2s var(--e)}
+.pyk:active{transform:scale(.96)}
+.pyk i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;opacity:0;transition:opacity .3s var(--e)}
+.pyk span{transition:opacity .3s var(--e)}
+.pyk.ok i{opacity:1}.pyk.ok span{opacity:0}
+.pys{list-style:none;margin:0;padding:0;counter-reset:py}
+.pys li{counter-increment:py;position:relative;padding:0 0 16px 40px}
+.pys li:last-child{padding-bottom:0}
+.pys li::before{content:counter(py);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ln2);display:flex;align-items:center;justify-content:center;font:600 .8rem/1 var(--disp,inherit);color:var(--tx);background:var(--sf)}
+.pys li:not(:last-child)::after{content:"";position:absolute;left:13px;top:30px;bottom:4px;width:1px;background:var(--ln2)}
+.pys b{display:block;font-size:.95rem;font-weight:600;line-height:1.35;padding-top:3px}
+.pys span{display:block;color:var(--mut);font-size:.84rem;line-height:1.4;margin-top:2px}
+.pyf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-top:14px;border-top:1px solid var(--ln2);font-size:.82rem;color:var(--mut)}
+.pyl{display:inline-flex;align-items:center;gap:6px}
+.pyl svg{width:15px;height:15px;flex:0 0 auto}
+html[data-skin="studio"] .pyf .lnk{color:var(--tx);font-size:.84rem;padding:0}
+/* Bouton final « Commander sur WhatsApp » */
+html[data-skin="studio"] #co .btn.wa.cta{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 0;padding:17px 22px;border:0;border-radius:999px;background:var(--pbg);color:var(--ptx);font-size:1rem;font-weight:600;box-shadow:0 10px 30px -12px var(--shd);transition:transform .25s var(--e),box-shadow .25s var(--e),opacity .3s}
+html[data-skin="studio"] #co .btn.wa.cta span{flex:1;text-align:left}
+html[data-skin="studio"] #co .btn.wa.cta b{font-family:var(--disp,inherit);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+html[data-skin="studio"] #co .btn.wa.cta:hover{transform:translateY(-1px);box-shadow:0 16px 36px -14px var(--shd)}
+html[data-skin="studio"] #co .btn.wa.cta:active{transform:scale(.985)}
+html[data-skin="studio"] #co .btn.wa.cta:disabled{opacity:.35;box-shadow:none;transform:none}
+.wai{width:22px;height:22px;flex:0 0 auto}
+html[data-skin="studio"] #co .sm2,html[data-skin="studio"] #co .err{text-align:center;margin-top:10px}
+/* Arrivée douce du bloc paiement */
+@media (prefers-reduced-motion:no-preference){
+  #v-cart .ckx{animation:ckIn .6s var(--e) both}
+  @keyframes ckIn{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+}
+/* Ordinateur : panier et livraison à gauche, paiement à droite */
+@media (min-width:900px){
+  .ckg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 36px;align-items:start}
+  .ckg.one{display:block}
+}
+html[data-skin="studio"] #co .btn.wa.cta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:440px){html[data-skin="studio"] #co .btn.wa.cta{justify-content:center}html[data-skin="studio"] #co .btn.wa.cta span{flex:0 1 auto}html[data-skin="studio"] #co .btn.wa.cta b{display:none}}
