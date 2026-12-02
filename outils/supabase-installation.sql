@@ -52,3 +52,9 @@ language sql stable security definer set search_path = public as $$
   from public.orders where ref = upper(trim(oref)) order by created_at desc limit 1;
 $$;
 grant execute on function public.track_order(text) to anon, authenticated;
+
+-- 6) Droits d'accès aux tables (sans eux : « permission denied », commandes non enregistrées)
+grant insert on public.orders to anon;
+grant select, insert, update on public.orders to authenticated;
+grant select, insert, update, delete on public.user_data to authenticated;
+grant usage on all sequences in schema public to anon, authenticated;
