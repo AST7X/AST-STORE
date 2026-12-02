@@ -424,7 +424,7 @@ h+='<a class="btn wa" target="_blank" rel="noopener" href="'+wa("Bonjour, une qu
 function hashR(){var h=decodeURIComponent(location.hash||"");var mp=h.match(/^#p=(\d+)/);if(mp){if(pr(+mp[1]))openP(+mp[1])}else if(/^#suivi/.test(h)){var n=(h.split("=")[1]||"");openTrk(n)}else if(/^#stop=/.test(h))nlStop(h.slice(6))}
 window.addEventListener("hashchange",hashR);
 function cpTk(n){function ok(){toast("Code de suivi copié ✓")}try{navigator.clipboard.writeText(n).then(ok,ok)}catch(e){ok()}}
-var WAVE="";
+var WAVE="79303841";
 var PAYS={om:{n:"Orange Money",num:"79303841",b:"OM"},wv:{n:"Wave",num:WAVE,b:"W"}};
 var pay="om";try{if(WAVE&&localStorage.getItem("ast_pay")=="wv")pay="wv"}catch(e){}
 function pm(){return PAYS[pay]||PAYS.om}
