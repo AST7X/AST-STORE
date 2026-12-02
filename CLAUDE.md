@@ -83,3 +83,6 @@ Langue du site et des échanges : **français**.
 - L’ami : 1 000 FCFA sur une commande (« Parrainage bienvenue : −1 000 FCFA » dans `promo`). Le parrain : 1 000 FCFA, une seule fois par ami, quand l’ami a une commande payée OU est actif 10 jours différents sur au moins 30 jours (`referrals.seen_days`, compté par `ref_my`), utilisés dans le panier (« Crédit parrainage : −N FCFA »). Compte requis pour les deux.
 - **Règle du client** : parrainage et points fidélité ne s'appliquent que s'il reste au moins `REF.min` (2 000 FCFA) de produits à payer après réduction, hors cartes cadeaux (`room` dans `render()`).
 - SQL : `outils/supabase-parrainage.sql` (tables `ref_codes`, `referrals`, fonctions `ref_my`, `ref_claim`, `ref_list` gérant ; déjà lancé le 02/12). Anti-abus : pas soi-même, pas à deux sens, pas un compte qui a déjà commandé, max 10 filleuls/jour/parrain. `admin.html` rubrique « 🎁 Parrainages » (`rfLoad()`).
+
+## Images des catégories (02/12/2026)
+- Tuiles catégories (`landR()`) et boutons raccourcis `#qn` : `img/cat/<catégorie>.webp` (640×480) et `img/cat/<catégorie>-s.webp` (112×112). Vraies photos détourées (R1 noire, K61 noir, tapis topographique, V9 noir, housse manette noire, carte PlayStation), produit droit sur un panneau clair identique dans tous les thèmes. Styles en bas de `css/studio.css`.
