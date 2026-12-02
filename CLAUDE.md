@@ -48,3 +48,8 @@ Langue du site et des échanges : **français**.
 - `<head>` : titre, description, Open Graph, canonical et données structurées de la boutique (`OnlineStore`, Bamako, Mali) en JSON-LD.
 - Les fiches produits pour Google (`Product`, prix en FCFA/XOF) sont générées automatiquement à partir de `P` par `seoLD()` : rien à faire quand un produit change.
 - `sitemap.xml` liste la page et les photos produits : y ajouter la photo d’un nouveau produit (et mettre à jour `lastmod`).
+
+## Fiche produit (02/12/2026)
+- Ordre : photo, nom, note moyenne (`rvLine`), coloris, **disponibilité** (`avH` : en stock / plus que N / sur commande avec dates / épuisé + « préviens-moi » WhatsApp), caractéristiques, avis clients (`rvH`), « Produits similaires » (même catégorie, prix proche) et « Va bien avec » (`CMP` : catégories complémentaires), barre prix + panier collée en bas. Sur ordinateur (≥ 900 px) la fiche passe en deux colonnes, photo fixe à gauche.
+- Stock à Bamako : `var STOCK={id:quantité}` dans `index.html` (ex. `{2:3}`) ; « Plus que N en stock » à 3 ou moins. L’ancien `ENSTOCK` / `EN_STOCK` marche toujours (= en stock sans quantité).
+- Avis clients : **uniquement de vrais avis**, jamais d’avis inventés. Table `reviews` créée par `outils/supabase-avis.sql` ; le client dépose via `rpc/review_add` (avec ou sans compte, « Achat vérifié » si son compte a une commande payée de ce produit, 1 avis par compte et par produit). Un avis reste « en attente » jusqu’à « Publier » dans `admin.html` (rubrique « Avis clients », réponse de la boutique possible). Les étoiles s’affichent aussi sur les cartes produits. Quand une commande est « Livrée », la page « Suivre ma commande » propose « Noter » pour chaque produit.

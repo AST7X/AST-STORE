@@ -41,6 +41,7 @@ td select{padding:8px 10px;min-width:180px}
 .hide{display:none}
 .scroll{overflow-x:auto}
 @media(max-width:640px){.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}.scroll thead{display:none}.scroll tr{border:1px solid var(--ln);border-radius:14px;padding:6px 12px;margin-bottom:10px}.scroll td{border:0;padding:6px 0}td select{min-width:0;width:100%}}
+.av{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:var(--sf2)}.av p{margin:6px 0}.av .st{letter-spacing:1px}.av textarea{min-height:60px;margin-top:6px}.av .row{margin-top:8px}.av .btn{padding:9px 16px}
 .tkr{display:flex;gap:6px;margin-top:6px}.tkr .tk{flex:1;min-width:0;width:auto;padding:7px 9px;font-size:.85rem}.tkr .tkb{padding:7px 10px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;font-weight:700;cursor:pointer}
 </style>
 <script src="config.js"></script>
@@ -81,6 +82,15 @@ td select{padding:8px 10px;min-width:180px}
 <div class="msg" id="lMsg"></div>
 </section>
 
+<!-- 3. Avis clients à valider -->
+<section class="card hide" id="avc">
+<h2>⭐ Avis clients</h2>
+<p class="m">Les avis laissés sur les fiches produits arrivent ici. Ils ne sont visibles sur le site qu’après « Publier ». Tu peux ajouter une réponse de la boutique.</p>
+<div class="row" style="margin:0 0 10px"><select id="aF" style="width:auto"><option value="attente">À valider</option><option value="publie">Publiés</option><option value="refuse">Refusés</option><option value="">Tous</option></select></div>
+<div id="aL"></div>
+<div class="msg" id="aMsg"></div>
+</section>
+
 <section class="card">
 <h2>💡 Rappels</h2>
 <p class="m">Étapes vues par le client : Envoyée sur WhatsApp → Paiement confirmé → Commandée chez le fournisseur → En route vers le Mali → Livrée. Un statut contenant « Annulée » ou « Remboursement » arrête le suivi.</p>
@@ -96,7 +106,7 @@ var TXT={
 "Paiement confirmé":"ton paiement pour la commande {n} est bien reçu ✅. Nous lançons ta commande.",
 "Commandée chez le fournisseur":"ta commande {n} est passée chez notre fournisseur 🛍️. Livraison estimée : 3 à 4 semaines.",
 "En route vers le Mali":"bonne nouvelle, ta commande {n} est en route vers le Mali ✈️.",
-"Livrée":"ta commande {n} est livrée 🎉. Merci pour ta confiance et bon jeu ! Envoie-nous une photo de ton setup, on adore.",
+"Livrée":"ta commande {n} est livrée 🎉. Merci pour ta confiance et bon jeu ! Envoie-nous une photo de ton setup, on adore. Et si tu as 1 minute, laisse ton avis sur le produit depuis le lien ci-dessous ⭐",
 "Annulée":"ta commande {n} est annulée. Écris-nous si tu as la moindre question.",
 "Remboursée":"le remboursement de ta commande {n} est effectué. Merci de ta patience."};
 function $(i){return document.getElementById(i)}
@@ -104,7 +114,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function f(n){return (Math.round(+n||0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
 function tel(t){var d=String(t||"").replace(/\D/g,"");if(d.length==8)d="223"+d;return d}
 function waLink(phone,text){var p=tel(phone);return "https://wa.me/"+(p||"")+"?text="+encodeURIComponent(text)}
-function build(ref,nom,st,tk){ref=(ref||"").trim().toUpperCase();var b=(nom?"Bonjour "+nom.trim()+", ":"Bonjour, ")+(TXT[st]||"").replace("{n}",ref||"");if(tk)b+="\n\nCode de suivi du colis : "+tk;if(ref)b+="\n\nSuivre ta commande : "+SITE+"#suivi="+ref;return b+"\n\nAST Store"}
+function build(ref,nom,st,tk){ref=(ref||"").trim().toUpperCase();var b=(nom?"Bonjour "+nom.trim()+", ":"Bonjour, ")+(TXT[st]||"").split("{n}").join(ref||"");if(tk)b+="\n\nCode de suivi du colis : "+tk;if(ref)b+="\n\nSuivre ta commande : "+SITE+"#suivi="+ref;return b+"\n\nAST Store"}
 /* --- générateur de message --- */
 ST.forEach(function(s){var o=document.createElement("option");o.textContent=s;$("mSt").appendChild(o);var o2=o.cloneNode(true);$("fS").appendChild(o2)});
 $("mSt").value="Paiement confirmé";
@@ -137,7 +147,18 @@ if(r.error||!r.data||!r.data.length){say("Étape non enregistrée : ton compte n
 rows.forEach(function(o){if(String(o.id)==String(id))o.status=st});stats();table();say("Étape enregistrée ✓ Pense à prévenir le client.",true)}
 async function refresh(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(r.error){say("Impossible de lire les commandes : "+esc(r.error.message),false);rows=[]}else rows=r.data||[];stats();table();
 if(rows.length&&rows.every(function(o){return o.user_id==window.__uid}))say("Tu ne vois que tes propres commandes : l’accès gérant à toutes les commandes n’est pas encore activé dans la base de données.",false)}
-async function enterAdm(u){window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+/* --- avis clients --- */
+var avs=[];function aSay(t,ok){$("aMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+var AST={attente:"À valider",publie:"Publié",refuse:"Refusé"};
+async function avLoad(){var q=sb.from("reviews").select("id,created_at,product_id,product_name,name,rating,body,verified,reply,status").order("created_at",{ascending:false}).limit(300),fs=$("aF").value;if(fs)q=q.eq("status",fs);var r=await q;
+if(r.error){$("aL").innerHTML='<small>'+(/reviews/.test(r.error.message)?"Les avis ne sont pas encore activés : lance outils/supabase-avis.sql dans Supabase (SQL Editor).":"Impossible de lire les avis : "+esc(r.error.message))+'</small>';return}
+avs=r.data||[];var h="";avs.forEach(function(a){h+='<div class="av"><div><span class="st">'+"★★★★★".slice(0,a.rating)+'<span style="opacity:.25">'+"★★★★★".slice(a.rating)+'</span></span> <b>'+esc(a.name)+'</b> '+(a.verified?'<span class="pill">✓ Achat vérifié</span> ':'')+'<span class="pill">'+esc(AST[a.status]||a.status)+'</span></div><small>'+esc(a.product_name||("Produit n° "+a.product_id))+' · '+esc(new Date(a.created_at).toLocaleDateString("fr-FR"))+'</small>'+(a.body?'<p>'+esc(a.body)+'</p>':'')+'<textarea data-r="'+a.id+'" placeholder="Réponse d’AST Store (facultatif, visible sous l’avis)">'+esc(a.reply||"")+'</textarea><div class="row">'+(a.status!="publie"?'<button class="btn" data-a="publie" data-id="'+a.id+'">Publier</button>':'<button class="btn gh" data-a="publie" data-id="'+a.id+'">Enregistrer la réponse</button>')+(a.status!="refuse"?'<button class="btn gh" data-a="refuse" data-id="'+a.id+'">Refuser</button>':'')+'<button class="btn gh" data-a="del" data-id="'+a.id+'">Supprimer</button></div></div>'});
+$("aL").innerHTML=h||'<small>Aucun avis ici pour le moment.</small>';
+[].forEach.call($("aL").querySelectorAll("button[data-a]"),function(b){b.onclick=function(){avAct(b.getAttribute("data-id"),b.getAttribute("data-a"),b)}})}
+async function avAct(id,a,b){b.disabled=true;var r;if(a=="del"){if(!confirm("Supprimer définitivement cet avis ?")){b.disabled=false;return}r=await sb.from("reviews").delete().eq("id",id).select("id")}else{var t=$("aL").querySelector('textarea[data-r="'+id+'"]');r=await sb.from("reviews").update({status:a,reply:(t&&t.value.trim())||null}).eq("id",id).select("id")}
+b.disabled=false;if(r.error||!r.data||!r.data.length){aSay("Non enregistré : ton compte n’a pas le droit de modérer les avis (fonction is_admin dans Supabase).",false);return}
+aSay(a=="publie"?"Avis publié ✓ Il est visible sur la fiche produit.":a=="refuse"?"Avis refusé, il ne sera pas affiché.":"Avis supprimé.",true);avLoad()}
+async function enterAdm(u){$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
