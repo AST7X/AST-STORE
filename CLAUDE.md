@@ -37,6 +37,10 @@ Langue du site et des échanges : **français**.
   `create policy "admin lit" on orders for select using (auth.jwt()->>'email' = 'EMAIL_GERANT');`
   `create policy "admin modifie" on orders for update using (auth.jwt()->>'email' = 'EMAIL_GERANT');`
 
+## Relances email (newsletter)
+- Bloc « Reste au courant » (`nlR()`, `#nl`, sous « On le trouve pour toi ») : le visiteur laisse son email sans compte → `rpc/nl_subscribe` (fetch direct, pas besoin de supabase-js). Désinscription : `#stop=JETON` → `nlStop()` → `rpc/nl_unsubscribe`.
+- Côté Supabase : `outils/supabase-relances.sql` (table `newsletter`, email de bienvenue, `nl_weekly()` lancée chaque jour à 10 h par pg_cron : chaque inscrit reçoit 1 email tous les 7 jours, 4 thèmes à tour de rôle selon `sent_count`, max 280/jour). Envoi par l’API Brevo via pg_net ; clé et expéditeur dans le Vault (`brevo_api_key`, `nl_sender`), jamais dans le dépôt. Images des emails : `img/mail/*.jpg`. Pour changer les textes, modifier `nl_weekly()` et relancer le fichier.
+
 ## Mise en ligne
 - Après chaque modification de `css/x3.css`, `css/dark.css` ou `js/x3.js`, changer le `?v=` dans `index.html` pour que les téléphones chargent la nouvelle version (GitHub Pages garde les fichiers en cache 10 min).
 
