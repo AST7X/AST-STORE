@@ -35,9 +35,22 @@ td select{padding:8px 10px;min-width:180px}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--ln);font-size:.78rem}
 .msg{margin-top:10px;font-size:.88rem}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat b{font-size:1.12rem}.chart{height:120px}}
 .stat{background:var(--sf2);border:1px solid var(--ln);border-radius:16px;padding:14px}
 .stat b{display:block;font-size:1.4rem;letter-spacing:-.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}.chip{border:1px solid var(--ln2);background:none;color:var(--mut);border-radius:999px;padding:8px 14px;font:500 .85rem inherit;font-family:inherit;cursor:pointer}.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat small{display:block}.stat i{font-style:normal;font-size:.78rem;color:var(--mut)}.stat i.up{color:var(--ok)}.stat i.dn{color:var(--bad)}
+.chart{position:relative;display:flex;align-items:flex-end;gap:2px;height:150px;margin:18px 0 6px;padding-bottom:1px;border-bottom:1px solid var(--ln2)}
+.chart .b{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}.chart .b span{display:block;width:100%;min-height:0;background:var(--ac);border-radius:4px 4px 0 0;opacity:.85}.chart .b:hover span,.chart .b:focus span{opacity:1;background:var(--tx)}
+.chart .b span.z{min-height:2px;opacity:.25;border-radius:1px}
+.ax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut)}
+.tip{position:absolute;bottom:100%;transform:translateX(-50%);background:var(--tx);color:var(--bg);font-size:.78rem;padding:6px 10px;border-radius:10px;white-space:nowrap;pointer-events:none;margin-bottom:6px}
+.top{list-style:none;margin:8px 0 0;padding:0}.top li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--ln)}.top li:last-child{border:0}
+.top .bar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--sf2)}.top .bar span{display:block;height:100%;border-radius:4px;background:var(--ac)}
+.top b{font-weight:600}.top small{white-space:nowrap}
+h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
 .hide{display:none}
 .scroll{overflow-x:auto}
 @media(max-width:640px){.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}.scroll thead{display:none}.scroll tr{border:1px solid var(--ln);border-radius:14px;padding:6px 12px;margin-bottom:10px}.scroll td{border:0;padding:6px 0}td select{min-width:0;width:100%}}
@@ -65,7 +78,21 @@ td select{padding:8px 10px;min-width:180px}
 <div class="msg" id="mMsg"></div>
 </section>
 
-<!-- 2. Commandes en ligne (comptes clients) -->
+<!-- 2. Statistiques -->
+<section class="card hide" id="stc">
+<h2>📊 Statistiques</h2>
+<p class="m">Ventes, commandes et produits qui intéressent les clients. Une vente compte quand le paiement est confirmé (étape après « Envoyée sur WhatsApp »), sans les annulées ni les remboursées.</p>
+<div class="chips" id="sP"></div>
+<div class="stats" id="stats"></div>
+<h3 id="cT">Ventes par jour</h3>
+<div class="chart" id="ch" role="img"></div><div class="ax" id="cA"></div>
+<div class="g" style="margin-top:8px">
+<div><h3>🏆 Produits les plus commandés</h3><small>Quantités des commandes payées sur la période</small><ul class="top" id="tS"></ul></div>
+<div><h3>👀 Produits les plus vus</h3><small>Fiches produits ouvertes (une fois par visite)</small><ul class="top" id="tV"></ul></div>
+</div>
+</section>
+
+<!-- 3. Commandes en ligne (comptes clients) -->
 <section class="card">
 <h2>📦 Commandes des comptes clients</h2>
 <p class="m">Connecte-toi avec ton compte gérant pour voir les commandes enregistrées et changer leur étape. Le client la voit tout de suite sur la page « Suivre ma commande ».</p>
@@ -75,14 +102,13 @@ td select{padding:8px 10px;min-width:180px}
 </div>
 <div id="adm" class="hide">
 <div class="row" style="margin:0 0 14px;justify-content:space-between;align-items:center"><small id="who"></small><span><button class="btn gh" id="rB" type="button">Actualiser</button> <button class="btn gh" id="oB" type="button">Se déconnecter</button></span></div>
-<div class="stats" id="stats"></div>
 <div class="row" style="margin:14px 0"><input id="fQ" placeholder="Rechercher : numéro, nom, téléphone…" style="flex:1;min-width:200px"><select id="fS" style="width:auto"><option value="">Toutes les étapes</option></select></div>
 <div class="scroll"><table><thead><tr><th>Commande</th><th>Client</th><th>Total</th><th>Étape</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
 <div class="msg" id="lMsg"></div>
 </section>
 
-<!-- 3. Avis clients à valider -->
+<!-- 4. Avis clients à valider -->
 <section class="card hide" id="avc">
 <h2>⭐ Avis clients</h2>
 <p class="m">Les avis laissés sur les fiches produits arrivent ici. Ils ne sont visibles sur le site qu’après « Publier ». Tu peux ajouter une réponse de la boutique.</p>
@@ -129,8 +155,48 @@ var C=window.AST_CONFIG||{},sb=null,rows=[];
 function say(t,ok){$("lMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
 function loadSB(){return new Promise(function(r){if(!C.SB_URL||!C.SB_KEY)return r(false);if(window.supabase)return r(true);var e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";e.onload=function(){r(true)};e.onerror=function(){r(false)};document.head.appendChild(e)})}
 function telOf(o){var m=String(o.address||"").match(/Tél\s*:\s*([\d\s+]+)/);return m?m[1].trim():""}
-function stats(){var n=rows.length,pend=rows.filter(function(o){return (o.status||"")=="Envoyée sur WhatsApp"}).length,tot=rows.filter(function(o){return !/annul|rembours|envoyée sur/i.test(o.status||"")}).reduce(function(a,o){return a+(+o.total||0)},0),liv=rows.filter(function(o){return /livr/i.test(o.status||"")}).length;
-$("stats").innerHTML='<div class="stat"><small>Commandes</small><b>'+n+'</b></div><div class="stat"><small>À encaisser</small><b>'+pend+'</b></div><div class="stat"><small>Livrées</small><b>'+liv+'</b></div><div class="stat"><small>Ventes payées</small><b>'+f(tot)+'</b></div>'}
+/* --- statistiques --- */
+var PER=[["mois","Ce mois"],["prec","Mois dernier"],["30","30 jours"],["an","Cette année"],["tout","Tout"]],per="mois",pvC={};
+function isPaid(o){return !/annul|rembours|envoyée sur/i.test(o.status||"")}
+function range(p){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),a,b=new Date(n.getTime()+6e4);
+if(p=="mois")a=new Date(y,m,1);else if(p=="prec"){a=new Date(y,m-1,1);b=new Date(y,m,1)}else if(p=="30")a=new Date(n.getTime()-30*864e5);else if(p=="an")a=new Date(y,0,1);
+else{a=rows.reduce(function(d,o){var t=new Date(o.created_at);return t<d?t:d},new Date(y,m,1));a=new Date(a.getFullYear(),a.getMonth(),1)}
+return [a,b]}
+function inR(o,r){var t=new Date(o.created_at);return t>=r[0]&&t<r[1]}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function pct(a,b){if(!b)return "";var v=Math.round((a-b)/b*100);return '<i class="'+(v>=0?"up":"dn")+'">'+(v>=0?"▲ ":"▼ ")+Math.abs(v)+' % vs avant</i>'}
+function parseIt(t){var m=String(t).match(/^(\d+)\s*x\s*(.+?)\s*=\s*([\d\s  .]+)\s*FCFA/);if(!m)return null;var n=m[2],k=n.indexOf(" – ");if(k>0)n=n.slice(0,k);else{k=n.indexOf(" (");if(k>0)n=n.slice(0,k)}return {q:+m[1],n:n.trim(),v:+m[3].replace(/\D/g,"")}}
+function topL(id,a,unit,empty){var mx=a.length?a[0].q:1;$(id).innerHTML=a.length?a.slice(0,8).map(function(x){return '<li><b>'+esc(x.n)+'</b><small>'+x.q+" "+unit+(x.q>1?"s":"")+(x.v?" · "+f(x.v):"")+'</small><div class="bar"><span style="width:'+Math.max(3,Math.round(x.q/mx*100))+'%"></span></div></li>'}).join(""):'<li><small>'+empty+'</small></li>'}
+function stats(){if(!$("sP").innerHTML)$("sP").innerHTML=PER.map(function(p){return '<button type="button" class="chip" data-p="'+p[0]+'">'+p[1]+'</button>'}).join("");
+[].forEach.call($("sP").querySelectorAll(".chip"),function(b){b.classList.toggle("on",b.getAttribute("data-p")==per);b.onclick=function(){per=b.getAttribute("data-p");stats()}});
+var r=range(per),inP=rows.filter(function(o){return inR(o,r)}),pd=inP.filter(isPaid),ca=pd.reduce(function(a,o){return a+(+o.total||0)},0),
+pr=[new Date(r[0].getTime()-(r[1]-r[0])),r[0]],pp=rows.filter(function(o){return inR(o,pr)&&isPaid(o)}),caP=pp.reduce(function(a,o){return a+(+o.total||0)},0),
+wait=inP.filter(function(o){return (o.status||"")=="Envoyée sur WhatsApp"}),waitV=wait.reduce(function(a,o){return a+(+o.total||0)},0),cmp=per!="tout";
+var pv=pvC[per],vis=pv&&!pv.err?(pv.rows.filter(function(x){return x.product_id==0})[0]||{views:0}).views:null;
+$("stats").innerHTML='<div class="stat"><small>Chiffre d’affaires</small><b>'+f(ca)+'</b>'+(cmp?pct(ca,caP):"")+'</div>'+
+'<div class="stat"><small>Commandes payées</small><b>'+pd.length+'</b><i>sur '+inP.length+' reçue'+(inP.length>1?"s":"")+'</i></div>'+
+'<div class="stat"><small>Panier moyen</small><b>'+(pd.length?f(ca/pd.length):"–")+'</b></div>'+
+'<div class="stat"><small>En attente de paiement</small><b>'+wait.length+'</b><i>'+f(waitV)+'</i></div>'+
+'<div class="stat"><small>Visites du site</small><b>'+(vis==null?"–":vis)+'</b><i>'+(vis==null?(pv&&pv.err?"suivi pas encore activé":"chargement…"):"1 par visiteur et par jour")+'</i></div>'+
+'<div class="stat"><small>Taux de commande</small><b>'+(vis?(Math.round(inP.length/vis*1000)/10).toString().replace(".",",")+" %":"–")+'</b><i>commandes reçues / visites</i></div>';
+/* courbe des ventes : par jour sur un mois, par mois au-delà */
+var byDay=(r[1]-r[0])<=63*864e5,bk=[],d=new Date(r[0]);d.setHours(0,0,0,0);
+while(d<r[1]&&bk.length<400){var e=byDay?new Date(d.getFullYear(),d.getMonth(),d.getDate()+1):new Date(d.getFullYear(),d.getMonth()+1,1);bk.push({a:new Date(d),b:e,v:0,n:0});d=e}
+if(per=="mois"||per=="prec"){var me=new Date(r[0].getFullYear(),r[0].getMonth()+1,1);while(d<me){var e2=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);bk.push({a:new Date(d),b:e2,v:0,n:0,fut:1});d=e2}}
+pd.forEach(function(o){var t=new Date(o.created_at);bk.forEach(function(x){if(t>=x.a&&t<x.b){x.v+=+o.total||0;x.n++}})});
+var mx=Math.max.apply(null,bk.map(function(x){return x.v}).concat([1])),lab=function(x){return byDay?x.a.toLocaleDateString("fr-FR",{day:"numeric",month:"short"}):x.a.toLocaleDateString("fr-FR",{month:"short",year:"2-digit"})};
+$("cT").textContent=byDay?"Ventes par jour":"Ventes par mois";
+$("ch").setAttribute("aria-label",($("cT").textContent)+" : "+bk.filter(function(x){return x.v}).map(function(x){return lab(x)+" "+f(x.v)}).join(", "));
+$("ch").innerHTML=bk.map(function(x,i){return '<div class="b" tabindex="0" data-i="'+i+'"><span class="'+(x.v?"":"z")+'" style="height:'+(x.v?Math.max(2,x.v/mx*100):0)+'%'+(x.fut?';visibility:hidden':'')+'"></span></div>'}).join("");
+$("cA").innerHTML=bk.length?'<span>'+lab(bk[0])+'</span><span>max '+f(mx==1?0:mx)+'</span><span>'+lab(bk[bk.length-1])+'</span>':"";
+[].forEach.call($("ch").querySelectorAll(".b"),function(el){var sh=function(){var x=bk[+el.getAttribute("data-i")],t=$("ch").querySelector(".tip");if(!t){t=document.createElement("div");t.className="tip";$("ch").appendChild(t)}t.innerHTML=lab(x)+" · <b>"+f(x.v)+"</b> · "+x.n+" cde"+(x.n>1?"s":"");var cw=$("ch").clientWidth,l=el.offsetLeft+el.offsetWidth/2;t.style.left=Math.min(Math.max(l,70),cw-70)+"px"},hd=function(){var t=$("ch").querySelector(".tip");if(t)t.remove()};el.onmouseenter=sh;el.onfocus=sh;el.onclick=sh;el.onmouseleave=hd;el.onblur=hd});
+/* produits les plus commandés */
+var P={};pd.forEach(function(o){(o.items||[]).forEach(function(t){var x=parseIt(t);if(!x)return;var k=x.n;P[k]=P[k]||{n:k,q:0,v:0};P[k].q+=x.q;P[k].v+=x.v})});
+topL("tS",Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return b.q-a.q||b.v-a.v}),"vendu","Aucune vente payée sur cette période.");
+if(!pv){pvC[per]={rows:[]};sb.rpc("pv_stats",{d1:iso(r[0]),d2:iso(r[1])}).then(function(x){pvC[per]=x.error?{err:x.error.message,rows:[]}:{rows:x.data||[]};stats()});pvC[per].load=1}
+if(pv&&pv.err)$("tV").innerHTML='<li><small>Le suivi des vues n’est pas encore activé : lance <b>outils/supabase-stats.sql</b> dans Supabase (SQL Editor).</small></li>';
+else if(pv&&!pv.load)topL("tV",pv.rows.filter(function(x){return x.product_id>0}).map(function(x){return {n:x.name||("Produit n° "+x.product_id),q:+x.views,v:0}}),"vue","Aucune vue enregistrée sur cette période.");
+else $("tV").innerHTML='<li><small>Chargement…</small></li>'}
 function table(){var q=$("fQ").value.trim().toLowerCase(),fs=$("fS").value,h="";
 rows.filter(function(o){if(fs&&(o.status||"")!=fs)return false;if(!q)return true;return [o.ref,o.name,o.email,o.address,(o.items||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>-1}).forEach(function(o){
 var opts=ST.slice();if(o.status&&opts.indexOf(o.status)<0)opts.unshift(o.status);
@@ -158,11 +224,11 @@ $("aL").innerHTML=h||'<small>Aucun avis ici pour le moment.</small>';
 async function avAct(id,a,b){b.disabled=true;var r;if(a=="del"){if(!confirm("Supprimer définitivement cet avis ?")){b.disabled=false;return}r=await sb.from("reviews").delete().eq("id",id).select("id")}else{var t=$("aL").querySelector('textarea[data-r="'+id+'"]');r=await sb.from("reviews").update({status:a,reply:(t&&t.value.trim())||null}).eq("id",id).select("id")}
 b.disabled=false;if(r.error||!r.data||!r.data.length){aSay("Non enregistré : ton compte n’a pas le droit de modérer les avis (fonction is_admin dans Supabase).",false);return}
 aSay(a=="publie"?"Avis publié ✓ Il est visible sur la fiche produit.":a=="refuse"?"Avis refusé, il ne sera pas affiché.":"Avis supprimé.",true);avLoad()}
-async function enterAdm(u){$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
-$("rB").onclick=refresh;$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
+$("rB").onclick=function(){pvC={};refresh()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
 $("fQ").oninput=table;$("fS").onchange=table})();
 </script>
 </body>

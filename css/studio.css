@@ -419,3 +419,15 @@ html[data-skin="studio"] .btn.rvb,.btn.rvb{background:transparent;color:var(--tx
   html[data-skin="studio"] .dsheet .pb h4{font-size:1.7rem}
   html[data-skin="studio"] .dsheet .bt{margin:6px -30px -18px;padding-left:30px;padding-right:30px;border-radius:0 0 22px 0}
 }
+/* ---------- bouton WhatsApp flottant (toutes les pages sauf panier et intro X3) ---------- */
+.waf{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;align-items:center;height:52px;min-width:52px;padding:0 15px;gap:0;border-radius:999px;background:var(--tx,#111);color:var(--bg,#fff);text-decoration:none;box-shadow:0 10px 30px var(--shd,#0003),0 0 0 1px var(--ln2,#0001);opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:opacity .45s var(--e,ease),transform .45s var(--e,ease),gap .45s var(--e,ease)}
+.waf.on{opacity:1;transform:none;pointer-events:auto}
+.waf svg{width:22px;height:22px;flex:none}
+.waf span{max-width:0;overflow:hidden;white-space:nowrap;font:600 .88rem var(--body,inherit);letter-spacing:-.01em;opacity:0;transition:max-width .5s var(--e,ease),opacity .35s var(--e,ease)}
+.waf.lab{gap:8px}.waf.lab span{max-width:9em;opacity:1}
+@media(hover:hover){.waf:hover{gap:8px}.waf:hover span{max-width:9em;opacity:1}}
+.waf:active{transform:scale(.95)}
+.waf:focus-visible{outline:2px solid var(--ac,#888);outline-offset:3px}
+.totop{bottom:calc(142px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){.waf,.waf span{transition:none}}
+.totop{right:20px}
