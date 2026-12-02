@@ -86,3 +86,8 @@ Langue du site et des échanges : **français**.
 
 ## Images des catégories (02/12/2026)
 - Tuiles catégories (`landR()`) et boutons raccourcis `#qn` : `img/cat/<catégorie>.webp` (640×480) et `img/cat/<catégorie>-s.webp` (112×112). Vraies photos détourées (R1 noire, K61 noir, tapis topographique, V9 noir, housse manette noire, carte PlayStation), produit droit sur un panneau clair identique dans tous les thèmes. Styles en bas de `css/studio.css`.
+
+## Compatibilité des produits (02/12/2026)
+- Bloc « Compatible avec » sur la fiche produit (`cpH(x)`, entre la disponibilité et les caractéristiques) : badges sobres (`.cpb`, icônes SVG `CPI`, styles en bas de `css/studio.css`), « Pas de … » en pointillés pour ce qui ne marche pas, petite précision dessous.
+- Données : `var CPT={id:{ok:[clés],no:[textes],n:"précision"}}`, libellés dans `CPK`. **Ne mettre que ce que le fabricant confirme** (vérifié sur les fiches fabricants le 02/12). Un nouveau produit sans entrée dans `CPT` n'affiche simplement pas le bloc.
+- La recherche trouve aussi les produits par compatibilité (« ps5 », « mac », « android »…) grâce à `cpTx()`.

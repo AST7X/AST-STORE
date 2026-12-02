@@ -627,3 +627,11 @@ html[data-skin="studio"] .lg.l5 .tl:first-child .tli{flex:1;min-height:0}
 html[data-skin="studio"] .lg.l5 .tl:first-child .cth{height:100%;aspect-ratio:auto;padding:12%}
 html[data-skin="studio"] .lg.l5 .tl:first-child h3{font-size:2rem}}
 html[data-skin="studio"] .qth{width:28px;height:28px;object-fit:contain;padding:3px;box-sizing:border-box;background:#efeff2;vertical-align:-8px}
+/* Compatibilité (02/12/2026) : badges sobres sur la fiche produit, couleurs du thème */
+.cpt{margin:4px 0 12px}
+.cpt-h{font-size:.78rem;font-weight:600;color:var(--mut);margin-bottom:8px}
+.cpl{display:flex;flex-wrap:wrap;gap:6px}
+.cpb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln2);background:var(--sf2);color:var(--tx);border-radius:999px;padding:6px 11px;font-size:.82rem;font-weight:500;line-height:1.1}
+.cpb svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.cpb.cpx{background:transparent;color:var(--mut);border-style:dashed}
+.cpn{margin:8px 0 0;font-size:.82rem;line-height:1.45;color:var(--mut)}
