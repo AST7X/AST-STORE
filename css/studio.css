@@ -616,3 +616,14 @@ html[data-skin="studio"] .ads .adb{width:100%;margin:2px 0 0;padding:13px}
 .rfn{color:var(--mut);font-size:.78rem;line-height:1.4}
 .rfx{line-height:1.45}
 @media (min-width:900px){.refb{padding:26px 26px}}
+/* Catégories (02/12/2026) : vraies photos détourées (img/cat/), produit droit sur un panneau clair, identique dans tous les thèmes */
+html[data-skin="studio"] .lg.l5 .tl{justify-content:flex-start}
+html[data-skin="studio"] .lg.l5 .tl .tli,html[data-skin="studio"] .lg.l5 .tl:first-child .tli{position:relative;right:auto;top:auto;width:100%;margin:0 0 14px!important;display:block}
+html[data-skin="studio"] .lg.l5 .tl .cth{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:4%;box-sizing:border-box;border-radius:18px;background:linear-gradient(180deg,#f6f6f8,#e8e8ec);opacity:1;-webkit-mask:none;mask:none}
+html[data-skin="studio"] .lg.l5 .tl:first-child .cth{aspect-ratio:16/9;padding:3%}
+html[data-skin="studio"] .lg.l5 .tl h3{font-size:1.3rem}
+@media (min-width:720px){html[data-skin="studio"] .lg.l5{grid-auto-rows:auto}
+html[data-skin="studio"] .lg.l5 .tl:first-child .tli{flex:1;min-height:0}
+html[data-skin="studio"] .lg.l5 .tl:first-child .cth{height:100%;aspect-ratio:auto;padding:12%}
+html[data-skin="studio"] .lg.l5 .tl:first-child h3{font-size:2rem}}
+html[data-skin="studio"] .qth{width:28px;height:28px;object-fit:contain;padding:3px;box-sizing:border-box;background:#efeff2;vertical-align:-8px}
