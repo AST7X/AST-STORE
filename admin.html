@@ -55,6 +55,7 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 .scroll{overflow-x:auto}
 @media(max-width:640px){.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}.scroll thead{display:none}.scroll tr{border:1px solid var(--ln);border-radius:14px;padding:6px 12px;margin-bottom:10px}.scroll td{border:0;padding:6px 0}td select{min-width:0;width:100%}}
 .av{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:var(--sf2)}.av p{margin:6px 0}.av .st{letter-spacing:1px}.av textarea{min-height:60px;margin-top:6px}.av .row{margin-top:8px}.av .btn{padding:9px 16px}
+.nx{display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:0;background:var(--tx,#111);color:var(--bg,#fff);font-weight:700;font-size:.85rem;cursor:pointer;text-align:left}.nx:disabled{opacity:.5}.sd{display:block;margin-top:4px;color:var(--mut,#777)}
 .tkr{display:flex;gap:6px;margin-top:6px}.tkr .tk{flex:1;min-width:0;width:auto;padding:7px 9px;font-size:.85rem}.tkr .tkb{padding:7px 10px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;font-weight:700;cursor:pointer}
 </style>
 <script src="config.js"></script>
@@ -119,19 +120,21 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 
 <section class="card">
 <h2>💡 Rappels</h2>
-<p class="m">Étapes vues par le client : Envoyée sur WhatsApp → Paiement confirmé → Commandée chez le fournisseur → En route vers le Mali → Livrée. Un statut contenant « Annulée » ou « Remboursement » arrête le suivi.</p>
+<p class="m">Étapes vues par le client : Envoyée sur WhatsApp → Paiement confirmé → Commandée chez le fournisseur → En route vers le Mali → Arrivée à Bamako → Livrée. La date de chaque étape est notée et montrée au client. Un statut contenant « Annulée » ou « Remboursement » arrête le suivi.</p>
 <p class="m">Lien de suivi à donner : <code>https://aststore.pages.dev/#suivi=NUMÉRO</code></p>
 </section>
 </div>
 
 <script>
 var SITE="https://aststore.pages.dev/";
-var ST=["Envoyée sur WhatsApp","Paiement confirmé","Commandée chez le fournisseur","En route vers le Mali","Livrée","Annulée","Remboursée"];
+var ST=["Envoyée sur WhatsApp","Paiement confirmé","Commandée chez le fournisseur","En route vers le Mali","Arrivée à Bamako","Livrée","Annulée","Remboursée"];
+var FLOW=ST.slice(0,6);/* étapes dans l’ordre, pour « Étape suivante » */
 var TXT={
 "Envoyée sur WhatsApp":"nous avons bien reçu ta commande {n}. Pour la lancer, envoie le paiement Orange Money au 79 30 38 41 puis la capture ici.",
 "Paiement confirmé":"ton paiement pour la commande {n} est bien reçu ✅. Nous lançons ta commande.",
 "Commandée chez le fournisseur":"ta commande {n} est passée chez notre fournisseur 🛍️. Livraison estimée : 3 à 4 semaines.",
 "En route vers le Mali":"bonne nouvelle, ta commande {n} est en route vers le Mali ✈️.",
+"Arrivée à Bamako":"ta commande {n} est arrivée à Bamako 📍. On te contacte très vite pour convenir de la livraison.",
 "Livrée":"ta commande {n} est livrée 🎉. Merci pour ta confiance et bon jeu ! Envoie-nous une photo de ton setup, on adore. Et si tu as 1 minute, laisse ton avis sur le produit depuis le lien ci-dessous ⭐",
 "Annulée":"ta commande {n} est annulée. Écris-nous si tu as la moindre question.",
 "Remboursée":"le remboursement de ta commande {n} est effectué. Merci de ta patience."};
@@ -200,17 +203,22 @@ else $("tV").innerHTML='<li><small>Chargement…</small></li>'}
 function table(){var q=$("fQ").value.trim().toLowerCase(),fs=$("fS").value,h="";
 rows.filter(function(o){if(fs&&(o.status||"")!=fs)return false;if(!q)return true;return [o.ref,o.name,o.email,o.address,(o.items||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>-1}).forEach(function(o){
 var opts=ST.slice();if(o.status&&opts.indexOf(o.status)<0)opts.unshift(o.status);
-h+='<tr><td><b>'+esc(o.ref)+'</b><br><small>'+esc(new Date(o.created_at).toLocaleDateString("fr-FR"))+'</small></td><td>'+esc(o.name||"")+'<br><small>'+esc(o.email||"")+'</small><br><small>'+esc(telOf(o))+'</small></td><td>'+f(o.total)+'<br><small>'+esc((o.items||[]).length)+' article(s)</small></td><td><select data-id="'+esc(o.id)+'">'+opts.map(function(s){return '<option'+(s==o.status?' selected':'')+'>'+esc(s)+'</option>'}).join("")+'</select><div class="tkr"><input class="tk" data-id="'+esc(o.id)+'" placeholder="Code de suivi colis" value="'+esc(o.tracking||"")+'"><button type="button" class="tkb" data-id="'+esc(o.id)+'">OK</button></div></td><td><a class="btn wa" style="padding:8px 14px" target="_blank" rel="noopener" href="'+waLink(telOf(o),build(o.ref,(o.name||"").split(" ")[0],o.status,o.tracking))+'">Prévenir</a></td></tr>'});
+h+='<tr><td><b>'+esc(o.ref)+'</b><br><small>'+esc(new Date(o.created_at).toLocaleDateString("fr-FR"))+'</small></td><td>'+esc(o.name||"")+'<br><small>'+esc(o.email||"")+'</small><br><small>'+esc(telOf(o))+'</small></td><td>'+f(o.total)+'<br><small>'+esc((o.items||[]).length)+' article(s)</small></td><td><select data-id="'+esc(o.id)+'">'+opts.map(function(s){return '<option'+(s==o.status?' selected':'')+'>'+esc(s)+'</option>'}).join("")+'</select>'+(function(){var sp=o.steps||[],l=sp.length?new Date(sp[sp.length-1].at):null,i=FLOW.indexOf(o.status||"Envoyée sur WhatsApp"),nx=i>-1&&i<FLOW.length-1?FLOW[i+1]:"";return (l&&!isNaN(l)?'<small class="sd">depuis le '+esc(l.toLocaleDateString("fr-FR",{day:"numeric",month:"short"}))+'</small>':'')+(nx?'<button type="button" class="nx" data-id="'+esc(o.id)+'" data-st="'+esc(nx)+'">Étape suivante : '+esc(nx)+' →</button>':'')})()+'<div class="tkr"><input class="tk" data-id="'+esc(o.id)+'" placeholder="Code de suivi colis" value="'+esc(o.tracking||"")+'"><button type="button" class="tkb" data-id="'+esc(o.id)+'">OK</button></div></td><td><a class="btn wa" style="padding:8px 14px" target="_blank" rel="noopener" href="'+waLink(telOf(o),build(o.ref,(o.name||"").split(" ")[0],o.status,o.tracking))+'">Prévenir</a></td></tr>'});
 $("tb").innerHTML=h||'<tr><td colspan="5"><small>Aucune commande à afficher.</small></td></tr>';
 [].forEach.call($("tb").querySelectorAll("select"),function(s){s.onchange=function(){save(s.getAttribute("data-id"),s.value,s)}});
+[].forEach.call($("tb").querySelectorAll(".nx"),function(b){b.onclick=function(){next(b.getAttribute("data-id"),b.getAttribute("data-st"),b)}});
 [].forEach.call($("tb").querySelectorAll(".tkb"),function(b){b.onclick=function(){var i=$("tb").querySelector('.tk[data-id="'+b.getAttribute("data-id")+'"]');saveTk(b.getAttribute("data-id"),i.value.trim(),b)}})}
 async function saveTk(id,tk,el){el.disabled=true;var cur=rows.filter(function(o){return String(o.id)==String(id)})[0]||{},up={tracking:tk||null},adv=tk&&/^(Envoyée sur WhatsApp|Paiement confirmé|Commandée chez le fournisseur)$/.test(cur.status||"Envoyée sur WhatsApp");if(adv)up.status="En route vers le Mali";var r=await sb.from("orders").update(up).eq("id",id).select();el.disabled=false;
 if(r.error&&/tracking/i.test(r.error.message)){say("Code non enregistré : ajoute d’abord la colonne dans Supabase (SQL Editor) : alter table orders add column tracking text;",false);return}
 if(r.error||!r.data||!r.data.length){say("Code non enregistré : ton compte n’a pas encore le droit de modifier les commandes.",false);return}
 rows.forEach(function(o){if(String(o.id)==String(id)){o.tracking=tk||null;if(adv)o.status=up.status}});stats();table();say(tk?"Code de suivi enregistré ✓"+(adv?" Étape passée à « En route vers le Mali ».":"")+" Le client le voit dans « Suivre ma commande ». Pense à le prévenir.":"Code de suivi retiré.",true)}
-async function save(id,st,el){el.disabled=true;var r=await sb.from("orders").update({status:st}).eq("id",id).select();el.disabled=false;
-if(r.error||!r.data||!r.data.length){say("Étape non enregistrée : ton compte n’a pas encore le droit de modifier les commandes.",false);await refresh();return}
-rows.forEach(function(o){if(String(o.id)==String(id))o.status=st});stats();table();say("Étape enregistrée ✓ Pense à prévenir le client.",true)}
+async function save(id,st,el,w){el.disabled=true;var r=await sb.from("orders").update({status:st}).eq("id",id).select();el.disabled=false;
+if(r.error||!r.data||!r.data.length){if(w)w.close();say("Étape non enregistrée : ton compte n’a pas encore le droit de modifier les commandes.",false);await refresh();return false}
+var o0=null;rows.forEach(function(o,i){if(String(o.id)==String(id)){rows[i]=Object.assign(o,r.data[0]);o0=rows[i]}});stats();table();
+if(w&&o0){w.location.href=waLink(telOf(o0),build(o0.ref,(o0.name||"").split(" ")[0],st,o0.tracking));say("Étape « "+esc(st)+" » enregistrée ✓ WhatsApp s’ouvre avec le message pour le client : il n’y a plus qu’à appuyer sur Envoyer.",true)}
+else say("Étape enregistrée ✓ Pense à prévenir le client (bouton « Prévenir »).",true);return true}
+/* Étape suivante en un geste : enregistre puis ouvre WhatsApp avec le message prêt (fenêtre ouverte tout de suite pour ne pas être bloquée) */
+function next(id,st,b){var w=null;try{w=window.open("about:blank","_blank")}catch(e){}save(id,st,b,w)}
 async function refresh(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(r.error){say("Impossible de lire les commandes : "+esc(r.error.message),false);rows=[]}else rows=r.data||[];stats();table();
 if(rows.length&&rows.every(function(o){return o.user_id==window.__uid}))say("Tu ne vois que tes propres commandes : l’accès gérant à toutes les commandes n’est pas encore activé dans la base de données.",false)}
 /* --- avis clients --- */
