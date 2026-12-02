@@ -93,6 +93,15 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 </div>
 </section>
 
+<!-- 2 bis. Paniers abandonnés -->
+<section class="card hide" id="pkc">
+<h2>🛒 Paniers abandonnés</h2>
+<p class="m">Clients qui ont mis des produits dans leur panier et donné leur téléphone, mais n’ont pas envoyé la commande (30 derniers jours). Le mieux : relancer une seule fois, quelques heures après. Le message est prêt, tu peux le modifier dans WhatsApp.</p>
+<div class="row" style="margin:0 0 10px"><select id="kF" style="width:auto"><option value="a">À relancer</option><option value="r">Déjà relancés</option><option value="">Tous</option></select></div>
+<div id="kL"><small>Chargement…</small></div>
+<div class="msg" id="kMsg"></div>
+</section>
+
 <!-- 3. Commandes en ligne (comptes clients) -->
 <section class="card">
 <h2>📦 Commandes des comptes clients</h2>
@@ -234,11 +243,22 @@ $("aL").innerHTML=h||'<small>Aucun avis ici pour le moment.</small>';
 async function avAct(id,a,b){b.disabled=true;var r;if(a=="del"){if(!confirm("Supprimer définitivement cet avis ?")){b.disabled=false;return}r=await sb.from("reviews").delete().eq("id",id).select("id")}else{var t=$("aL").querySelector('textarea[data-r="'+id+'"]');r=await sb.from("reviews").update({status:a,reply:(t&&t.value.trim())||null}).eq("id",id).select("id")}
 b.disabled=false;if(r.error||!r.data||!r.data.length){aSay("Non enregistré : ton compte n’a pas le droit de modérer les avis (fonction is_admin dans Supabase).",false);return}
 aSay(a=="publie"?"Avis publié ✓ Il est visible sur la fiche produit.":a=="refuse"?"Avis refusé, il ne sera pas affiché.":"Avis supprimé.",true);avLoad()}
-async function enterAdm(u){$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+var cks=[];
+function ago(d){var m=Math.round((Date.now()-new Date(d))/60000);if(m<60)return "il y a "+Math.max(1,m)+" min";var h=Math.round(m/60);if(h<24)return "il y a "+h+" h";var j=Math.round(h/24);return "il y a "+j+" jour"+(j>1?"s":"")}
+function ckMsg(c){var n=(c.name||"").trim().split(" ")[0];return (n?"Bonjour "+n+" 👋":"Bonjour 👋")+"\n\nC’est AST Store. Tu as laissé ces produits dans ton panier :\n"+(c.items||[]).map(function(l){return "- "+l}).join("\n")+"\nTotal : "+f(c.total)+"\n\nTu as une question avant de commander ? On est là pour t’aider. Ton panier t’attend ici : "+SITE+"\n\nPaiement Orange Money ou Wave, livraison partout au Mali."}
+async function ckLoad(){var r=await sb.rpc("cart_list");
+if(r.error){$("kL").innerHTML='<small>'+(/cart_list/.test(r.error.message)?"Pas encore activé : lance outils/supabase-paniers.sql dans Supabase (SQL Editor).":"Impossible de lire les paniers : "+esc(r.error.message))+'</small>';return}
+cks=r.data||[];ckR()}
+function ckR(){var fs=$("kF").value,h="";cks.forEach(function(c,i){var rl=!!c.relanced_at;if(fs=="a"&&rl||fs=="r"&&!rl)return;
+h+='<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(c.name||"Client sans nom")+'</b><span class="pill">'+(rl?"Relancé "+esc(ago(c.relanced_at)):esc(ago(c.updated_at)))+'</span></div><small>📞 '+esc(c.tel)+' · '+f(c.total)+'</small><ul style="margin:6px 0 0;padding-left:18px">'+(c.items||[]).map(function(l){return '<li><small>'+esc(l)+'</small></li>'}).join("")+'</ul><div class="row"><a class="btn wa" target="_blank" rel="noopener" data-k="'+i+'" href="'+waLink(c.tel,ckMsg(c))+'">'+(rl?"Relancer encore":"Relancer sur WhatsApp")+'</a><button class="btn gh" type="button" data-d="'+i+'">Retirer</button></div></div>'});
+$("kL").innerHTML=h||'<small>'+(fs=="a"?"Aucun panier à relancer pour le moment 👍":"Rien ici pour le moment.")+'</small>';
+[].forEach.call($("kL").querySelectorAll("a[data-k]"),function(a){a.addEventListener("click",function(){var c=cks[+a.getAttribute("data-k")];sb.rpc("cart_mark",{k:c.k,del:false}).then(function(){c.relanced_at=new Date().toISOString();setTimeout(ckR,400)})})});
+[].forEach.call($("kL").querySelectorAll("button[data-d]"),function(b){b.onclick=async function(){var c=cks[+b.getAttribute("data-d")];b.disabled=true;var r=await sb.rpc("cart_mark",{k:c.k,del:true});if(r.error){b.disabled=false;$("kMsg").textContent="Non retiré : "+r.error.message;return}cks.splice(cks.indexOf(c),1);ckR()}})}
+async function enterAdm(u){$("pkc").classList.remove("hide");$("kF").onchange=ckR;ckLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
-$("rB").onclick=function(){pvC={};refresh()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
+$("rB").onclick=function(){pvC={};refresh();ckLoad()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
 $("fQ").oninput=table;$("fS").onchange=table})();
 </script>
 </body>

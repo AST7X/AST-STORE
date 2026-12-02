@@ -72,3 +72,8 @@ Langue du site et des échanges : **français**.
 - Chaque produit a son lien : `https://aststore.pages.dev/p/<nom>` (pages `p/*.html` + images d'aperçu `img/og/*.jpg` 1200×630, photo + nom + prix, pour WhatsApp / Facebook / TikTok). La page renvoie vers la boutique `/#p=ID`, qui ouvre la fiche (`hashR()`) ; ouvrir une fiche met `#p=ID` dans l'adresse. Le bouton « Partager » d'un produit (`shrP`) envoie ce lien (table `var PL` id → nom, écrite par le script).
 - **Après un changement de produit, de prix ou de photo : `python3 outils/genliens.py`** (régénère pages, images et `PL`), puis ajouter les nouvelles pages dans `sitemap.xml`.
 - Paiement : Orange Money reste le principal (« Recommandé »), Wave en second choix dans le bloc paiement (`PAYS`, `pay`, `setPay()`, clé `localStorage` `ast_pay`). Le numéro Wave est dans `var WAVE="..."` (même numéro que Orange Money, 79 30 38 41) : vide = Wave caché partout. Penser à relancer `outils/genliens.py` si on le change.
+
+## Paniers abandonnés (02/12/2026)
+- Le site enregistre le panier dès qu'il contient des produits **et** un téléphone (`cartSync()` appelée par `render()`, 2,5 s après le dernier changement) → `rpc/cart_save` (clé aléatoire par appareil `localStorage` `ast_ck`). Panier vidé = ligne effacée ; commande envoyée = `cart_done` (`placeOrder()`).
+- `admin.html` rubrique « 🛒 Paniers abandonnés » (`ckLoad()`, `cart_list` réservé à `is_admin()`) : nom, téléphone, contenu, total, « Relancer sur WhatsApp » (message prêt `ckMsg()`, note « relancé » via `cart_mark`) et « Retirer ».
+- SQL : `outils/supabase-paniers.sql` (table `carts`, paniers effacés après 60 jours). Mention ajoutée dans Confidentialité.
