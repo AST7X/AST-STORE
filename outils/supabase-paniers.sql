@@ -20,15 +20,16 @@ alter table public.carts enable row level security;
 -- Le site enregistre / met à jour le panier (sans compte). Panier vide = ligne supprimée.
 create or replace function public.cart_save(k text, tel text, nm text, it jsonb, tot int)
 returns void language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
 begin
-  if k is null or length(k) < 12 or length(k) > 64 then return; end if;
+  if cart_save.k is null or length(cart_save.k) < 12 or length(cart_save.k) > 64 then return; end if;
   if it is null or jsonb_typeof(it) <> 'array' or jsonb_array_length(it) = 0 then
     delete from carts c where c.k = cart_save.k and c.ordered_ref is null; return;
   end if;
-  if tel is null or length(regexp_replace(tel, '\D', '', 'g')) < 8 then return; end if;
+  if cart_save.tel is null or length(regexp_replace(cart_save.tel, '\D', '', 'g')) < 8 then return; end if;
   if jsonb_array_length(it) > 40 or length(it::text) > 6000 then return; end if;
   insert into carts as c (k, tel, name, items, total, updated_at)
-  values (k, left(tel, 30), left(coalesce(nm, ''), 80), it, greatest(0, least(coalesce(tot, 0), 100000000)), now())
+  values (cart_save.k, left(cart_save.tel, 30), left(coalesce(nm, ''), 80), it, greatest(0, least(coalesce(tot, 0), 100000000)), now())
   on conflict (k) do update
     set tel = excluded.tel, name = excluded.name, items = excluded.items, total = excluded.total,
         updated_at = now(), ordered_ref = null, ordered_at = null, relanced_at = null
