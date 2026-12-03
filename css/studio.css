@@ -665,3 +665,30 @@ html[data-skin="studio"] .qth{width:28px;height:28px;object-fit:contain;padding:
 .fqc .btn{width:auto;padding-left:26px;padding-right:26px}
 @media (prefers-reduced-motion:no-preference){.fq[open] .fqa{animation:fqIn .35s cubic-bezier(.2,.7,.2,1) both}}
 @keyframes fqIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ===== Téléphone : affichage fiable sur iPhone (03/12/2026) =====
+   Safari iPhone laissait des zones mal dessinées (titre presque invisible, carré gris derrière la souris,
+   carte sombre dans l'intro) à cause des flous, ombres « drop-shadow » et effets 3D empilés.
+   Sur écran tactile / téléphone : mêmes fondus élégants, mais sans flou ni 3D. */
+html.mfade body{opacity:0}
+body{transition:opacity .19s ease}
+html[data-skin="studio"].mswap,html[data-skin="studio"].mswap *,html.mswap,html.mswap *{transition:none!important}
+html[data-skin="studio"] .hl,html[data-skin="studio"] .hl *{-webkit-text-fill-color:var(--tx);color:var(--tx)}
+@media (hover:none),(max-width:820px){
+  .xrv{filter:none!important}
+  .sb img,.sb .sb1,.sb .sb2,html[data-skin="studio"][data-mode="dark"] .sb2{filter:none!important}
+  .sb .sb2{transform:translate(0,18px)}
+  html[data-skin="studio"] .x3p,.x3p{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fffffff5!important;transform:translateY(14px)!important;transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)!important}
+  html[data-skin="studio"] .x3p.on,.x3p.on{transform:none!important}
+  html[data-skin="studio"] .x3p.gone,.x3p.gone{transform:translateY(-14px)!important}
+  html[data-skin="studio"] .x3skip,html[data-skin="studio"] .x3pp,html[data-skin="studio"] .x3l,.x3tag,
+  html[data-skin="studio"] .hrt,html[data-skin="studio"] .bd,html[data-skin="studio"] .rib,html[data-skin="studio"] a.fab,.pkq{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-skin="studio"] .x3skip,html[data-skin="studio"] .x3pp,html[data-skin="studio"] .x3l{background:#ffffffeb!important}
+  html[data-skin="studio"] .hrt,html[data-skin="studio"] .bd,html[data-skin="studio"] .rib,.pkq{background:var(--sf)!important}
+  .x3h .x3im{will-change:auto}
+}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+@media (hover:none),(max-width:820px){
+  .sb img{z-index:1}
+  html[data-skin="studio"][data-mode="dark"] .sb::after{content:"";position:absolute;z-index:0;right:-2%;bottom:-6%;width:34%;aspect-ratio:.75;border-radius:50%;background:radial-gradient(closest-side,#ffffff3d,#ffffff14 55%,transparent);pointer-events:none}
+}

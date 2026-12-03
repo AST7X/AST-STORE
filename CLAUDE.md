@@ -27,7 +27,7 @@ Langue du site et des échanges : **français**.
 ## Mode sombre (ancien thème), fidélité, contact
 - Mode sombre : bouton ☾/☀ en haut (`togMode()`, attribut `data-mode="dark"` sur `<html>`, choix gardé dans `localStorage` `ast_mode`). Le clair reste le mode par défaut.
 - `css/dark.css` est **généré** : après un changement de couleurs dans `index.html` ou `css/x3.css`, lancer `python3 outils/gendark.py` (retouches manuelles dans `outils/dark_extra.css`), puis changer son `?v=`.
-- Fidélité « AST Club » : `var FID` (1 point / 1 000 FCFA hors livraison, 100 points = 5 000 FCFA). Points calculés depuis les commandes du compte : validés quand le statut n’est plus « Envoyée sur WhatsApp », points utilisés notés dans le champ `promo` (« Fidélité : N pts »). Commande annulée ou remboursée = pas de points.
+- Fidélité « AST Club » : `var FID` (1 point / 1 000 FCFA hors livraison, 100 points = 5 000 FCFA). Points calculés depuis les commandes du compte : crédités quand la commande atteint « Commandée chez le fournisseur » (ou plus loin). Côté Supabase, `outils/supabase-fidelite.sql` (colonnes `orders.fid_at` / `orders.fid_pts`, trigger `orders_fid_credit`) note ce crédit une seule fois ; le site les lit (`fa`/`fp` dans `mapOrder`) et, sans ces colonnes, se base sur `tStep()>=2`. Sur téléphone (< 900 px) le bloc « Programme fidélité » (`#club`) est déplacé tout en bas de la boutique (`clubPos()`), points utilisés notés dans le champ `promo` (« Fidélité : N pts »). Commande annulée ou remboursée = pas de points.
 - Section « Tu ne trouves pas ton produit ? » (`askR()`, aussi quand une recherche ne donne rien) : envoie le nom du produit sur WhatsApp.
 
 ## Suivi de commande, pages légales, espace gérant
@@ -95,3 +95,8 @@ Langue du site et des échanges : **français**.
 ## Questions fréquentes (03/12/2026)
 - Vue `#v-faq` (`faqR()` rendue à la 1re ouverture par `openFaq()`, recherche `faqF()`), lien direct `https://ast-store.com/#faq`, dans le menu ☰ (« QUESTIONS FRÉQUENTES ») et en bas de page. Questions par thème dans `G` de `faqR()` ; chiffres repris des variables (`DELAI`, `FRAIS`, `FREE`, `OFFRE`, `PROMOS`, `REF`, `FID`, `WAVE`). Styles `.fq*` en bas de `css/studio.css`.
 - Garantie : pas encore de question, durée non décidée par le client (ne pas inventer).
+
+## Téléphone, intro X3, connexion (03/12/2026)
+- Intro X3 : la vidéo montre la **X3 blanche unie** (`img/x3/x3pw.webp`, recoloriée à partir de la photo orange, mêmes points `AP`), plus de changement de coloris pendant la vidéo ; les vrais coloris apparaissent seulement au dernier écran « Choisis ta couleur » (`ci=-1` tant que rien n'est choisi, « Ajouter » ouvre alors la fiche). Ouverture « cinéma » raccourcie (~1 s).
+- iPhone : pas de flou, `drop-shadow`, `backdrop-filter` ni 3D sur écran tactile (bloc en bas de `css/studio.css`) ; le passage clair/sombre et le changement de couleurs font un fondu de toute la page (`mFade()`), plus de transitions de couleur élément par élément (restaient bloquées sur Safari). Le grand titre de l'accueil n'a plus l'effet lettre par lettre.
+- Connexion : session Supabase gardée sur l'appareil (`persistSession`). En venant d'une ancienne adresse (aststore.pages.dev, github.io, www) le script du haut transmet la session par `#rt=` (retiré de l'adresse aussitôt, `__rt` → `refreshSession`). Limites : les navigateurs intégrés (WhatsApp, Instagram, TikTok) ont leur propre mémoire, et Safari efface les données d'un site non ouvert depuis 7 jours (sauf site ajouté à l'écran d'accueil).

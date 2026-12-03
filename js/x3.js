@@ -165,8 +165,9 @@
     { t: "Légère et <b>précise</b>", n: "05 · Performances", s: "Le capteur PixArt PAW3395 suit chaque mouvement, même les plus rapides.", st: [["49 g", "Ultra-légère"], ["26K", "DPI max"], ["3395", "Capteur PixArt"]], a: [], cam: { f: [50, 50], s: 0.92, ry: -20, rx: 10 } },
     { t: "Choisis ta <b>couleur</b>", n: "06 · À toi de jouer", s: "", a: [], cam: { f: [50, 50], s: 1.05, ry: -4, rx: 4 }, buy: 1 }
   ];
-  var ci = 0, N = STEPS.length;
-  COLS.forEach(function (c) { var i = new Image(); i.src = "img/x3/" + c[2] + ".webp"; });
+  // la vidéo montre la X3 blanche unie (img/x3/x3pw.webp) ; les vrais coloris ne servent qu'au dernier écran
+  var ci = -1, N = STEPS.length, pre = 0;
+  function preCols() { if (pre) return; pre = 1; COLS.forEach(function (c) { var i = new Image(); i.src = "img/x3/" + c[2] + ".webp"; }); }
 
   var txt = H.querySelector(".x3txt"), dots = H.querySelector(".x3dots"), lab = H.querySelector(".x3lab"), bar = H.querySelector(".x3bar");
   var stage = H.querySelector(".x3stage"), cam = H.querySelector(".x3cam"), tilt = H.querySelector(".x3t"), im = H.querySelector(".x3im"), rfl = H.querySelector(".x3rf img"), shine = H.querySelector(".x3sh"), big = H.querySelector(".x3big");
@@ -196,7 +197,7 @@
   function setColor(k, fast) {
     if (k === ci && !fast) return;
     ci = k;
-    var src = "img/x3/" + COLS[k][2] + ".webp";
+    var src = "img/x3/" + (k < 0 ? "x3pw" : COLS[k][2]) + ".webp";
     function swap() {
       im.src = src; rfl.src = src; shine.style.setProperty("--mk", "url(" + new URL(src, location.href).href + ")");
       im.classList.add("in0"); im.classList.remove("out"); void im.offsetWidth; im.classList.remove("in0");
@@ -206,19 +207,20 @@
     flipping = 1; im.classList.add("out"); setTimeout(swap, 520);
     syncBuy();
   }
-  shine.style.setProperty("--mk", "url(" + new URL("img/x3/x3o.webp", location.href).href + ")");
+  shine.style.setProperty("--mk", "url(" + new URL("img/x3/x3pw.webp", location.href).href + ")");
 
   var buyP = pan[N - 1];
   function syncBuy() {
     buyP.querySelectorAll(".x3sw button").forEach(function (b, k) { b.classList.toggle("on", k === ci); });
-    buyP.querySelector(".x3cn").textContent = "Coloris : " + COLS[ci][0];
+    buyP.querySelector(".x3cn").textContent = ci < 0 ? "Choisis un coloris" : "Coloris : " + COLS[ci][0];
     var t = "";
-    try { var x = window.pr && pr(2); if (x && window.price && window.f) t = f(price(x, ci, 0)); } catch (e) {}
+    try { var x = window.pr && pr(2); if (x && window.price && window.f) t = f(price(x, Math.max(0, ci), 0)); } catch (e) {}
     buyP.querySelector(".x3pr").textContent = t;
   }
   buyP.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     if (b.dataset.c != null) { setColor(+b.dataset.c); syncBuy(); return; }
+    if (ci < 0) { if (window.openP) openP(2); return; }
     try { if (window.idx) idx[2] = ci; } catch (er) {}
     if (b.dataset.act === "add" && window.addP) addP(2);
     if (b.dataset.act === "see" && window.openP) openP(2);
@@ -230,7 +232,7 @@
 
   /* ---- lecture automatique, comme une vidéo ---- */
   var DUR = [5600, 3800, 3600, 3800, 4000, 4400, 12000];
-  var COLAT = { 1: 0, 3: 1, 5: 2 }; // la souris change de coloris pendant la vidéo
+  var COLAT = {}; // la X3 reste blanche unie pendant toute la vidéo (demande du client, 03/12/2026)
   var step = -1, el = 0, playing = true, stopEnd = false, onScreen = true, last = 0;
   var seg = H.querySelector(".x3seg"), pp = H.querySelector(".x3pp");
   seg.innerHTML = STEPS.map(function () { return "<span><i></i></span>"; }).join("");
@@ -257,10 +259,11 @@
     pan.forEach(function (p, i) { p.classList.toggle("on", i === s); p.classList.toggle("gone", i < s); });
     dots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === s); });
     segs.forEach(function (sp, i) { sp.firstChild.style.transform = "scaleX(" + (i < s ? 1 : 0) + ")"; });
-    if (STEPS[s].buy) syncBuy();
+    if (STEPS[s].buy) { preCols(); syncBuy(); }
     if (STEPS[s].st) countUp(pan[s]);
     if (COLAT[s] != null && COLAT[s] !== ci) setColor(COLAT[s]);
-    if (s === 0 && !RM) { H.classList.remove("cine"); void H.offsetWidth; H.classList.add("cine"); setTimeout(function () { H.classList.remove("cine"); }, 2600); }
+    if (s === 0 && ci !== -1) setColor(-1);
+    if (s === 0 && !RM) { H.classList.remove("cine"); void H.offsetWidth; H.classList.add("cine"); setTimeout(function () { H.classList.remove("cine"); }, 1300); }
     var m = H.querySelector(".x3m"); m.classList.remove("kb"); void m.offsetWidth; m.classList.add("kb");
     applyCam();
   }
@@ -290,8 +293,8 @@
   buyP.addEventListener("click", function () { stopEnd = true; });
   setStep(0); setPlay(true); requestAnimationFrame(tick);
 
-  /* tours automatiques sur l'écran d'accueil */
-  setInterval(function () {
+  /* tours automatiques sur l'écran d'accueil : retirés, la X3 blanche reste affichée */
+  if (0) setInterval(function () {
     if (RM || document.hidden || flipping || !playing || !onScreen || !STEPS[step] || !STEPS[step].auto || el < 2400) return;
     setColor((ci + 1) % COLS.length);
   }, 2200);
