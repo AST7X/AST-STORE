@@ -91,3 +91,7 @@ Langue du site et des échanges : **français**.
 - Bloc « Compatible avec » sur la fiche produit (`cpH(x)`, entre la disponibilité et les caractéristiques) : badges sobres (`.cpb`, icônes SVG `CPI`, styles en bas de `css/studio.css`), « Pas de … » en pointillés pour ce qui ne marche pas, petite précision dessous.
 - Données : `var CPT={id:{ok:[clés],no:[textes],n:"précision"}}`, libellés dans `CPK`. **Ne mettre que ce que le fabricant confirme** (vérifié sur les fiches fabricants le 02/12). Un nouveau produit sans entrée dans `CPT` n'affiche simplement pas le bloc.
 - La recherche trouve aussi les produits par compatibilité (« ps5 », « mac », « android »…) grâce à `cpTx()`.
+
+## Questions fréquentes (03/12/2026)
+- Vue `#v-faq` (`faqR()` rendue à la 1re ouverture par `openFaq()`, recherche `faqF()`), lien direct `https://aststore.pages.dev/#faq`, dans le menu ☰ (« QUESTIONS FRÉQUENTES ») et en bas de page. Questions par thème dans `G` de `faqR()` ; chiffres repris des variables (`DELAI`, `FRAIS`, `FREE`, `OFFRE`, `PROMOS`, `REF`, `FID`, `WAVE`). Styles `.fq*` en bas de `css/studio.css`.
+- Garantie : pas encore de question, durée non décidée par le client (ne pas inventer).
