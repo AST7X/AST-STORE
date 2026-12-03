@@ -391,3 +391,7 @@ border:1px solid transparent;background:radial-gradient(90% 120% at 100% 0%,#3b2
 .akl a{font-size:.85rem;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.club{grid-template-columns:1fr;padding:22px 18px}.club .btn.p3b,.ask .btn.p3b{width:100%}.ask{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){.mtog span,.clb i{transition:none}html.mswap,html.mswap *{transition:none!important}}
+/* étapes de 1,5 s : l'ancien texte s'efface vite, le nouveau arrive juste après (pas de textes superposés) */
+.x3p{transition:opacity .28s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.x3p.on{transition:opacity .4s ease .22s,transform .6s cubic-bezier(.16,1,.3,1) .22s}
+.x3l{transition-duration:.3s!important}

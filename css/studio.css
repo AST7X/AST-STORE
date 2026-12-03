@@ -678,8 +678,8 @@ html[data-skin="studio"] .hl,html[data-skin="studio"] .hl *{-webkit-text-fill-co
   .xrv{filter:none!important}
   .sb img,.sb .sb1,.sb .sb2,html[data-skin="studio"][data-mode="dark"] .sb2{filter:none!important}
   .sb .sb2{transform:translate(0,18px)}
-  html[data-skin="studio"] .x3p,.x3p{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fffffff5!important;transform:translateY(14px)!important;transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)!important}
-  html[data-skin="studio"] .x3p.on,.x3p.on{transform:none!important}
+  html[data-skin="studio"] .x3p,.x3p{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fffffff5!important;transform:translateY(14px)!important;transition:opacity .28s ease,transform .5s cubic-bezier(.16,1,.3,1)!important}
+  html[data-skin="studio"] .x3p.on,.x3p.on{transform:none!important;transition:opacity .4s ease .22s,transform .6s cubic-bezier(.16,1,.3,1) .22s!important}
   html[data-skin="studio"] .x3p.gone,.x3p.gone{transform:translateY(-14px)!important}
   html[data-skin="studio"] .x3skip,html[data-skin="studio"] .x3pp,html[data-skin="studio"] .x3l,.x3tag,
   html[data-skin="studio"] .hrt,html[data-skin="studio"] .bd,html[data-skin="studio"] .rib,html[data-skin="studio"] a.fab,.pkq{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

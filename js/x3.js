@@ -165,7 +165,7 @@
     { t: "Légère et <b>précise</b>", n: "05 · Performances", s: "Le capteur PixArt PAW3395 suit chaque mouvement, même les plus rapides.", st: [["49 g", "Ultra-légère"], ["26K", "DPI max"], ["3395", "Capteur PixArt"]], a: [], cam: { f: [50, 50], s: 0.92, ry: -20, rx: 10 } },
     { t: "Choisis ta <b>couleur</b>", n: "06 · À toi de jouer", s: "", a: [], cam: { f: [50, 50], s: 1.05, ry: -4, rx: 4 }, buy: 1 }
   ];
-  // la vidéo montre la X3 blanche unie (img/x3/x3pw.webp) ; les vrais coloris ne servent qu'au dernier écran
+  // la vidéo montre la vraie X3 blanche unie (img/x3/x3wp.webp, photo fournisseur) ; les coloris au dernier écran
   var ci = -1, N = STEPS.length, pre = 0;
   function preCols() { if (pre) return; pre = 1; COLS.forEach(function (c) { var i = new Image(); i.src = "img/x3/" + c[2] + ".webp"; }); }
 
@@ -197,7 +197,7 @@
   function setColor(k, fast) {
     if (k === ci && !fast) return;
     ci = k;
-    var src = "img/x3/" + (k < 0 ? "x3pw" : COLS[k][2]) + ".webp";
+    var src = "img/x3/" + (k < 0 ? "x3wp" : COLS[k][2]) + ".webp";
     function swap() {
       im.src = src; rfl.src = src; shine.style.setProperty("--mk", "url(" + new URL(src, location.href).href + ")");
       im.classList.add("in0"); im.classList.remove("out"); void im.offsetWidth; im.classList.remove("in0");
@@ -207,7 +207,7 @@
     flipping = 1; im.classList.add("out"); setTimeout(swap, 520);
     syncBuy();
   }
-  shine.style.setProperty("--mk", "url(" + new URL("img/x3/x3pw.webp", location.href).href + ")");
+  shine.style.setProperty("--mk", "url(" + new URL("img/x3/x3wp.webp", location.href).href + ")");
 
   var buyP = pan[N - 1];
   function syncBuy() {
@@ -231,8 +231,8 @@
   };
 
   /* ---- lecture automatique, comme une vidéo ---- */
-  var DUR = [5600, 3800, 3600, 3800, 4000, 4400, 12000];
-  var COLAT = {}; // la X3 reste blanche unie pendant toute la vidéo (demande du client, 03/12/2026)
+  var DUR = [1500, 1500, 1500, 1500, 1500, 1500, 12000]; // 1,5 s par étape (demande du client), dernier écran « Choisis ta couleur » plus long
+  var COLAT = {}; // la X3 reste blanche pendant toute la vidéo (demande du client, 03/12/2026)
   var step = -1, el = 0, playing = true, stopEnd = false, onScreen = true, last = 0;
   var seg = H.querySelector(".x3seg"), pp = H.querySelector(".x3pp");
   seg.innerHTML = STEPS.map(function () { return "<span><i></i></span>"; }).join("");
