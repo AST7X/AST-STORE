@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Crée une page par produit (p/<nom>.html) + son image d'aperçu (img/og/<nom>.jpg).
 
-Le lien https://aststore.pages.dev/p/<nom> montre dans WhatsApp, Facebook, TikTok…
+Le lien https://ast-store.com/p/<nom> montre dans WhatsApp, Facebook, TikTok…
 la photo, le nom et le prix du produit, puis ouvre la fiche dans la boutique (#p=ID).
 
 À relancer après un changement de produit, de prix ou de photo :
@@ -11,7 +11,7 @@ la photo, le nom et le prix du produit, puis ouvre la fiche dans la boutique (#p
 import html, json, os, re, subprocess, unicodedata
 from PIL import Image, ImageDraw, ImageFont
 
-SITE = "https://aststore.pages.dev"
+SITE = "https://ast-store.com"
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(R, "index.html"), encoding="utf-8").read()
 

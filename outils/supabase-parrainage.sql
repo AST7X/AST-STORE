@@ -2,7 +2,7 @@
 -- À coller en une fois dans Supabase > SQL Editor > New query, puis Run. Peut être relancé sans risque.
 --
 -- Règles :
--- * chaque compte a un code (ex. A3F9C2) et un lien https://aststore.pages.dev/#ref=A3F9C2
+-- * chaque compte a un code (ex. A3F9C2) et un lien https://ast-store.com/#ref=A3F9C2
 -- * l'ami crée son compte avec ce lien (ou tape le code dans Mon compte) AVANT sa première commande
 -- * pas de parrainage de soi-même, ni à deux sens, ni pour un compte qui a déjà commandé
 -- * l'ami a 1 000 FCFA sur sa commande (une seule fois : « Parrainage bienvenue » dans le champ promo)

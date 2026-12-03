@@ -1,6 +1,6 @@
 -- AST Store : relances email chaque semaine (à coller en une fois dans Supabase > SQL Editor, puis Run)
 -- Le visiteur laisse son email sur le site (sans compte) → email de bienvenue → puis 1 email par semaine.
--- Envoi par Brevo (gratuit, 300 emails/jour). Désinscription : https://aststore.pages.dev/#stop=JETON
+-- Envoi par Brevo (gratuit, 300 emails/jour). Désinscription : https://ast-store.com/#stop=JETON
 --
 -- AVANT de lancer, une seule fois (dans un autre onglet SQL, ne pas mettre dans le dépôt) :
 --   select vault.create_secret('LA_CLE_API_BREVO', 'brevo_api_key');
@@ -37,11 +37,11 @@ select '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="v
 ||'<tr><td style="padding:22px 28px 0;font-size:17px;font-weight:700;letter-spacing:-.3px">ast.store</td></tr>'
 ||'<tr><td style="padding:22px 28px 4px"><h1 style="margin:0;font-size:27px;line-height:1.15;letter-spacing:-.6px">'||titre||'</h1></td></tr>'
 ||'<tr><td style="padding:10px 28px 0;font-size:15px;line-height:1.55;color:#424245">'||texte||'</td></tr>'
-||case when img is null then '' else '<tr><td align="center" style="padding:20px 28px 0"><a href="'||lien||'"><img src="https://aststore.pages.dev/img/mail/'||img||'.jpg" width="440" alt="" style="width:100%;max-width:440px;height:auto;border:0;border-radius:14px;display:block"></a></td></tr>' end
+||case when img is null then '' else '<tr><td align="center" style="padding:20px 28px 0"><a href="'||lien||'"><img src="https://ast-store.com/img/mail/'||img||'.jpg" width="440" alt="" style="width:100%;max-width:440px;height:auto;border:0;border-radius:14px;display:block"></a></td></tr>' end
 ||'<tr><td align="center" style="padding:24px 28px 6px"><a href="'||lien||'" style="display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px">'||bouton||'</a></td></tr>'
 ||case when now() < '2027-01-01' then '<tr><td align="center" style="padding:14px 28px 0;font-size:13px;color:#6e6e73">Code <b style="color:#111">AST7X</b> : −5 % sur ta commande jusqu’au 31 décembre.</td></tr>' else '' end
 ||'<tr><td style="padding:26px 28px 24px;font-size:12px;line-height:1.5;color:#86868b;border-top:1px solid #eee">Commande sur WhatsApp +223 79 30 38 41 · Paiement Orange Money · Livraison partout au Mali.<br>'
-||'Tu reçois cet email car tu t’es inscrit sur aststore.pages.dev. <a href="https://aststore.pages.dev/#stop='||tok||'" style="color:#86868b">Se désinscrire</a></td></tr>'
+||'Tu reçois cet email car tu t’es inscrit sur ast-store.com. <a href="https://ast-store.com/#stop='||tok||'" style="color:#86868b">Se désinscrire</a></td></tr>'
 ||'</table></td></tr></table></body></html>'
 $$;
 
@@ -60,7 +60,7 @@ begin
       'sender', jsonb_build_object('name', 'AST Store', 'email', s),
       'to', jsonb_build_array(jsonb_build_object('email', dest)),
       'subject', sujet, 'htmlContent', html, 'tags', jsonb_build_array('relance'),
-      'headers', jsonb_build_object('List-Unsubscribe', '<https://aststore.pages.dev/#stop='||tok||'>')
+      'headers', jsonb_build_object('List-Unsubscribe', '<https://ast-store.com/#stop='||tok||'>')
     ));
 end $$;
 revoke all on function public.nl_send(text, text, text, uuid) from public, anon, authenticated;
@@ -82,7 +82,7 @@ begin
       public.nl_html('Bienvenue chez ast.store',
         'Merci pour ton inscription. Chaque semaine, tu recevras nos nouveautés, nos packs et nos bons plans : souris, claviers, casques et cartes cadeaux, livrés partout au Mali.'
         || case when now() < '2027-01-01' then '<br><br>Pour fêter ça, utilise le code <b style="color:#111">AST7X</b> pour −5 % sur ta première commande.' else '' end,
-        'f75', 'Voir la boutique', 'https://aststore.pages.dev/', r.token), r.token);
+        'f75', 'Voir la boutique', 'https://ast-store.com/', r.token), r.token);
     update public.newsletter set last_sent = now() where id = r.id;
   end if;
   return 'ok';
@@ -124,7 +124,7 @@ begin
       sj := 'Une souris pro à petit prix'; tt := 'VXE Dragonfly R1.'; im := 'r1'; bt := 'Découvrir la R1';
       tx := 'Capteur PAW3395, sans fil 2.4G et Bluetooth, très légère. La version SE Plus est à 23 500 FCFA, la Pro MAX pour les plus exigeants.';
     end if;
-    perform public.nl_send(r.email, sj, public.nl_html(tt, tx, im, bt, 'https://aststore.pages.dev/', r.token), r.token);
+    perform public.nl_send(r.email, sj, public.nl_html(tt, tx, im, bt, 'https://ast-store.com/', r.token), r.token);
     update public.newsletter set sent_count = sent_count + 1, last_sent = now() where id = r.id;
     n := n + 1;
   end loop;
