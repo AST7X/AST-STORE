@@ -148,7 +148,8 @@
   var H = document.getElementById("x3h");
   if (!H) { ready(watch); return; }
 
-  var COLS = [["Orange", "#ff6a14", "x3o"], ["Rouge", "#c8141e", "x3r"], ["Noir", "#1c1c1f", "x3b"], ["Blanc", "#ecebe6", "x3w"]];
+  // même ordre que les coloris du produit 2 dans index.html (idx[2] = numéro du coloris)
+  var COLS = [["Orange", "#ff6a14", "x3o"], ["Rouge motifs", "#c8141e", "x3r"], ["Noir motifs", "#1c1c1f", "x3b"], ["Blanc motifs", "#ecebe6", "x3w"], ["Noir", "#111113", "x3kp"], ["Blanc", "#ffffff", "x3wp"], ["Violet", "#cdb8e6", "x3vp"]];
   // points sur la photo (en % de l'image)
   var AP = { L: [19, 50], R: [34, 23], W: [27, 35], S1: [59, 49], S2: [68, 42], USB: [16, 78], DG: [78, 90] };
   var LAB = {
@@ -182,7 +183,7 @@
     if (s.li) h += '<ul>' + s.li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
     if (s.st) h += '<div class="x3st">' + s.st.map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("") + "</div>";
     if (s.buy) {
-      h += '<div class="x3sw">' + COLS.map(function (c, k) { return '<button type="button" data-c="' + k + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") + '</div><div class="x3cn"></div><div class="x3pr"></div>' +
+      h += '<div class="x3sw">' + COLS.map(function (c, k) { return '<button type="button" data-c="' + k + '" aria-label="' + c[0] + '" style="background:' + (/motifs/.test(c[0]) ? "repeating-linear-gradient(135deg," + c[1] + " 0 5px,#ffffffaa 5px 7px)," : "") + c[1] + '"></button>'; }).join("") + '</div><div class="x3cn"></div><div class="x3pr"></div>' +
         '<div class="x3cta"><button type="button" class="btn" data-act="add">Ajouter au panier</button><button type="button" class="btn gh" data-act="see">Voir la fiche</button></div>';
     }
     d.innerHTML = h; txt.appendChild(d); pan.push(d);
