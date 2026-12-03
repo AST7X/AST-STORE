@@ -635,3 +635,33 @@ html[data-skin="studio"] .qth{width:28px;height:28px;object-fit:contain;padding:
 .cpb svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .cpb.cpx{background:transparent;color:var(--mut);border-style:dashed}
 .cpn{margin:8px 0 0;font-size:.82rem;line-height:1.45;color:var(--mut)}
+
+/* ---------- Page « Questions fréquentes » (#v-faq, faqR) ---------- */
+#v-faq{max-width:760px;margin:0 auto;padding-bottom:20px}
+.fqh{padding:8px 2px 4px}
+.fqh p{color:var(--mut);margin:4px 0 14px;font-size:.95rem;line-height:1.5}
+.fqs{margin:0 0 6px}
+.fqg{margin:22px 0 0}
+.fqg h3{font-family:"Inter Tight",system-ui,sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--mut);margin:0 0 8px 6px}
+.fql{background:var(--sf);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.fq{border-top:1px solid var(--ln)}
+.fq:first-child{border-top:0}
+.fq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:16px 18px;font-weight:600;font-size:.98rem;line-height:1.35;color:var(--tx);-webkit-tap-highlight-color:transparent}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:14px}
+.fq summary i{position:relative;flex:0 0 22px;height:22px;border-radius:50%;background:var(--sf2);border:1px solid var(--ln2)}
+.fq summary i:before,.fq summary i:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;margin:-.8px 0 0 -5px;background:var(--tx);border-radius:2px}
+.fq summary i:after{width:1.6px;height:10px;margin:-5px 0 0 -.8px;transition:opacity .2s}
+.fq[open] summary i:after{opacity:0}
+.fqa{padding:0 18px 16px;color:var(--mut);font-size:.93rem;line-height:1.55}
+.fqa p,.fqa ol,.fqa ul{margin:0 0 6px}
+.fqa ol,.fqa ul{padding-left:20px}
+.fqa li{margin:3px 0}
+.fqa b{color:var(--tx);font-weight:600}
+.fqa a{color:var(--tx);text-decoration:underline;text-underline-offset:2px}
+.fq0{text-align:center;color:var(--mut);margin:24px 0}
+.fqc{margin:26px 0 8px;padding:22px 18px;border-radius:20px;background:var(--sf);border:1px solid var(--ln);text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.fqc span{color:var(--mut);font-size:.92rem;margin-bottom:8px}
+.fqc .btn{width:auto;padding-left:26px;padding-right:26px}
+@media (prefers-reduced-motion:no-preference){.fq[open] .fqa{animation:fqIn .35s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes fqIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
