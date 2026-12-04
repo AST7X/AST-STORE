@@ -107,6 +107,17 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div id="mlL" style="margin-top:14px"></div>
 </section>
 
+<!-- 1 quinquies. Visuels TikTok / Instagram -->
+<section class="card hide" id="vsc">
+<h2>📱 Visuels TikTok / Instagram</h2>
+<p class="m">Une image prête à poster en story (1080 × 1920) avec la photo, le nom, le prix actuel et « Commande sur ast-store.com ». Choisis le produit et le coloris, puis « Partager » (sur téléphone, tu choisis TikTok, Instagram, WhatsApp…) ou « Télécharger ».</p>
+<div class="g"><div><label for="vsP">Produit</label><select id="vsP"></select></div><div><label for="vsC">Coloris</label><select id="vsC"></select></div></div>
+<label class="ctk"><input type="checkbox" id="vsL" checked> Ajouter « Lien dans la bio »</label>
+<div style="margin:12px auto 0;max-width:270px"><canvas id="vsK" width="1080" height="1920" style="width:100%;height:auto;border-radius:18px;border:1px solid var(--ln);display:block;background:#000"></canvas></div>
+<div class="row" style="justify-content:center"><button class="btn" id="vsS" type="button">Partager</button><button class="btn gh" id="vsD" type="button">Télécharger</button></div>
+<div class="msg" id="vsMsg"></div>
+</section>
+
 <section class="card hide" id="stc">
 <h2>📊 Statistiques</h2>
 <p class="m">Ventes, commandes et produits qui intéressent les clients. Une vente compte quand le paiement est confirmé (étape après « Envoyée sur WhatsApp »), sans les annulées ni les remboursées.</p>
@@ -118,6 +129,9 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div><h3>🏆 Produits les plus commandés</h3><small>Quantités des commandes payées sur la période</small><ul class="top" id="tS"></ul></div>
 <div><h3>👀 Produits les plus vus</h3><small>Fiches produits ouvertes (une fois par visite)</small><ul class="top" id="tV"></ul></div>
 </div>
+<h3 style="margin-top:18px">📣 D’où viennent les visiteurs</h3>
+<small>Visites (une par visite) et commandes de la période selon leur source. Mets ces liens dans tes bios et tes pubs pour tout reconnaître : <code>ast-store.com/?src=tiktok</code>, <code>?src=instagram</code>, <code>?src=facebook</code>, <code>?src=snapchat</code>, <code>?src=whatsapp</code>.</small>
+<div class="scroll" style="margin-top:8px"><table><thead><tr><th>Source</th><th>Visites</th><th>Commandes</th><th>Ventes payées</th></tr></thead><tbody id="sR"></tbody></table></div>
 </section>
 
 <!-- 2 bis. Paniers abandonnés -->
@@ -215,6 +229,15 @@ function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+
 function pct(a,b){if(!b)return "";var v=Math.round((a-b)/b*100);return '<i class="'+(v>=0?"up":"dn")+'">'+(v>=0?"▲ ":"▼ ")+Math.abs(v)+' % vs avant</i>'}
 function parseIt(t){var m=String(t).match(/^(\d+)\s*x\s*(.+?)\s*=\s*([\d\s  .]+)\s*FCFA/);if(!m)return null;var n=m[2],k=n.indexOf(" – ");if(k>0)n=n.slice(0,k);else{k=n.indexOf(" (");if(k>0)n=n.slice(0,k)}return {q:+m[1],n:n.trim(),v:+m[3].replace(/\D/g,"")}}
 function topL(id,a,unit,empty){var mx=a.length?a[0].q:1;$(id).innerHTML=a.length?a.slice(0,8).map(function(x){return '<li><b>'+esc(x.n)+'</b><small>'+x.q+" "+unit+(x.q>1?"s":"")+(x.v?" · "+f(x.v):"")+'</small><div class="bar"><span style="width:'+Math.max(3,Math.round(x.q/mx*100))+'%"></span></div></li>'}).join(""):'<li><small>'+empty+'</small></li>'}
+
+/* --- sources des visiteurs (src_stats + orders.src) --- */
+var SRCN={tiktok:"🎵 TikTok",instagram:"📸 Instagram",facebook:"👍 Facebook",whatsapp:"💬 WhatsApp",snapchat:"👻 Snapchat",youtube:"▶️ YouTube",x:"✖️ X (Twitter)",google:"🔎 Google",email:"📧 Emails de la boutique",partage:"🔗 Lien produit partagé",direct:"⌨️ Direct (adresse tapée, favori, lien sans source)",autre:"🌐 Autre site"},srcC={};
+function srcR(r){var c=srcC[per];if(!c){srcC[per]={load:1};sb.rpc("src_stats",{d1:iso(r[0]),d2:iso(r[1])}).then(function(x){srcC[per]=x.error?{err:x.error.message}:{rows:x.data||[]};srcR(r)});$("sR").innerHTML='<tr><td colspan="4"><small>Chargement…</small></td></tr>';return}
+if(c.load)return;if(c.err){$("sR").innerHTML='<tr><td colspan="4"><small>Pas encore activé : lance outils/supabase-sources.sql dans Supabase.</small></td></tr>';return}
+var m={};(c.rows||[]).forEach(function(x){m[x.src]={v:+x.visits,n:0,ca:0}});
+rows.filter(function(o){return inR(o,r)}).forEach(function(o){var k=o.src||"inconnu";m[k]=m[k]||{v:0,n:0,ca:0};m[k].n++;if(isPaid(o))m[k].ca+=(+o.total||0)});
+var ks=Object.keys(m).sort(function(a,b){return m[b].ca-m[a].ca||m[b].n-m[a].n||m[b].v-m[a].v});
+$("sR").innerHTML=ks.length?ks.map(function(k){var x=m[k];return '<tr><td>'+esc(SRCN[k]||(k=="inconnu"?"Avant le suivi des sources":k))+'</td><td>'+x.v+'</td><td>'+x.n+(x.v&&x.n?' <small>('+Math.round(x.n/x.v*1000)/10+' %)</small>':'')+'</td><td>'+f(x.ca)+'</td></tr>'}).join(""):'<tr><td colspan="4"><small>Pas encore de visite enregistrée sur cette période.</small></td></tr>'}
 function stats(){if(!$("sP").innerHTML)$("sP").innerHTML=PER.map(function(p){return '<button type="button" class="chip" data-p="'+p[0]+'">'+p[1]+'</button>'}).join("");
 [].forEach.call($("sP").querySelectorAll(".chip"),function(b){b.classList.toggle("on",b.getAttribute("data-p")==per);b.onclick=function(){per=b.getAttribute("data-p");stats()}});
 var r=range(per),inP=rows.filter(function(o){return inR(o,r)}),pd=inP.filter(isPaid),ca=pd.reduce(function(a,o){return a+(+o.total||0)},0),
@@ -244,7 +267,7 @@ topL("tS",Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return
 if(!pv){pvC[per]={rows:[]};sb.rpc("pv_stats",{d1:iso(r[0]),d2:iso(r[1])}).then(function(x){pvC[per]=x.error?{err:x.error.message,rows:[]}:{rows:x.data||[]};stats()});pvC[per].load=1}
 if(pv&&pv.err)$("tV").innerHTML='<li><small>Le suivi des vues n’est pas encore activé : lance <b>outils/supabase-stats.sql</b> dans Supabase (SQL Editor).</small></li>';
 else if(pv&&!pv.load)topL("tV",pv.rows.filter(function(x){return x.product_id>0}).map(function(x){return {n:x.name||("Produit n° "+x.product_id),q:+x.views,v:0}}),"vue","Aucune vue enregistrée sur cette période.");
-else $("tV").innerHTML='<li><small>Chargement…</small></li>'}
+else $("tV").innerHTML='<li><small>Chargement…</small></li>';srcR(r)}
 function table(){var q=$("fQ").value.trim().toLowerCase(),fs=$("fS").value,h="";
 rows.filter(function(o){if(fs&&(o.status||"")!=fs)return false;if(!q)return true;return [o.ref,o.name,o.email,o.address,(o.items||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>-1}).forEach(function(o){
 var opts=ST.slice(),lk=noRefund(o.status);if(lk)opts=opts.filter(function(s){return s!="Remboursée"});if(o.status&&opts.indexOf(o.status)<0)opts.unshift(o.status);
@@ -300,7 +323,7 @@ $("rL").innerHTML=h||'<small>Aucun parrainage pour le moment.</small>'}
 /* --- prix et stock (table catalog) --- */
 var CP=[],CIM={},CR={};
 async function ctLoad(){try{var t=await (await fetch("index.html?_="+Date.now())).text(),a=t.indexOf("var SZ1="),b=t.indexOf("\n];",t.indexOf("var P=[",a));
-var im=(t.match(/var IMT=(\{[^\n]*?\});/)||[])[1];if(im)CIM=JSON.parse(im);
+var im=(t.match(/var IMT=(\{[^\n]*?\});/)||[])[1];if(im)CIM=JSON.parse(im);var im2=(t.match(/var IM=(\{[^\n]*?\});/)||[])[1];if(im2)VIM=JSON.parse(im2);
 CP=new Function(t.slice(a,b+3)+";return P")()}catch(e){$("cL").innerHTML='<small>Impossible de lire la liste des produits du site.</small>';return}
 var r=await sb.from("catalog").select("id,d");if(r.error){$("cL").innerHTML='<small>'+(/catalog/.test(r.error.message)?"Pas encore activé : lance outils/supabase-catalogue.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
 CR={};(r.data||[]).forEach(function(x){CR[x.id]=x.d||{}});ctR()}
@@ -354,13 +377,37 @@ var pid=$("mlPr").value;b.disabled=true;var r=await sb.rpc("nl_campaign_send",{s
 if(r.error){mlSay("Non envoyé : "+esc(r.error.message),false);return}
 if(test)mlSay("Test envoyé à "+esc(r.data.to)+" ✓ Regarde ta boîte (et les spams).",true);else{mlSay("C’est parti ✓ "+r.data.sent_now+" envoyé(s) maintenant sur "+r.data.total+".",true);$("mlSu").value=$("mlTi").value=$("mlTx").value=""}
 mlLoad()}
+
+/* --- visuels story 1080×1920 dessinés ici, avec les prix actuels (index.html + table catalog) --- */
+var VIM={};
+function vsPrice(x){var d=CR[x.id]||{},ps;if(x.pr!=null)ps=[+d.pr>0?+d.pr:x.pr];else if(x.sz)ps=x.sz.map(function(z,k){var o=d.sp&&+d.sp[k]>0?+d.sp[k]:(z.p!=null?z.p:(z[3]||0));return o}).filter(function(v){return v>0});else ps=x.cols.map(function(c){return c.p}).filter(function(v){return v>0});
+var lo=Math.min.apply(null,ps),hi=Math.max.apply(null,ps);return (hi>lo?"Dès ":"")+f(lo)}
+function vsFill(){var o="";CP.forEach(function(x){if(x.cols[0].im)o+='<option value="'+x.id+'">'+esc(x.n)+'</option>'});$("vsP").innerHTML=o;vsCols()}
+function vsCols(){var x=CP.filter(function(y){return y.id==$("vsP").value})[0];if(!x)return;$("vsC").innerHTML=x.cols.map(function(c,k){return '<option value="'+k+'">'+esc(c.n)+'</option>'}).join("");vsDraw()}
+function vsRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function vsWrap(g,t,w){var ws=t.split(" "),ls=[],c="";ws.forEach(function(m){var n=(c+" "+m).trim();if(g.measureText(n).width<=w||!c)c=n;else{ls.push(c);c=m}});ls.push(c);return ls}
+function vsDraw(){var x=CP.filter(function(y){return y.id==$("vsP").value})[0];if(!x)return;var k=+$("vsC").value||0,col=x.cols[k],src=VIM[col.im],K=$("vsK"),g=K.getContext("2d"),F='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',W=1080,d=CR[x.id]||{},out=d.out!=null?d.out:!!x.out;
+var im=new Image();im.onload=im.onerror=function(){
+g.fillStyle="#0b0b0c";g.fillRect(0,0,W,1920);
+g.fillStyle="#fff";g.font="700 46px "+F;g.textAlign="center";g.textBaseline="alphabetic";g.fillText("ast.store",W/2,180);
+vsRR(g,90,230,900,830,60);g.fillStyle="#fff";g.fill();
+if(im.naturalWidth){var s=Math.min(760/im.naturalWidth,760/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.save();vsRR(g,90,230,900,830,60);g.clip();g.drawImage(im,W/2-iw/2,645-ih/2,iw,ih);g.restore()}
+var y=1165;g.fillStyle="#fff";g.font="800 80px "+F;var nl=vsWrap(g,x.n,900);if(nl.length>1){g.font="800 64px "+F;nl=vsWrap(g,x.n,900)}nl.slice(0,2).forEach(function(l){g.fillText(l,W/2,y);y+=nl.length>1?74:92});
+if(x.cols.length>1){g.font="500 40px "+F;g.fillStyle="#a1a1a6";g.fillText(col.n+" · "+x.cols.length+" coloris",W/2,y-14);y+=56}
+g.font="800 104px "+F;g.fillStyle="#fff";g.fillText(out?"Bientôt de retour":vsPrice(x),W/2,y+62);y+=140;
+g.font="500 38px "+F;g.fillStyle="#a1a1a6";g.fillText(x.dg?"Code envoyé sur WhatsApp":"Livraison partout au Mali",W/2,y);g.fillText("Paiement Orange Money ou Wave",W/2,y+52);
+var by=Math.max(1560,y+100);vsRR(g,160,by,760,124,62);g.fillStyle="#fff";g.fill();g.fillStyle="#000";g.font="700 46px "+F;g.fillText("Commande sur ast-store.com",W/2,by+77);
+if($("vsL").checked){g.fillStyle="#a1a1a6";g.font="500 34px "+F;g.fillText("Lien dans la bio ↗",W/2,by+185)}};
+im.src=src||""}
+function vsName(){var x=CP.filter(function(y){return y.id==$("vsP").value})[0];return "ast-store-"+(x?x.n:"produit").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".jpg"}
+function vsBlob(cb){$("vsK").toBlob(cb,"image/jpeg",.9)}
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(mlPrFill);$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();vsFill()});$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
-$("rB").onclick=function(){pvC={};refresh();ckLoad();rfLoad()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
+$("rB").onclick=function(){pvC={};srcC={};refresh();ckLoad();rfLoad()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
 $("fQ").oninput=table;$("fS").onchange=table})();
 </script>
 </body>

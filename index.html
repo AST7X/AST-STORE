@@ -444,6 +444,19 @@ function cartDone(ref){clearTimeout(ckT);ckApi("cart_done",{k:ckKey(),ref:ref});
 function pvAdd(id){try{if(!SB_URL||navigator.webdriver)return;var d=JSON.parse(sessionStorage.getItem("ast_pv")||"{}");if(d[id])return;d[id]=1;sessionStorage.setItem("ast_pv",JSON.stringify(d));var x=id?pr(id):null;
 fetch(SB_URL+"/rest/v1/rpc/pv_add",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({pid:id,pname:x?x.n:"Visite du site"})}).catch(function(){})}catch(e){}}
 setTimeout(function(){pvAdd(0)},1500);
+/* D'où vient le visiteur (outils/supabase-sources.sql) : lien ?src= ou ?utm_source=, sinon appli (TikTok, Instagram…), sinon site d'origine. Gardé 30 jours (localStorage ast_src) pour l'écrire dans la commande. */
+var SRC="";
+function srcDetect(){var q=new URLSearchParams(location.search),v=(q.get("src")||q.get("utm_source")||"").toLowerCase(),u=navigator.userAgent||"",r="";
+if(v){if(/tik/.test(v))return "tiktok";if(/insta|^ig$/.test(v))return "instagram";if(/face|^fb$|meta/.test(v))return "facebook";if(/whats|^wa$/.test(v))return "whatsapp";if(/snap/.test(v))return "snapchat";if(/you|^yt$/.test(v))return "youtube";if(/^x$|twit/.test(v))return "x";if(/goo/.test(v))return "google";if(/mail|news/.test(v))return "email";if(/part|share/.test(v))return "partage";return "autre"}
+if(/musical_ly|BytedanceWebview|TikTok|trill_/i.test(u))return "tiktok";if(/Instagram/i.test(u))return "instagram";if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(u))return "facebook";if(/WhatsApp/i.test(u))return "whatsapp";if(/Snapchat/i.test(u))return "snapchat";
+try{r=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+if(!r||/(^|\.)ast-store\.com$|pages\.dev$|github\.io$/.test(r))return q.get("rf")?srcRef(q.get("rf")):"direct";return srcRef(r)}
+function srcRef(r){r=String(r).toLowerCase();if(/google\.|bing\.|yahoo\.|duckduckgo|qwant|ecosia/.test(r))return "google";if(/tiktok/.test(r))return "tiktok";if(/instagram/.test(r))return "instagram";if(/facebook|fb\.|messenger/.test(r))return "facebook";if(/whatsapp|wa\.me|l\.wl\.co/.test(r))return "whatsapp";if(/snapchat/.test(r))return "snapchat";if(/youtube|youtu\.be/.test(r))return "youtube";if(/^t\.co$|twitter|x\.com/.test(r))return "x";return "autre"}
+try{SRC=srcDetect();var so=JSON.parse(localStorage.getItem("ast_src")||"null");
+if(SRC!="direct"||!so||Date.now()-so.at>30*864e5)localStorage.setItem("ast_src",JSON.stringify({s:SRC,at:Date.now()}));
+if(!sessionStorage.getItem("ast_srcv")&&SB_URL&&!navigator.webdriver){sessionStorage.setItem("ast_srcv",1);setTimeout(function(){fetch(SB_URL+"/rest/v1/rpc/src_add",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({s:SRC})}).catch(function(){})},1500)}
+if(/[?&](src|utm_[a-z]+|rf)=/.test(location.search)){var q2=new URLSearchParams(location.search);["src","rf","utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){q2.delete(k)});history.replaceState(null,"",location.pathname+(q2.toString()?"?"+q2:"")+location.hash)}}catch(e){}
+function srcCur(){try{var so=JSON.parse(localStorage.getItem("ast_src")||"null");if(so&&Date.now()-so.at<30*864e5)return so.s}catch(e){}return SRC||null}
 function nlApi(fn,a){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(a)}).then(function(r){if(!r.ok)throw r;return r.json()})}
 function nlGo(){var i=$("nlq"),m=$("nlm"),b=$("nlb");if(!i)return;var v=i.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v)){m.textContent="Vérifie ton adresse email.";i.focus();return}
 if(!SB_URL){m.textContent="Inscription indisponible pour le moment. Écris-nous sur WhatsApp.";return}
@@ -625,7 +638,7 @@ function pkPrice(pk){if(pk.pr!=null)return pk.pr;var t=0;pk.items.forEach(functi
 function isDg(o){return !o.pk&&!!pr(o.id).dg}
 function unit(o){return o.pk?pkPrice(pkById(o.pk)):price(pr(o.id),o.i,o.s)}
 function shr(t,u){u=u||location.href.split("#")[0];if(navigator.share){navigator.share({title:"AST Store",text:t,url:u}).catch(function(){});return}window.open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank")}
-function shrP(id){var x=pr(id);shr("Regarde ce produit sur AST Store : "+x.n+" – "+f(price(x,idx[x.id]||0,ssel(x))),PL[id]?"https://ast-store.com/p/"+PL[id]:location.href.split("#")[0]+"#p="+id)}
+function shrP(id){var x=pr(id);shr("Regarde ce produit sur AST Store : "+x.n+" – "+f(price(x,idx[x.id]||0,ssel(x))),PL[id]?"https://ast-store.com/p/"+PL[id]+"?src=partage":location.href.split("#")[0]+"#p="+id)}
 function shrK(id){var k=pkById(id);shr("Regarde ce pack sur AST Store : "+k.n+" – "+f(pkPrice(k)))}
 var PKP=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Un seul colis, une seule livraison','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Produits choisis pour aller ensemble','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg>Couleur du clavier au choix'];
 function packsR(){
@@ -839,7 +852,7 @@ cartDone(pend);
 orders.unshift({id:pend,d:new Date().toLocaleDateString("fr-FR"),items:lastItems.slice(),total:lastTotal,pr:lastPromo,ad:lastShip,fee:lastFee,st:"Envoyée sur WhatsApp"});
 if(!cur)sv("mg_gorders",orders.slice(0,30));
 if(refSt){if(lastWd)refSt.welcome=false;if(lastCd)refSt.avail=Math.max(0,(refSt.avail||0)-lastCd);refSt.claim=false}
-if(cloud)sb.from("orders").insert({user_id:uid||null,email:uid?cur:null,name:uid?CNAME:(ship.nom||"").trim(),ref:pend,items:lastItems.slice(),total:lastTotal,promo:lastPromo,address:lastShip,fee:lastFee,status:"Envoyée sur WhatsApp"}).then(function(){if(uid)refLoad()});
+if(cloud)sb.from("orders").insert({user_id:uid||null,email:uid?cur:null,name:uid?CNAME:(ship.nom||"").trim(),ref:pend,items:lastItems.slice(),total:lastTotal,promo:lastPromo,address:lastShip,fee:lastFee,status:"Envoyée sur WhatsApp",src:srcCur()}).then(function(r){if(r&&r.error&&/src/.test(r.error.message||""))return sb.from("orders").insert({user_id:uid||null,email:uid?cur:null,name:uid?CNAME:(ship.nom||"").trim(),ref:pend,items:lastItems.slice(),total:lastTotal,promo:lastPromo,address:lastShip,fee:lastFee,status:"Envoyée sur WhatsApp"});if(uid)refLoad()});
 if(!adrs.length&&ship.adr.trim().length>3&&ship.tel.replace(/\D/g,"").length>=8)adrAdd("Maison");
 cart={};promo="";fidUse=0;refC=0;refW=1;save();
 var oid=pend,otot=lastTotal;setTimeout(function(){render();refreshPrices();acctR();openTrk(oid);var r=$("trkr");if(r)r.insertAdjacentHTML("afterbegin",'<div class="box okb"><b>✓ Commande envoyée sur WhatsApp</b><p>Prochaine étape : envoie <b>'+f(otot)+'</b> par '+pm().n+' au <button class="num cpn" onclick="cpNum()">'+numF(pm().num)+'</button>, puis la capture de confirmation dans la conversation WhatsApp.</p><small>Garde ce numéro pour suivre ta commande : <b>'+oid+'</b></small></div>');toast("✓ Commande envoyée sur WhatsApp")},600);

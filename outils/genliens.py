@@ -84,7 +84,7 @@ PAGE = """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta property="product:price:amount" content="{min}"><meta property="product:price:currency" content="XOF">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/icon-192.png?v=4" type="image/png">
-<script>location.replace("/#p={id}")</script>
+<script>var q=location.search,r="";try{{r=document.referrer?new URL(document.referrer).hostname:""}}catch(e){{}}if(r&&!/ast-store\\.com$/.test(r))q+=(q?"&":"?")+"rf="+encodeURIComponent(r);location.replace("/"+q+"#p={id}")</script>
 <style>body{{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#000;color:#f5f5f7;display:grid;place-items:center;min-height:100vh;text-align:center;padding:16px;box-sizing:border-box}}img{{width:min(320px,80vw);height:auto;border-radius:24px;background:#fff}}a{{display:inline-block;margin-top:16px;padding:14px 26px;border-radius:999px;background:#fff;color:#000;font-weight:600;text-decoration:none}}p{{color:#a1a1a6}}</style>
 </head><body><main><img src="/{im}" alt="{n}"><h1>{n}</h1><p>{price} · {sub}</p><a href="/#p={id}">Voir sur AST Store</a></main></body></html>
 """
