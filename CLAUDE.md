@@ -39,7 +39,7 @@ Langue du site et des échanges : **français**.
 
 ## Relances email (newsletter)
 - Bloc « Reste au courant » (`nlR()`, `#nl`, sous « On le trouve pour toi ») : le visiteur laisse son email sans compte → `rpc/nl_subscribe` (fetch direct, pas besoin de supabase-js). Désinscription : `#stop=JETON` → `nlStop()` → `rpc/nl_unsubscribe`.
-- Côté Supabase : `outils/supabase-relances.sql` (table `newsletter`, email de bienvenue, `nl_weekly()` lancée chaque jour à 10 h par pg_cron : chaque inscrit reçoit 1 email tous les 7 jours, 4 thèmes à tour de rôle selon `sent_count`, max 280/jour). Envoi par l’API Brevo via pg_net ; clé et expéditeur dans le Vault (`brevo_api_key`, `nl_sender`), jamais dans le dépôt. Images des emails : `img/mail/*.jpg`. Pour changer les textes, modifier `nl_weekly()` et relancer le fichier.
+- Côté Supabase : `outils/supabase-relances.sql` (table `newsletter`, email de bienvenue, `nl_weekly()` lancée chaque jour à 10 h par pg_cron : chaque inscrit reçoit 1 email tous les 7 jours, 4 thèmes à tour de rôle selon `sent_count`, max 280/jour). Envoi par **Resend** (choisi le 04/12/2026 : Brevo n'envoyait pas le SMS de vérification au Mali) via `mail_send()` et pg_net (`outils/supabase-email.sql`, déjà lancé ; Brevo reste possible en secours). Clés dans le Vault (`resend_api_key`, `nl_sender` = expéditeur du domaine validé, `alerte_email`), jamais dans le dépôt. Sans `nl_sender`, Resend envoie depuis onboarding@resend.dev et seulement à l'email du compte Resend. Resend gratuit = 100 emails/jour → `nl_weekly()` limitée à 80, et ne fait rien tant qu'aucune clé n'est réglée (`mail_ready()`). Textes des relances sans prix (les prix changent dans admin.html). Images des emails : `img/mail/*.jpg`. Pour changer les textes, modifier `nl_weekly()` et relancer le fichier.
 
 ## Mise en ligne
 - **Décision du client (04/12/2026) : chaque changement demandé est mis en ligne tout de suite, sans redemander.** Après avoir testé : commit sur la branche de travail, push de la branche, puis fusion dans `main` et `git push origin HEAD:main` (Cloudflare Pages redéploie en 1 à 2 min). Si `main` a avancé : `git fetch origin main && git merge --no-edit FETCH_HEAD` avant de pousser, jamais de force-push.
@@ -79,7 +79,7 @@ Langue du site et des échanges : **français**.
 ## Tapis de souris et alerte commande (04/12/2026)
 - Tapis : prix selon la taille, de 13 000 à 24 000 FCFA (4e valeur de chaque taille dans `SZ1`/`SZX`/`SZD`, listes triées du plus petit au plus grand, plus de `pr` sur les produits 6, 9, 10). Le prix est affiché dans la liste des tailles.
 - Alerte du gérant à chaque nouvelle commande : trigger `orders_alert` (`outils/supabase-alerte.sql`, déjà lancé) → notification sur l'appli **ntfy** (canal secret `ntfy_topic` dans le Vault) et, si la clé Brevo est ajoutée, email (`alerte_email` ou `nl_sender`). Ni téléphone ni adresse du client dans le message. `admin.html` ouvert vérifie aussi toutes les 45 s (son + notification + titre de l'onglet, `watchNew()`).
-- Le Vault ne contient pas encore `brevo_api_key` / `nl_sender` : les emails (newsletter, alerte) ne partent pas tant que le client ne les a pas ajoutés.
+- Emails (relances, alerte) : voir « Relances email » (Resend). Tant que `resend_api_key` n'est pas dans le Vault, aucun email ne part.
 - `sw.js` : service worker minimal sans cache (le site le demandait, il manquait).
 
 ## Paniers abandonnés (02/12/2026)
