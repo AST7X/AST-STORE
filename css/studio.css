@@ -697,3 +697,6 @@ html[data-skin="studio"] .hl,html[data-skin="studio"] .hl *{-webkit-text-fill-co
 html,body{overscroll-behavior:none;overflow-x:clip;max-width:100%}
 html{touch-action:pan-x pan-y pinch-zoom}
 .car,.chips,#bans,.qn,.simr,.adl,.tabs3,.pkps{overscroll-behavior-x:contain}
+/* Packs : ancien prix barré en rouge + économie (04/12/2026) */
+.pkt .pr .pkold{color:#d92d20;text-decoration:line-through;text-decoration-color:#d92d20;font-weight:500;font-size:.85rem}
+.pkt .pr .pksv{font-style:normal;font-size:.72rem;font-weight:700;color:#fff;background:#d92d20;border-radius:999px;padding:2px 8px;margin-top:3px}
