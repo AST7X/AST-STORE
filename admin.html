@@ -93,6 +93,20 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div class="msg" id="cMsg"></div>
 </section>
 
+<!-- 1 quater. Emails aux inscrits -->
+<section class="card hide" id="mlc">
+<h2>📧 Emails aux inscrits</h2>
+<p class="m">Écris un email : il part à tous les inscrits de « Reste au courant » (avec lien de désinscription). Limite gratuite : 100 emails par jour, la suite part toute seule les jours suivants. Fais d’abord « M’envoyer un test ». Les nouveaux comptes reçoivent déjà un email de bienvenue automatique, et chaque inscrit une relance par semaine.</p>
+<div class="stats" id="mS" style="margin:12px 0"></div>
+<div class="g"><div><label for="mlSu">Objet de l’email</label><input id="mlSu" maxlength="150" placeholder="Ex. Nouveaux claviers en stock à Bamako"></div><div><label for="mlTi">Grand titre</label><input id="mlTi" maxlength="150" placeholder="Ex. Les claviers sont arrivés 🎉"></div></div>
+<label for="mlTx" style="display:block;margin-top:10px">Texte</label><textarea id="mlTx" rows="6" maxlength="3000" placeholder="Ton message aux clients…"></textarea>
+<div class="g" style="margin-top:10px"><div><label for="mlIm">Image</label><select id="mlIm"><option value="">Aucune</option><option value="x3">Souris X3</option><option value="r1">Souris Dragonfly R1</option><option value="hero">Clavier HERO 68HE</option><option value="f75">Clavier AULA F75</option><option value="cartes">Cartes cadeaux</option></select></div><div><label for="mlPr">Le bouton ouvre</label><select id="mlPr"><option value="">La boutique</option></select></div></div>
+<label for="mlBt" style="display:block;margin-top:10px">Texte du bouton</label><input id="mlBt" maxlength="40" placeholder="Voir la boutique">
+<div class="row"><button class="btn gh" id="mlT" type="button">M’envoyer un test</button><button class="btn" id="mlG" type="button">Envoyer à tous les inscrits</button></div>
+<div class="msg" id="mlMsg"></div>
+<div id="mlL" style="margin-top:14px"></div>
+</section>
+
 <section class="card hide" id="stc">
 <h2>📊 Statistiques</h2>
 <p class="m">Ventes, commandes et produits qui intéressent les clients. Une vente compte quand le paiement est confirmé (étape après « Envoyée sur WhatsApp »), sans les annulées ni les remboursées.</p>
@@ -324,9 +338,24 @@ var nw=r.data.filter(function(o){return o.id>lastId});if(!nw.length)return;lastI
 nw.forEach(function(o){var t="Nouvelle commande "+(o.ref||""),bd=((o.name||"").split(" ")[0]+" · "+f(o.total)).replace(/^ · /,"");try{if(window.Notification&&Notification.permission=="granted")new Notification(t,{body:bd,icon:"icon-192.png",tag:"cmd"+o.id})}catch(e){}});
 say("🔔 "+nw.length+" nouvelle"+(nw.length>1?"s":"")+" commande"+(nw.length>1?"s":"")+" !",true);refresh()}catch(e){}}
 addEventListener("focus",function(){newN=0;document.title=T0});
+
+/* --- emails aux inscrits (nl_campaign_send, nl_admin_info) --- */
+var mlInf=null;function mlSay(t,ok){$("mlMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+async function mlLoad(){var r=await sb.rpc("nl_admin_info");if(r.error){$("mS").innerHTML='<small>'+(/nl_admin_info/.test(r.error.message)?"Pas encore activé : lance outils/supabase-campagnes.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
+mlInf=r.data;$("mS").innerHTML='<div class="stat"><small>Inscrits</small><b>'+mlInf.actifs+'</b><i>'+mlInf.desinscrits+' désinscrits</i></div><div class="stat"><small>Emails aujourd’hui</small><b>'+mlInf.aujourdhui+'</b><i>encore '+mlInf.reste+' possibles</i></div>';
+$("mlG").textContent="Envoyer à tous les inscrits ("+mlInf.actifs+")";
+var h="";(mlInf.campagnes||[]).forEach(function(c){h+='<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(c.sujet)+'</b><span class="pill">'+(c.fini?'Terminé':'En cours')+'</span></div><small>'+new Date(c.at).toLocaleDateString("fr-FR")+' · envoyé à '+c.envoyes+' / '+c.total+(c.fini?'':' (la suite part toute seule, 100 par jour max)')+'</small></div>'});
+$("mlL").innerHTML=h?'<b style="display:block;margin-bottom:8px">Derniers envois</b>'+h:''}
+function mlPrFill(){var o='<option value="">La boutique</option>';(CP||[]).forEach(function(x){o+='<option value="'+x.id+'">'+esc(x.n)+'</option>'});$("mlPr").innerHTML=o}
+async function mlSend(test,b){var su=$("mlSu").value.trim(),ti=$("mlTi").value.trim(),tx=$("mlTx").value.trim();if(!su||!ti||!tx){mlSay("Remplis l’objet, le titre et le texte.",false);return}
+if(!test&&!confirm("Envoyer cet email à "+(mlInf?mlInf.actifs:"tous les")+" inscrits ? On ne peut pas l’annuler."))return;
+var pid=$("mlPr").value;b.disabled=true;var r=await sb.rpc("nl_campaign_send",{sujet:su,titre:ti,texte:tx,img:$("mlIm").value||null,bouton:$("mlBt").value.trim()||null,lien:pid?"https://ast-store.com/#p="+pid:null,test:test});b.disabled=false;
+if(r.error){mlSay("Non envoyé : "+esc(r.error.message),false);return}
+if(test)mlSay("Test envoyé à "+esc(r.data.to)+" ✓ Regarde ta boîte (et les spams).",true);else{mlSay("C’est parti ✓ "+r.data.sent_now+" envoyé(s) maintenant sur "+r.data.total+".",true);$("mlSu").value=$("mlTi").value=$("mlTx").value=""}
+mlLoad()}
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad();watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(mlPrFill);$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
