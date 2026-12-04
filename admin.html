@@ -57,6 +57,10 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 .av{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:var(--sf2)}.av p{margin:6px 0}.av .st{letter-spacing:1px}.av textarea{min-height:60px;margin-top:6px}.av .row{margin-top:8px}.av .btn{padding:9px 16px}
 .nx{display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:0;background:var(--tx,#111);color:var(--bg,#fff);font-weight:700;font-size:.85rem;cursor:pointer;text-align:left}.nx:disabled{opacity:.5}.sd{display:block;margin-top:4px;color:var(--mut,#777)}
 .tkr{display:flex;gap:6px;margin-top:6px}.tkr .tk{flex:1;min-width:0;width:auto;padding:7px 9px;font-size:.85rem}.tkr .tkb{padding:7px 10px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;font-weight:700;cursor:pointer}
+.ct{display:grid;grid-template-columns:56px 1fr;gap:10px 12px;align-items:start}.ct img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--ln)}
+.ctf{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ctf label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--mut);flex:1 1 calc(50% - 4px);min-width:0}.ctf input{padding:9px 10px}
+.ctc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ctc button{font:inherit;font-size:.78rem;border:1px solid var(--ln2);background:transparent;color:var(--tx);border-radius:999px;padding:5px 10px;cursor:pointer}.ctc button.x{text-decoration:line-through;opacity:.55;border-style:dashed}
+.ctk{display:flex;align-items:center;gap:6px;font-size:.85rem;margin-top:8px}.ctk input{width:auto}.cted{outline:2px solid var(--ac);outline-offset:2px}
 </style>
 <script src="config.js"></script>
 </head>
@@ -80,6 +84,15 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 </section>
 
 <!-- 2. Statistiques -->
+<!-- 1 ter. Prix et stock -->
+<section class="card hide" id="ctc">
+<h2>🏷️ Prix et stock</h2>
+<p class="m">Change un prix, la quantité en stock à Bamako (0 = sur commande, 3 ou moins = « Plus que N en stock ») ou marque un produit / un coloris épuisé (appuie sur le coloris pour le barrer). « Enregistrer » : le site est à jour pour les clients en quelques secondes. « Prix du site » remet les valeurs d’origine.</p>
+<input id="cQ" placeholder="Rechercher un produit…" style="margin:0 0 12px">
+<div id="cL"><small>Chargement…</small></div>
+<div class="msg" id="cMsg"></div>
+</section>
+
 <section class="card hide" id="stc">
 <h2>📊 Statistiques</h2>
 <p class="m">Ventes, commandes et produits qui intéressent les clients. Une vente compte quand le paiement est confirmé (étape après « Envoyée sur WhatsApp »), sans les annulées ni les remboursées.</p>
@@ -268,9 +281,52 @@ var tg=0,tu=0;Object.keys(pm).forEach(function(k){tg+=pm[k].g;tu+=pm[k].u});
 $("rS").innerHTML='<div class="stat"><small>Amis invités</small><b>'+d.length+'</b><i>'+nv+' validés</i></div><div class="stat"><small>Crédits gagnés</small><b>'+f(tg)+'</b><i>par les parrains</i></div><div class="stat"><small>Crédits à utiliser</small><b>'+f(Math.max(0,tg-tu))+'</b><i>'+f(tu)+' déjà utilisés</i></div>';
 Object.keys(pm).forEach(function(k){var p=pm[k];h+='<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(p.n||"Sans nom")+'</b><span class="pill">Reste '+f(Math.max(0,p.g-p.u))+'</span></div><small>'+esc(p.e)+' · gagné '+f(p.g)+' · utilisé '+f(p.u)+'</small><ul style="margin:8px 0 0;padding-left:18px">'+p.f.map(function(x){return '<li><small><b>'+esc(x.filleul||"Sans nom")+'</b> ('+esc(x.filleul_email||"")+') · invité le '+new Date(x.created_at).toLocaleDateString("fr-FR")+' · '+(x.filleul_paye?'✓ commande payée':x.valide?'✓ validé par activité ('+(x.jours_actifs||0)+' jours)':'actif '+(x.jours_actifs||0)+'/10 jours, pas encore de commande payée')+(x.bienvenue?' · bienvenue utilisée sur '+esc(x.bienvenue):'')+'</small></li>'}).join("")+'</ul></div>'});
 $("rL").innerHTML=h||'<small>Aucun parrainage pour le moment.</small>'}
+
+/* --- prix et stock (table catalog) --- */
+var CP=[],CIM={},CR={};
+async function ctLoad(){try{var t=await (await fetch("index.html?_="+Date.now())).text(),a=t.indexOf("var SZ1="),b=t.indexOf("\n];",t.indexOf("var P=[",a));
+var im=(t.match(/var IMT=(\{[^\n]*?\});/)||[])[1];if(im)CIM=JSON.parse(im);
+CP=new Function(t.slice(a,b+3)+";return P")()}catch(e){$("cL").innerHTML='<small>Impossible de lire la liste des produits du site.</small>';return}
+var r=await sb.from("catalog").select("id,d");if(r.error){$("cL").innerHTML='<small>'+(/catalog/.test(r.error.message)?"Pas encore activé : lance outils/supabase-catalogue.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
+CR={};(r.data||[]).forEach(function(x){CR[x.id]=x.d||{}});ctR()}
+function ctR(){var q=($("cQ").value||"").toLowerCase(),h="";CP.forEach(function(x){if(q&&(x.n+" "+x.c).toLowerCase().indexOf(q)<0)return;var d=CR[x.id]||{},co=d.co||x.cols.map(function(c,k){return c.out?k:-1}).filter(function(k){return k>-1}),out=d.out!=null?d.out:!!x.out;
+h+='<div class="av ct" data-id="'+x.id+'"><img src="'+esc(CIM[x.cols[0].im]||"")+'" alt="" loading="lazy"><div><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(x.n)+'</b>'+(CR[x.id]?'<span class="pill">Modifié</span>':'')+'</div><div class="ctf">';
+if(x.pr!=null)h+='<label>Prix (FCFA)<input type="number" inputmode="numeric" min="0" step="500" data-f="pr" value="'+(+d.pr>0?d.pr:x.pr)+'"></label>';
+else if(x.sz)x.sz.forEach(function(z,k){var zp=z.p!=null?z.p:z[3];if(zp)h+='<label>'+esc(z.l||(z[0]/10+"×"+z[1]/10+" cm · "+z[2]+" mm"))+'<input type="number" inputmode="numeric" min="0" step="500" data-f="sp" data-k="'+k+'" value="'+(d.sp&&+d.sp[k]>0?d.sp[k]:zp)+'"></label>'});
+if(!x.dg)h+='<label>En stock à Bamako<input type="number" inputmode="numeric" min="0" step="1" data-f="stock" value="'+(d.stock!=null?d.stock:"")+'" placeholder="0"></label>';
+h+='</div>';
+if(x.cols.length>1){h+='<div class="ctc">';x.cols.forEach(function(c,k){h+='<button type="button" data-k="'+k+'" class="'+(co.indexOf(k)>-1?"x":"")+'" title="Appuie pour marquer épuisé">'+esc(c.n)+'</button>'});h+='</div>'}
+h+='<label class="ctk"><input type="checkbox" data-f="out"'+(out?" checked":"")+'> Produit épuisé</label><div class="row" style="margin-top:8px"><button class="btn" type="button" data-s="1">Enregistrer</button>'+(CR[x.id]?' <button class="btn gh" type="button" data-r="1">Prix du site</button>':'')+'</div></div></div>'});
+$("cL").innerHTML=h||'<small>Aucun produit.</small>';
+[].forEach.call($("cL").querySelectorAll(".ctc button"),function(b){b.onclick=function(){b.classList.toggle("x");b.closest(".ct").classList.add("cted")}});
+[].forEach.call($("cL").querySelectorAll(".ct input"),function(i){i.oninput=i.onchange=function(){i.closest(".ct").classList.add("cted")}});
+[].forEach.call($("cL").querySelectorAll("button[data-s]"),function(b){b.onclick=function(){ctSave(b.closest(".ct"),b)}});
+[].forEach.call($("cL").querySelectorAll("button[data-r]"),function(b){b.onclick=async function(){var id=+b.closest(".ct").getAttribute("data-id");if(!confirm("Remettre les prix et le stock d’origine du site pour ce produit ?"))return;b.disabled=true;var r=await sb.from("catalog").delete().eq("id",id).select("id");b.disabled=false;if(r.error){ctSay("Non retiré : "+esc(r.error.message),false);return}delete CR[id];ctSay("Valeurs d’origine remises ✓",true);ctR()}})}
+function ctSay(t,ok){$("cMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+async function ctSave(el,b){var id=+el.getAttribute("data-id"),x=CP.filter(function(y){return y.id==id})[0],d={},bad="";
+[].forEach.call(el.querySelectorAll("input[data-f]"),function(i){var f=i.getAttribute("data-f"),v=i.value.trim();
+if(f=="out"){d.out=i.checked;return}
+if(f=="stock"){if(v!=="")d.stock=Math.max(0,Math.round(+v)||0);return}
+var n=Math.round(+v);if(!(n>=100)){bad="un prix";return}
+if(f=="pr"){if(n!=x.pr)d.pr=n}else{d.sp=d.sp||x.sz.map(function(){return null});var k=+i.getAttribute("data-k");if(n!=(x.sz[k].p!=null?x.sz[k].p:x.sz[k][3]))d.sp[k]=n}});
+if(bad){ctSay("Vérifie "+bad+" : au moins 100 FCFA.",false);return}
+if(x.cols.length>1)d.co=[].map.call(el.querySelectorAll(".ctc button"),function(c){return c.classList.contains("x")?+c.getAttribute("data-k"):-1}).filter(function(k){return k>-1});
+if(d.co&&d.co.length==x.cols.length)d.out=true;
+b.disabled=true;var r=await sb.from("catalog").upsert({id:id,d:d}).select("id");b.disabled=false;
+if(r.error||!r.data||!r.data.length){ctSay("Non enregistré : "+esc(r.error?r.error.message:"droits gérant manquants"),false);return}
+CR[id]=d;ctSay("« "+esc(x.n)+" » enregistré ✓ Le site est à jour.",true);ctR()}
+/* --- alerte nouvelle commande (pendant que la page est ouverte) --- */
+var lastId=null,newN=0,T0=document.title;
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach(function(t){var o=a.createOscillator(),g=a.createGain();o.frequency.value=t?1320:880;g.gain.setValueAtTime(.0001,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,a.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+.16);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.17)})}catch(e){}}
+async function watchNew(){try{var r=await sb.from("orders").select("id,ref,name,total").order("id",{ascending:false}).limit(5);if(r.error||!r.data)return;var top=r.data.length?r.data[0].id:0;
+if(lastId==null){lastId=top;return}
+var nw=r.data.filter(function(o){return o.id>lastId});if(!nw.length)return;lastId=top;newN+=nw.length;document.title="("+newN+") Nouvelle commande · "+T0;beep();
+nw.forEach(function(o){var t="Nouvelle commande "+(o.ref||""),bd=((o.name||"").split(" ")[0]+" · "+f(o.total)).replace(/^ · /,"");try{if(window.Notification&&Notification.permission=="granted")new Notification(t,{body:bd,icon:"icon-192.png",tag:"cmd"+o.id})}catch(e){}});
+say("🔔 "+nw.length+" nouvelle"+(nw.length>1?"s":"")+" commande"+(nw.length>1?"s":"")+" !",true);refresh()}catch(e){}}
+addEventListener("focus",function(){newN=0;document.title=T0});
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad();watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};

@@ -6,7 +6,7 @@ la photo, le nom et le prix du produit, puis ouvre la fiche dans la boutique (#p
 
 À relancer après un changement de produit, de prix ou de photo :
     python3 outils/genliens.py
-(Nécessite Node.js et Pillow.)
+(Nécessite Node.js et Pillow.) Relance aussi outils/genseo.py (pages boutique/ + sitemap).
 """
 import html, json, os, re, subprocess, unicodedata
 from PIL import Image, ImageDraw, ImageFont
@@ -108,3 +108,4 @@ pl = "var PL=" + json.dumps({str(k): v for k, v in liens.items()}, separators=("
 src = re.sub(r"^var PL=\{.*?\};$", pl, SRC, flags=re.M)
 if src != SRC: open(os.path.join(R, "index.html"), "w", encoding="utf-8").write(src)
 print(len(P), "pages créées dans p/ ;", pl[:80], "…")
+subprocess.run(["python3", os.path.join(R, "outils", "genseo.py")], check=True)

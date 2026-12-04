@@ -46,6 +46,7 @@ Langue du site et des échanges : **français**.
 - Après chaque modification de `css/x3.css`, `css/dark.css` ou `js/x3.js`, changer le `?v=` dans `index.html` pour que les téléphones chargent la nouvelle version (GitHub Pages garde les fichiers en cache 10 min).
 
 ## Référencement (SEO)
+- Référencement local (04/12/2026) : pages catégories `boutique/<nom>.html` (souris-gaming-bamako, clavier-gaming-mali, casque-gaming-bamako, tapis-de-souris-bamako, accessoires-manette-ps5-mali, carte-playstation-mali) générées par `outils/genseo.py` (lancé aussi par `genliens.py`, met à jour `sitemap.xml`), liées en bas de la boutique. Textes par catégorie dans `CAT` du script : rien d'inventé sur les produits.
 - `<head>` : titre, description, Open Graph, canonical et données structurées de la boutique (`OnlineStore`, Bamako, Mali) en JSON-LD.
 - Les fiches produits pour Google (`Product`, prix en FCFA/XOF) sont générées automatiquement à partir de `P` par `seoLD()` : rien à faire quand un produit change.
 - `sitemap.xml` liste la page et les photos produits : y ajouter la photo d’un nouveau produit (et mettre à jour `lastmod`).
@@ -53,6 +54,7 @@ Langue du site et des échanges : **français**.
 ## Fiche produit (02/12/2026)
 - Ordre : photo, nom, note moyenne (`rvLine`), coloris, **disponibilité** (`avH` : en stock / plus que N / sur commande avec dates / épuisé + « préviens-moi » WhatsApp), caractéristiques, avis clients (`rvH`), « Produits similaires » (même catégorie, prix proche) et « Va bien avec » (`CMP` : catégories complémentaires), barre prix + panier collée en bas. Sur ordinateur (≥ 900 px) la fiche passe en deux colonnes, photo fixe à gauche.
 - Stock à Bamako : `var STOCK={id:quantité}` dans `index.html` (ex. `{2:3}`) ; « Plus que N en stock » à 3 ou moins. L’ancien `ENSTOCK` / `EN_STOCK` marche toujours (= en stock sans quantité).
+- **Prix et stock modifiables par le client dans `admin.html`** (rubrique « 🏷️ Prix et stock », 04/12/2026) : table Supabase `catalog` (`id`, `d` = `{pr, sp:[prix par taille], stock, out, co:[coloris épuisés]}`, `outils/supabase-catalogue.sql`, déjà lancé). Le site la lit au démarrage (`catLoad()` / `catApply()`, copie dans `localStorage` `ast_cat`) et remplace les valeurs de `P` / `STOCK`. La liste des produits de admin.html est lue dans `index.html` (de `var SZ1=` à la fin de `var P=[...]`) : garder ce bloc d'un seul tenant. Les pages `p/` et `boutique/` gardent les prix du code (relancer `genliens.py` si on veut les aligner).
 - Avis clients : **uniquement de vrais avis**, jamais d’avis inventés. Table `reviews` créée par `outils/supabase-avis.sql` ; le client dépose via `rpc/review_add` (avec ou sans compte, « Achat vérifié » si son compte a une commande payée de ce produit, 1 avis par compte et par produit). Un avis reste « en attente » jusqu’à « Publier » dans `admin.html` (rubrique « Avis clients », réponse de la boutique possible). Les étoiles s’affichent aussi sur les cartes produits. Quand une commande est « Livrée », la page « Suivre ma commande » propose « Noter » pour chaque produit.
 
 ## WhatsApp flottant et statistiques (02/12/2026)
@@ -73,6 +75,12 @@ Langue du site et des échanges : **français**.
 - Chaque produit a son lien : `https://ast-store.com/p/<nom>` (pages `p/*.html` + images d'aperçu `img/og/*.jpg` 1200×630, photo + nom + prix, pour WhatsApp / Facebook / TikTok). La page renvoie vers la boutique `/#p=ID`, qui ouvre la fiche (`hashR()`) ; ouvrir une fiche met `#p=ID` dans l'adresse. Le bouton « Partager » d'un produit (`shrP`) envoie ce lien (table `var PL` id → nom, écrite par le script).
 - **Après un changement de produit, de prix ou de photo : `python3 outils/genliens.py`** (régénère pages, images et `PL`), puis ajouter les nouvelles pages dans `sitemap.xml`.
 - Paiement : Orange Money reste le principal (« Recommandé »), Wave en second choix dans le bloc paiement (`PAYS`, `pay`, `setPay()`, clé `localStorage` `ast_pay`). Le numéro Wave est dans `var WAVE="..."` (même numéro que Orange Money, 79 30 38 41) : vide = Wave caché partout. Penser à relancer `outils/genliens.py` si on le change.
+
+## Tapis de souris et alerte commande (04/12/2026)
+- Tapis : prix selon la taille, de 13 000 à 24 000 FCFA (4e valeur de chaque taille dans `SZ1`/`SZX`/`SZD`, listes triées du plus petit au plus grand, plus de `pr` sur les produits 6, 9, 10). Le prix est affiché dans la liste des tailles.
+- Alerte du gérant à chaque nouvelle commande : trigger `orders_alert` (`outils/supabase-alerte.sql`, déjà lancé) → notification sur l'appli **ntfy** (canal secret `ntfy_topic` dans le Vault) et, si la clé Brevo est ajoutée, email (`alerte_email` ou `nl_sender`). Ni téléphone ni adresse du client dans le message. `admin.html` ouvert vérifie aussi toutes les 45 s (son + notification + titre de l'onglet, `watchNew()`).
+- Le Vault ne contient pas encore `brevo_api_key` / `nl_sender` : les emails (newsletter, alerte) ne partent pas tant que le client ne les a pas ajoutés.
+- `sw.js` : service worker minimal sans cache (le site le demandait, il manquait).
 
 ## Paniers abandonnés (02/12/2026)
 - Le site enregistre le panier dès qu'il contient des produits **et** un téléphone (`cartSync()` appelée par `render()`, 2,5 s après le dernier changement) → `rpc/cart_save` (clé aléatoire par appareil `localStorage` `ast_ck`). Panier vidé = ligne effacée ; commande envoyée = `cart_done` (`placeOrder()`).
