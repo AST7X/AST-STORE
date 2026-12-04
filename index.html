@@ -725,14 +725,21 @@ var b=$("cnt");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bu
 }catch(e){}
 toast("✓ Ajouté au panier");
 }
-function pf(p,x){var d=(x&&x.dg)?null:pinfo(1);if(!d)return f(p);return '<s class="old">'+f(p)+'</s><span class="new">'+f(p-Math.round(p*d.pct/100))+'</span>'}
+function pf(p,x){var d=(x&&x.dg)?null:pinfo(1);if(d&&d.pid&&(!x||x.id!=d.pid))d=null;if(!d)return f(p);return '<s class="old">'+f(p)+'</s><span class="new">'+f(p-Math.round(p*d.pct/100))+'</span>'}
 function refreshPrices(){P.forEach(function(x){upd(x.id)});if(cur)packsR();var q=$("q");if(q&&q.value)srch(q.value)}
-function pinfo(t){var p=PROMOS[promo];if(!p||(p.first&&orders.length>0)||(p.fin&&Date.now()>Date.parse(p.fin)))return null;return {code:promo,pct:p.pct,amt:Math.round(t*p.pct/100)}}
+function pinfo(t){var p=PROMOS[promo];if(!p||(p.first&&orders.length>0)||(p.fin&&Date.now()>Date.parse(p.fin)))return null;if(p.pid&&!pr(p.pid))return null;var b=p.pid?pElig(p.pid):t;return {code:promo,pct:p.pct,pid:p.pid||0,amt:Math.round(b*p.pct/100)}}
+/* Codes promo créés dans admin.html (table promo_codes) : vérifiés un par un par rpc/promo_get, gardés dans ast_pc */
+function pElig(id){var s=0;Object.keys(cart).forEach(function(k){var o=cart[k];if(!o.pk&&o.id==id&&!isDg(o))s+=unit(o)*o.q});return s}
+function pOn(d){return d&&d.pid&&pr(d.pid)?" sur "+pr(d.pid).n:""}
+function pcFetch(c){return fetch(SB_URL+"/rest/v1/rpc/promo_get",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({c:c})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function pcPut(c,r){var m=ld("ast_pc")||{};if(r&&r.pct){PROMOS[c]={pct:+r.pct,pid:+r.pid||0,first:r.first?1:0,fin:r.fin||null,db:1};m[c]=PROMOS[c]}else{if(PROMOS[c]&&PROMOS[c].db)delete PROMOS[c];delete m[c]}sv("ast_pc",m)}
+function pcInit(){if(!SB_URL||!SB_KEY)return;var m=ld("ast_pc")||{};Object.keys(m).forEach(function(c){if(!PROMOS[c])PROMOS[c]=m[c];pcFetch(c).then(function(r){var was=JSON.stringify(PROMOS[c]||null);pcPut(c,r);if(promo==c&&was!=JSON.stringify(PROMOS[c]||null)){render();refreshPrices()}}).catch(function(){})})}
 function pstate(){var b=$("pbtn");if(b)b.classList.toggle("on",!!pinfo(1))}
 function applyPromo(inp,err,modal){
 inp=inp||"pcode";err=err||"perr";
 var c=$(inp).value.trim().toUpperCase(),er=$(err),p=PROMOS[c];
 if(!c){er.textContent="Entrez un code promo.";return}
+if(!p&&SB_URL&&SB_KEY&&/^[A-Z0-9_-]{3,30}$/.test(c)){er.textContent="Vérification du code…";pcFetch(c).then(function(r){if(r&&r.pct){pcPut(c,r);if(PROMOS[c])applyPromo(inp,err,modal)}else er.textContent=r&&r.err=="fin"?"Ce code a expiré.":r&&r.err=="max"?"Ce code n’est plus disponible.":"Code promo invalide."}).catch(function(){er.textContent="Pas de connexion, réessaie dans un instant."});return}
 if(!p){er.textContent="Code promo invalide.";return}
 if(p.fin&&Date.now()>Date.parse(p.fin)){er.textContent="Ce code a expiré.";return}
 if(p.first&&orders.length>0){er.textContent="Ce code est valable uniquement sur votre première commande.";return}
@@ -742,7 +749,7 @@ function rmPromo(){promo="";save();render();refreshPrices();if($("pov").classLis
 function promoBox(o){
 if(o){
 var d=pinfo(1);
-$("pbox").innerHTML='<h3>🏷️ Code promo</h3>'+(d?'<p>Code <b>'+d.code+'</b> appliqué (−'+d.pct+' %). La réduction sera déduite de votre commande.</p><button class="btn" onclick="rmPromo()">Retirer le code</button>':'<div class="promo"><input class="in" id="pcode2" placeholder="Entrez votre code" autocapitalize="characters"><button class="btn" onclick="applyPromo(\'pcode2\',\'perr2\',1)">Appliquer</button></div><div class="err" id="perr2"></div>');
+$("pbox").innerHTML='<h3>🏷️ Code promo</h3>'+(d?'<p>Code <b>'+d.code+'</b> appliqué (−'+d.pct+' %'+esc(pOn(d))+'). La réduction sera déduite de votre commande.</p><button class="btn" onclick="rmPromo()">Retirer le code</button>':'<div class="promo"><input class="in" id="pcode2" placeholder="Entrez votre code" autocapitalize="characters"><button class="btn" onclick="applyPromo(\'pcode2\',\'perr2\',1)">Appliquer</button></div><div class="err" id="perr2"></div>');
 }
 $("pov").classList.toggle("on",!!o);
 }
@@ -806,10 +813,12 @@ var cn=rs?Math.min(Math.floor((rs.avail||0)/REF.val),Math.floor(room/REF.val)):0
 var fnb=fs?Math.min(Math.floor(fs.a/FID.palier),Math.floor(room/FID.val)):0,fd=0;
 if(fidUse&&fnb>0){fd=fnb*FID.val}else fidUse=0;fin-=wd+cd+fd;lastWd=wd;lastCd=cd;
 if(promo&&!d&&tp>0)promo="";
-if(d){
-lastPromo=d.code+" (−"+d.pct+" %) : −"+f(d.amt)+(PROMOS[d.code]&&PROMOS[d.code].inf?" – code influenceur":"");msg+="Code promo "+lastPromo+"\n";
+if(d&&d.pid&&!d.amt){
+h+='<div class="row"><span>🏷️ Code '+d.code+' : −'+d.pct+' %'+esc(pOn(d))+'</span><span><button class="lnk" onclick="rmPromo()">Retirer</button></span></div><div class="sm2">Ajoute '+esc(pr(d.pid).n)+' au panier pour profiter de la réduction.</div>';
+}else if(d){
+lastPromo=d.code+" (−"+d.pct+" %"+pOn(d)+") : −"+f(d.amt)+(PROMOS[d.code]&&PROMOS[d.code].inf?" – code influenceur":"");msg+="Code promo "+lastPromo+"\n";
 h+='<div class="row"><span>Sous-total</span><span>'+f(t)+'</span></div>';
-h+='<div class="row"><span>🏷️ Code '+d.code+' (−'+d.pct+' %)</span><span><b>−'+f(d.amt)+'</b><button class="lnk" onclick="rmPromo()">Retirer</button></span></div>';
+h+='<div class="row"><span>🏷️ Code '+d.code+' (−'+d.pct+' %'+esc(pOn(d))+')</span><span><b>−'+f(d.amt)+'</b><button class="lnk" onclick="rmPromo()">Retirer</button></span></div>';
 }else{
 h+='<div class="promo"><input class="in" id="pcode" placeholder="Code promo" autocapitalize="characters"><button class="btn" onclick="applyPromo()">Appliquer</button></div><div class="err" id="perr"></div>';
 }
@@ -964,7 +973,7 @@ async function boot(){
 document.body.style.overflow="hidden";
 IDB=await idbOpen();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-applyConfig();catLoad();seoLD();
+applyConfig();pcInit();catLoad();seoLD();
 await loadSB();cloudInit();
 if(SB_URL&&!cloud){$("gerr").textContent="Serveur injoignable. Vérifiez votre internet puis rechargez la page."}
 if(cloud){

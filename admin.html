@@ -93,6 +93,19 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div class="msg" id="cMsg"></div>
 </section>
 
+<!-- 1 ter bis. Codes promo -->
+<section class="card hide" id="pcc">
+<h2>🎟️ Codes promo</h2>
+<p class="m">Crée un code avec le pourcentage que tu veux, sur toute la boutique ou sur un seul produit. Le client le tape dans son panier. Les cartes cadeaux ne sont jamais réduites. Tu peux mettre un code en pause ou le supprimer à tout moment.</p>
+<div class="g"><div><label for="pcK">Code</label><input id="pcK" placeholder="ex. NOEL15" autocapitalize="characters" maxlength="30"></div><div><label for="pcP">Réduction (%)</label><input id="pcP" type="number" inputmode="numeric" min="1" max="90" placeholder="ex. 15"></div></div>
+<label for="pcO">Sur</label><select id="pcO"><option value="">Toute la boutique</option></select>
+<div class="g"><div><label for="pcF">Valable jusqu’au (facultatif)</label><input id="pcF" type="date"></div><div><label for="pcM">Utilisations max (facultatif)</label><input id="pcM" type="number" inputmode="numeric" min="1" placeholder="illimité"></div></div>
+<label class="ctk"><input type="checkbox" id="pc1"> Seulement pour une 1re commande</label>
+<div class="row"><button class="btn" id="pcG" type="button">Créer le code</button></div>
+<div class="msg" id="pcMsg"></div>
+<div id="pcL" style="margin-top:14px"><small>Chargement…</small></div>
+</section>
+
 <!-- 1 quater. Emails aux inscrits -->
 <section class="card hide" id="mlc">
 <h2>📧 Emails aux inscrits</h2>
@@ -401,9 +414,33 @@ if($("vsL").checked){g.fillStyle="#a1a1a6";g.font="500 34px "+F;g.fillText("Lien
 im.src=src||""}
 function vsName(){var x=CP.filter(function(y){return y.id==$("vsP").value})[0];return "ast-store-"+(x?x.n:"produit").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".jpg"}
 function vsBlob(cb){$("vsK").toBlob(cb,"image/jpeg",.9)}
+
+/* --- codes promo (table promo_codes) --- */
+function pcName(id){var x=CP.filter(function(y){return y.id==id})[0];return x?x.n:"produit n°"+id}
+function pcOpts(){var o='<option value="">Toute la boutique</option>';CP.forEach(function(x){if(!x.dg)o+='<option value="'+x.id+'">'+esc(x.n)+'</option>'});$("pcO").innerHTML=o}
+async function pcLoad(){var r=await sb.rpc("promo_list");if(r.error){$("pcL").innerHTML='<small>'+(/promo_list/.test(r.error.message)?"Pas encore activé : lance outils/supabase-promos.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
+var a=r.data||[],h="";a.forEach(function(c){var exp=c.fin&&Date.parse(c.fin)<Date.now(),full=c.max_uses&&c.uses>=c.max_uses,st=!c.active?"En pause":exp?"Expiré":full?"Épuisé":"Actif";
+h+='<div class="av" data-c="'+esc(c.code)+'"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b style="font-size:1.05rem;letter-spacing:.04em">'+esc(c.code)+'</b><span class="pill"'+(st=="Actif"?' style="color:var(--ok)"':'')+'>'+st+'</span></div>'
++'<p><b>−'+c.pct+' %</b> sur '+(c.pid?esc(pcName(c.pid)):"toute la boutique")+(c.first?" · 1re commande seulement":"")+'</p>'
++'<small>Utilisé '+c.uses+(c.max_uses?" / "+c.max_uses:"")+' fois'+(c.fin?" · jusqu’au "+new Date(c.fin).toLocaleDateString("fr-FR"):"")+'</small>'
++'<div class="row"><button class="btn gh" type="button" data-a="cp">Copier</button><button class="btn gh" type="button" data-a="on">'+(c.active?"Mettre en pause":"Réactiver")+'</button><button class="btn gh" type="button" data-a="rm">Supprimer</button></div></div>'});
+$("pcL").innerHTML=h||'<small>Aucun code pour le moment.</small>';
+$("pcL").querySelectorAll("[data-a]").forEach(function(b){b.onclick=async function(){var k=b.closest("[data-c]").dataset.c,c=a.filter(function(y){return y.code==k})[0],e;
+if(b.dataset.a=="cp"){try{await navigator.clipboard.writeText(k)}catch(x){}b.textContent="Copié ✓";return}
+if(b.dataset.a=="rm"){if(!confirm("Supprimer le code "+k+" ? Les clients ne pourront plus l’utiliser."))return;e=(await sb.from("promo_codes").delete().eq("code",k)).error}
+else e=(await sb.from("promo_codes").update({active:!c.active}).eq("code",k)).error;
+if(e)$("pcMsg").innerHTML='<span class="bad">Erreur : '+esc(e.message)+'</span>';pcLoad()}})}
+async function pcSave(){var k=$("pcK").value.trim().toUpperCase().replace(/\s+/g,""),p=+$("pcP").value,m=+$("pcM").value||null,d=$("pcF").value,o=$("pcO").value,M=$("pcMsg");
+if(!/^[A-Z0-9_-]{3,30}$/.test(k)){M.innerHTML='<span class="bad">Le code doit faire 3 à 30 caractères : lettres, chiffres, - ou _ (sans espace ni accent).</span>';return}
+if(!(p>=1&&p<=90)||p!=Math.round(p)){M.innerHTML='<span class="bad">Mets une réduction entre 1 et 90 %.</span>';return}
+var row={code:k,pct:p,pid:o?+o:null,first:$("pc1").checked,fin:d?new Date(d+"T23:59:59Z").toISOString():null,max_uses:m,active:true};
+$("pcG").disabled=true;var r=await sb.from("promo_codes").insert(row);$("pcG").disabled=false;
+if(r.error){M.innerHTML='<span class="bad">'+(/duplicate|unique/i.test(r.error.message)?"Ce code existe déjà : choisis un autre nom.":"Erreur : "+esc(r.error.message))+'</span>';return}
+M.innerHTML='<span class="ok">Code '+esc(k)+' créé ✓ : −'+p+' % sur '+(o?esc(pcName(o)):"toute la boutique")+'. Il marche tout de suite sur le site.</span>';
+["pcK","pcP","pcM","pcF"].forEach(function(i){$(i).value=""});$("pc1").checked=false;$("pcO").value="";pcLoad()}
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();vsFill()});$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();vsFill();pcOpts();pcLoad()});$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
