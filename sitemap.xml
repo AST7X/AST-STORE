@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ast-store.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://ast-store.com/img/x3o.webp</image:loc></image:image>
@@ -24,11 +24,10 @@
     <image:image><image:loc>https://ast-store.com/img/hk.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/k61n.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/k61b.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/v9.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/v9b.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/v9r.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/v9k.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/v9kr.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/v9wb.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/v9p.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/v9n.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/v9nr.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/tz1.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/tz3.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/tz4.webp</image:loc></image:image>
@@ -143,7 +142,7 @@
   </url>
   <url>
     <loc>https://ast-store.com/p/mchose-v9-pro</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image><image:loc>https://ast-store.com/img/og/mchose-v9-pro.jpg</image:loc></image:image>
   </url>
   <url>
