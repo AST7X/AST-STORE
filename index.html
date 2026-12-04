@@ -693,14 +693,18 @@ h+='<div class="sg"><img src="'+IM[x.cols[i].im]+'" alt=""><div><b>'+x.n+'</b><b
 });
 el.innerHTML=h?'<h3 class="sgt">✨ Complète ton setup</h3><div class="box">'+h+'</div>':"";
 }
+/* Doigt posé sur l'écran : on ne touche pas à la page (sur iPhone, chaque changement recale les carrousels et les fait trembler) */
+var tchOn=0,tchAt=0;document.addEventListener("touchstart",function(){tchOn=1},{passive:true,capture:true});["touchend","touchcancel"].forEach(function(e){document.addEventListener(e,function(){tchOn=0;tchAt=Date.now()},{passive:true,capture:true})});
+function busy(){return tchOn||Date.now()-tchAt<2000}
+function setTx(el,v,h){if(!el)return;if(h){if(el.__h!==v){el.__h=v;el.innerHTML=v}}else if(el.textContent!==v)el.textContent=v}
 function cdTick(){
-var el=$("cd");if(!el)return;if(!PROMOS[OFFRE.code]){el.style.display="none";return}
+var el=$("cd");if(!el)return;if(busy())return;if(!PROMOS[OFFRE.code]){el.style.display="none";return}
 var t=Date.parse(OFFRE.fin)-Date.now();
 if(t<=0){if(el.style.display!="none"){el.style.display="none";render();refreshPrices()}return}
-el.style.display="flex";
+if(el.style.display!="flex")el.style.display="flex";
 function z(n){return (n<10?"0":"")+n}
-$("cd-t").innerHTML='<small>'+OFFRE.txt+' · se termine dans</small><span><i>−'+PROMOS[OFFRE.code].pct+' %</i> avec le code <button type="button" class="p3k" onclick="cpCode(this)" aria-label="Copier le code '+OFFRE.code+'">'+OFFRE.code+'</button></span>';
-$("cd-d").textContent=z(Math.floor(t/864e5));$("cd-h").textContent=z(Math.floor(t%864e5/36e5));$("cd-m").textContent=z(Math.floor(t%36e5/6e4));$("cd-s").textContent=z(Math.floor(t%6e4/1e3));
+setTx($("cd-t"),'<small>'+OFFRE.txt+' · se termine dans</small><span><i>−'+PROMOS[OFFRE.code].pct+' %</i> avec le code <button type="button" class="p3k" onclick="cpCode(this)" aria-label="Copier le code '+OFFRE.code+'">'+OFFRE.code+'</button></span>',1);
+setTx($("cd-d"),z(Math.floor(t/864e5)));setTx($("cd-h"),z(Math.floor(t%864e5/36e5)));setTx($("cd-m"),z(Math.floor(t%36e5/6e4)));$("cd-s").textContent=z(Math.floor(t%6e4/1e3));
 }
 function cpCode(b){var c=OFFRE.code;function ok(){toast("Code "+c+" copié ✓");b.classList.add("ok");setTimeout(function(){b.classList.remove("ok")},1600)}try{navigator.clipboard.writeText(c).then(ok,ok)}catch(e){ok()}}
 function useOffer(){promoBox(1);if(pinfo(1))return;$("pcode2").value=OFFRE.code;applyPromo("pcode2","perr2",1)}
@@ -959,8 +963,8 @@ var MN=[["souris","SOURIS"],["clavier","CLAVIERS"],["tapis","TAPIS DE SOURIS"],[
 var isApp=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;if(!isApp)MN.push(["install","INSTALLER L’APPLI"]);MN.splice(MN.length-(isApp?0:1),0,["suivi","SUIVRE MA COMMANDE"]);MN.splice(MN.length-(isApp?0:1),0,["mode","MODE CLAIR / SOMBRE"]);MN.splice(MN.length-(isApp?0:1),0,["tone","CHANGER LES COULEURS"]);
 MN.forEach(function(m){mh+='<div class="mi" onclick="go2(\''+m[0]+'\')"><span>'+m[1]+'</span><i>›</i></div>'});
 $("mi").innerHTML=mh;
-ann(0);setInterval(function(){ann(1)},4000);cdTick();setInterval(cdTick,1000);thmR();
-var bi=0;setInterval(function(){var b=$("bans");if(!b||!b.children.length||$("v-shop").style.display=="none")return;var w=b.children[0].offsetWidth+12;bi=(Math.round(b.scrollLeft/w)+1)%b.children.length;b.scrollTo({left:b.children[bi].offsetLeft-b.children[0].offsetLeft,behavior:"smooth"})},5000);
+ann(0);setInterval(function(){if(!busy())ann(1)},4000);cdTick();setInterval(cdTick,1000);thmR();
+var bi=0;setInterval(function(){var b=$("bans");if(!b||!b.children.length||$("v-shop").style.display=="none"||busy())return;var w=b.children[0].offsetWidth+12;bi=(Math.round(b.scrollLeft/w)+1)%b.children.length;b.scrollTo({left:b.children[bi].offsetLeft-b.children[0].offsetLeft,behavior:"smooth"})},5000);
 
 document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
 window.addEventListener("pagehide",save);
