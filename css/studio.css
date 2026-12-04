@@ -700,3 +700,6 @@ html{touch-action:pan-x pan-y pinch-zoom}
 /* Packs : ancien prix barré en rouge + économie (04/12/2026) */
 .pkt .pr .pkold{color:#d92d20;text-decoration:line-through;text-decoration-color:#d92d20;font-weight:500;font-size:.85rem}
 .pkt .pr .pksv{font-style:normal;font-size:.72rem;font-weight:700;color:#fff;background:#d92d20;border-radius:999px;padding:2px 8px;margin-top:3px}
+/* Connexion Google (04/12/2026) */
+.ggl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:999px;border:1px solid var(--ln);background:#fff;color:#1f1f1f;font:600 .95rem var(--body);cursor:pointer}
+.gor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mut);font-size:.78rem}.gor:before,.gor:after{content:"";flex:1;height:1px;background:var(--ln)}
