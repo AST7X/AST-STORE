@@ -692,3 +692,8 @@ html[data-skin="studio"] .hl,html[data-skin="studio"] .hl *{-webkit-text-fill-co
   .sb img{z-index:1}
   html[data-skin="studio"][data-mode="dark"] .sb::after{content:"";position:absolute;z-index:0;right:-2%;bottom:-6%;width:34%;aspect-ratio:.75;border-radius:50%;background:radial-gradient(closest-side,#ffffff3d,#ffffff14 55%,transparent);pointer-events:none}
 }
+/* Navigation tactile (04/12/2026) : le site entier ne « glisse » plus quand on balaie vers la gauche, la droite ou le haut.
+   Pas d'effet élastique ni de défilement de côté de toute la page ; les carrousels gardent leur balayage sans entraîner la page. */
+html,body{overscroll-behavior:none;overflow-x:clip;max-width:100%}
+html{touch-action:pan-x pan-y pinch-zoom}
+.car,.chips,#bans,.qn,.simr,.adl,.tabs3,.pkps{overscroll-behavior-x:contain}
