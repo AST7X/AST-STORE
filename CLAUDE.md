@@ -42,6 +42,7 @@ Langue du site et des échanges : **français**.
 - Côté Supabase : `outils/supabase-relances.sql` (table `newsletter`, email de bienvenue, `nl_weekly()` lancée chaque jour à 10 h par pg_cron : chaque inscrit reçoit 1 email tous les 7 jours, 4 thèmes à tour de rôle selon `sent_count`, max 280/jour). Envoi par l’API Brevo via pg_net ; clé et expéditeur dans le Vault (`brevo_api_key`, `nl_sender`), jamais dans le dépôt. Images des emails : `img/mail/*.jpg`. Pour changer les textes, modifier `nl_weekly()` et relancer le fichier.
 
 ## Mise en ligne
+- **Décision du client (04/12/2026) : chaque changement demandé est mis en ligne tout de suite, sans redemander.** Après avoir testé : commit sur la branche de travail, push de la branche, puis fusion dans `main` et `git push origin HEAD:main` (Cloudflare Pages redéploie en 1 à 2 min). Si `main` a avancé : `git fetch origin main && git merge --no-edit FETCH_HEAD` avant de pousser, jamais de force-push.
 - Après chaque modification de `css/x3.css`, `css/dark.css` ou `js/x3.js`, changer le `?v=` dans `index.html` pour que les téléphones chargent la nouvelle version (GitHub Pages garde les fichiers en cache 10 min).
 
 ## Référencement (SEO)
