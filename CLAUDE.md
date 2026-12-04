@@ -83,6 +83,7 @@ Langue du site et des échanges : **français**.
 ## Tapis de souris et alerte commande (04/12/2026)
 - Tapis : prix selon la taille, de 13 000 à 24 000 FCFA (4e valeur de chaque taille dans `SZ1`/`SZX`/`SZD`, listes triées du plus petit au plus grand, plus de `pr` sur les produits 6, 9, 10). Le prix est affiché dans la liste des tailles.
 - Alerte du gérant à chaque nouvelle commande : trigger `orders_alert` (`outils/supabase-alerte.sql`, déjà lancé) → notification sur l'appli **ntfy** (canal secret `ntfy_topic` dans le Vault) et email par Resend à `alerte_email`. Ni téléphone ni adresse du client dans le message. `admin.html` ouvert vérifie aussi toutes les 45 s (son + notification + titre de l'onglet, `watchNew()`).
+- Autres notifications ntfy (04/12/2026, `outils/supabase-notifs.sql`, déjà lancé) : `ntfy_send()` ; à chaque connexion d'un client ou nouveau compte (trigger `acct_login_notify` sur `auth.users.last_sign_in_at`, prénom + Google/e-mail seulement) et à chaque 5e visite du jour (trigger `visits_notify` sur `visit_sources`, total du jour + sources).
 - `sw.js` : service worker minimal sans cache (le site le demandait, il manquait).
 
 ## Paniers abandonnés (02/12/2026)
