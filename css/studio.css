@@ -703,5 +703,3 @@ html{touch-action:pan-x pan-y pinch-zoom}
 /* Connexion Google (04/12/2026) */
 .ggl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:999px;border:1px solid var(--ln);background:#fff;color:#1f1f1f;font:600 .95rem var(--body);cursor:pointer}
 .gor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mut);font-size:.78rem}.gor:before,.gor:after{content:"";flex:1;height:1px;background:var(--ln)}
-/* Alerte « de retour en stock » (avH) */
-.av.no>div{flex:1;min-width:0}.stka{display:flex;gap:6px;margin:8px 0 4px;width:100%}.stka input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--ln,#ddd);border-radius:12px;font-size:16px;background:var(--sf,#fff);color:var(--tx)}.stka button{border:0;border-radius:12px;padding:10px 14px;font-weight:700;background:var(--tx);color:var(--bg);cursor:pointer;white-space:nowrap}#stkm{display:block;font-weight:600}
