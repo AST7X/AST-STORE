@@ -705,3 +705,5 @@ html{touch-action:pan-x pan-y pinch-zoom}
 .gor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mut);font-size:.78rem}.gor:before,.gor:after{content:"";flex:1;height:1px;background:var(--ln)}
 /* Notifications (pushH) */
 .pshb p{margin:6px 0 10px;font-size:.9rem;color:var(--mut)}.pshb .btn{width:100%}.pshb.on small{display:block;color:var(--mut);margin-top:4px}
+/* Lien reçu (trkCard) */
+.trkrc{display:block;text-align:center;margin:10px 0;padding:12px;border:1px solid var(--ln,#ddd);border-radius:14px;font-weight:700;color:var(--tx);text-decoration:none;background:var(--sf,#fff)}

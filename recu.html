@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<title>Reçu de commande · AST Store</title>
+<link rel="icon" href="icon-192.png?v=4" type="image/png">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}html{color-scheme:only light}
+body{margin:0;background:#f2f2f4;color:#111;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pg{max-width:720px;margin:18px auto;background:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 6px 30px #0000000f}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:2px solid #111;padding-bottom:16px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.35rem;letter-spacing:-.4px}.lg b{font-weight:800}.lg i{font-style:normal;font-weight:500}
+.co{font-size:.8rem;color:#555;margin-top:6px}
+.tt{text-align:right}.tt h1{margin:0;font-size:1.3rem;letter-spacing:-.3px}.tt .n{font-weight:700;margin-top:4px}
+.pill{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:#e8f6ec;color:#1b7a3a}
+.pill.w{background:#fff4e0;color:#9a5b00}.pill.x{background:#fde8e8;color:#b42318}
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}.inf small{display:block;color:#777;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}.inf b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:6px}th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#777;border-bottom:1px solid #ddd;padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid #eee;vertical-align:top}td.q{width:46px;text-align:center}td.m,th.m{text-align:right;white-space:nowrap}
+.tot{margin:14px 0 0 auto;max-width:330px}.tot div{display:flex;justify-content:space-between;padding:5px 6px}.tot .g{border-top:2px solid #111;margin-top:6px;padding-top:10px;font-size:1.15rem;font-weight:800}
+.ft{margin-top:24px;padding-top:14px;border-top:1px solid #eee;font-size:.78rem;color:#666}
+.bt{max-width:720px;margin:0 auto 30px;display:flex;flex-wrap:wrap;gap:10px;padding:0 10px}
+.bt button,.bt a{flex:1 1 180px;border:0;border-radius:14px;padding:14px;font:700 .95rem system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none;background:#111;color:#fff}
+.bt .gh{background:#fff;color:#111;border:1px solid #ccc}
+.er{text-align:center;padding:40px 10px}
+@media (max-width:520px){.pg{margin:0;border-radius:0;padding:22px 16px}.hd{flex-direction:column}.tt{text-align:left}.inf{grid-template-columns:1fr}}
+@media print{body{background:#fff}.pg{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:0}.bt{display:none}@page{margin:14mm}}
+</style></head>
+<body>
+<div class="pg" id="pg"><div class="er">Chargement du reçu…</div></div>
+<div class="bt" id="bt" style="display:none">
+<button type="button" onclick="window.print()">📄 Enregistrer en PDF / imprimer</button>
+<button type="button" class="gh" id="sh">Partager</button>
+<a class="gh" id="tk" href="/">Suivre ma commande</a>
+</div>
+<script>
+(function(){
+var C=window.AST_CONFIG||{},U=C.SB_URL,K=C.SB_KEY,$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function f(n){return Math.round(+n||0).toLocaleString("fr-FR").replace(/[  ]/g," ")+" FCFA"}
+function dt(d){if(!d)return "—";var x=new Date(d);return isNaN(x)?"—":x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
+var ref=(new URLSearchParams(location.search).get("ref")||(location.hash.match(/MG-[A-Z0-9]+/i)||[""])[0]).toUpperCase().trim();
+function fail(t){$("pg").innerHTML='<div class="er"><b>'+t+'</b><br><br><a href="/">Retour à la boutique</a></div>'}
+if(!/^MG-[A-Z0-9]{4,12}$/.test(ref))return fail("Numéro de commande manquant ou invalide.");
+if(!U||!K)return fail("Reçu indisponible pour le moment.");
+fetch(U+"/rest/v1/rpc/order_receipt",{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({oref:ref})})
+.then(function(r){if(!r.ok)throw r;return r.json()}).then(function(o){if(!o||!o.ref)return fail("Commande "+esc(ref)+" introuvable.");
+var st=String(o.status||""),ko=/annul|rembours/i.test(st),paid=!!o.paid,title=ko?"Commande "+(/rembours/i.test(st)?"remboursée":"annulée"):paid?"Reçu de paiement":"Bon de commande";
+var sub=0,rows="";(Array.isArray(o.items)?o.items:[]).forEach(function(l){var m=String(l).match(/^\s*(\d+)\s*[x×]\s*(.+?)\s*=\s*([\d\s  .]+)\s*FCFA\s*$/i);
+if(m){var v=+m[3].replace(/\D/g,"");sub+=v;rows+='<tr><td class="q">'+m[1]+'</td><td>'+esc(m[2])+'</td><td class="m">'+f(v)+'</td></tr>'}else rows+='<tr><td class="q">–</td><td>'+esc(l)+'</td><td class="m"></td></tr>'});
+var fee=+o.fee||0,tot=+o.total||0,red=Math.max(0,sub+fee-tot);
+var h='<div class="hd"><div><div class="lg"><svg viewBox="0 0 60 60" width="34" height="34" aria-hidden="true"><path d="M10 20h40l-3 34H13z" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M22 20v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#111" stroke-width="3"/><circle cx="30" cy="39" r="3.2" fill="#111"/></svg><span><b>ast</b>.<i>store</i></span></div>'
++'<div class="co">Accessoires gaming · Bamako, Mali<br>WhatsApp +223 79 30 38 41 · ast-store.com<br>RCCM / NIF : en cours d’immatriculation</div></div>'
++'<div class="tt"><h1>'+title+'</h1><div class="n">N° '+esc(o.ref)+'</div><span class="pill'+(ko?' x':paid?'':' w')+'">'+(ko?esc(st):paid?'✓ Payée':'En attente de paiement')+'</span></div></div>'
++'<div class="inf"><div><small>Client</small><b>'+(esc(o.name)||"—")+'</b>'+(o.city?'<br>'+esc(o.city):'')+'</div><div><small>Date de la commande</small><b>'+dt(o.at)+'</b></div>'
++(paid?'<div><small>Paiement</small><b>'+(o.paid_at?'Reçu le '+dt(o.paid_at):'Reçu')+'</b><br>Orange Money / Wave</div>':'<div><small>À payer</small><b>'+f(tot)+'</b><br>Orange Money ou Wave au 79 30 38 41</div>')
++'<div><small>Étape actuelle</small><b>'+esc(st||"—")+'</b></div></div>'
++'<table><thead><tr><th>Qté</th><th>Article</th><th class="m">Montant</th></tr></thead><tbody>'+rows+'</tbody></table>'
++'<div class="tot">'+(sub?'<div><span>Sous-total</span><span>'+f(sub)+'</span></div>':'')+(red?'<div><span>Réduction'+(o.promo?' <small>('+esc(o.promo)+')</small>':'')+'</span><span>−'+f(red)+'</span></div>':'')
++'<div><span>Livraison</span><span>'+(fee?f(fee):'Offerte')+'</span></div><div class="g"><span>Total</span><span>'+f(tot)+'</span></div></div>'
++'<div class="ft">Merci pour ta confiance ! Suis ta commande sur ast-store.com/#suivi='+esc(o.ref)+'. Pour toute question : WhatsApp +223 79 30 38 41.<br>Document généré le '+dt(new Date())+'.</div>';
+$("pg").innerHTML=h;document.title=title+" "+o.ref+" · AST Store";$("bt").style.display="";$("tk").href="/#suivi="+encodeURIComponent(o.ref);
+$("sh").onclick=function(){var u=location.origin+"/recu.html?ref="+encodeURIComponent(o.ref);if(navigator.share)navigator.share({title:title+" "+o.ref,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(u);$("sh").textContent="Lien copié ✓"}catch(e){prompt("Lien du reçu :",u)}}}
+}).catch(function(){fail("Impossible de charger le reçu. Vérifie ta connexion et réessaie.")})})();
+</script>
+</body></html>
