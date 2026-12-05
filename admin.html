@@ -123,6 +123,17 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div id="pcL" style="margin-top:14px"><small>Chargement…</small></div>
 </section>
 
+<!-- Notifications aux clients -->
+<section class="card hide" id="psc">
+<h2>🔔 Notifications aux clients</h2>
+<p class="m">Envoie une notification sur le téléphone des clients qui l’ont activée (nouveauté, promo, vente flash). Les étapes de commande (paiement reçu, en route, arrivée, livrée) partent toutes seules. Sur iPhone, le client doit avoir ajouté le site à son écran d’accueil. Reste court : 1 à 2 notifications par semaine maximum, sinon les clients les désactivent.</p>
+<div class="stats" id="psS"></div>
+<div class="g"><div><label for="psT">Titre</label><input id="psT" maxlength="60" placeholder="ex. −15 % ce week-end 🔥"></div><div><label for="psP">Quand on appuie, ouvrir</label><select id="psP"></select></div></div>
+<label for="psM">Message</label><textarea id="psM" maxlength="180" rows="3" placeholder="ex. Code WEEKEND15 sur toute la boutique jusqu’à dimanche."></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" type="button" id="psG">Envoyer à tous</button></div>
+<div class="msg" id="psMsg"></div>
+</section>
+
 <!-- 1 quater. Emails aux inscrits -->
 <section class="card hide" id="mlc">
 <h2>📧 Emails aux inscrits</h2>
@@ -416,6 +427,16 @@ var r=await sb.from("catalog").upsert({id:id,d:{np:np}}).select("id");b.disabled
 if(r.error||!r.data||!r.data.length){npSay("Non ajouté : "+esc(r.error?r.error.message:"droits gérant manquants"),false);return}
 CR[id]={np:np};CP.push(npObj(id,np));ctR();try{vsFill();pcOpts();mlPrFill()}catch(e){}
 npSay("« "+esc(n)+" » est en ligne ✓ <a href=\"https://ast-store.com/#p="+id+"\" target=\"_blank\" rel=\"noopener\">Voir sur le site</a>",true);$("npN").value=$("npD").value=$("npPr").value="";$("npG").checked=false;npInit()}
+
+/* --- notifications aux clients (push_admin_info, push_admin_send) --- */
+function psSay(t,ok){$("psMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+async function psLoad(){var r=await sb.rpc("push_admin_info");if(r.error){$("psS").innerHTML='<small>'+(/push_admin_info/.test(r.error.message)?"Pas encore activé : lance outils/supabase-push.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
+$("psS").innerHTML='<div class="stat"><small>Téléphones abonnés</small><b>'+r.data.total+'</b><i>'+r.data.comptes+' avec un compte</i></div>';$("psG").textContent="Envoyer à tous ("+r.data.total+")"}
+function psFill(){var o='<option value="">La boutique</option>';(CP||[]).forEach(function(x){if(!(CR[x.id]||{}).hide)o+='<option value="'+x.id+'">'+esc(x.n)+'</option>'});$("psP").innerHTML=o}
+async function psSend(b){var t=$("psT").value.trim(),m=$("psM").value.trim(),pid=$("psP").value;if(!t||!m){psSay("Écris le titre et le message.",false);return}
+if(!confirm("Envoyer cette notification à tous les clients abonnés ? On ne peut pas l’annuler."))return;
+b.disabled=true;var r=await sb.rpc("push_admin_send",{titre:t,msg:m,lien:pid?"https://ast-store.com/#p="+pid:"https://ast-store.com/"});b.disabled=false;
+if(r.error){psSay("Non envoyé : "+esc(r.error.message),false);return}psSay("Envoyé ✓ à "+r.data.total+" téléphone(s).",true);$("psT").value=$("psM").value=""}
 /* --- prix et stock (table catalog) --- */
 var CP=[],CIM={},CR={};
 async function ctLoad(){try{var t=await (await fetch("index.html?_="+Date.now())).text(),a=t.indexOf("var SZ1="),b=t.indexOf("\n];",t.indexOf("var P=[",a));
@@ -523,7 +544,7 @@ M.innerHTML='<span class="ok">Code '+esc(k)+' créé ✓ : −'+p+' % sur '+(o?e
 ["pcK","pcP","pcM","pcF"].forEach(function(i){$(i).value=""});$("pc1").checked=false;$("pcO").value="";pcLoad()}
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();vsFill();pcOpts();pcLoad();npInit()});$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("acc").classList.remove("hide");$("ucQ").oninput=acR;$("ucO").onchange=acR;acLoad();$("wrB").onclick=function(){wrSend(this)};$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();vsFill();pcOpts();pcLoad();npInit();psFill()});$("psc").classList.remove("hide");psLoad();$("psG").onclick=function(){psSend(this)};$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("acc").classList.remove("hide");$("ucQ").oninput=acR;$("ucO").onchange=acR;acLoad();$("wrB").onclick=function(){wrSend(this)};$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};

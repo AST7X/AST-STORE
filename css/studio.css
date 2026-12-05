@@ -703,3 +703,5 @@ html{touch-action:pan-x pan-y pinch-zoom}
 /* Connexion Google (04/12/2026) */
 .ggl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:999px;border:1px solid var(--ln);background:#fff;color:#1f1f1f;font:600 .95rem var(--body);cursor:pointer}
 .gor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mut);font-size:.78rem}.gor:before,.gor:after{content:"";flex:1;height:1px;background:var(--ln)}
+/* Notifications (pushH) */
+.pshb p{margin:6px 0 10px;font-size:.9rem;color:var(--mut)}.pshb .btn{width:100%}.pshb.on small{display:block;color:var(--mut);margin-top:4px}
