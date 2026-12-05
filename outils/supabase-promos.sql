@@ -17,6 +17,8 @@ create table if not exists public.promo_codes (
 alter table public.promo_codes enable row level security;
 drop policy if exists "promo gerant" on public.promo_codes;
 create policy "promo gerant" on public.promo_codes for all using (public.is_admin()) with check (public.is_admin());
+-- Droits sur la table (sans eux : « permission denied », ajouté le 05/12/2026) ; la règle ci-dessus limite au gérant.
+grant select, insert, update, delete on public.promo_codes to authenticated;
 
 -- Utilisations = commandes non annulées dont le champ promo commence par le code
 create or replace function public.promo_uses(c text) returns int language sql stable security definer set search_path = public as $$
