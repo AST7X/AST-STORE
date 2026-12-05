@@ -54,7 +54,7 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 .hide{display:none}
 .scroll{overflow-x:auto}
 @media(max-width:640px){.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}.scroll thead{display:none}.scroll tr{border:1px solid var(--ln);border-radius:14px;padding:6px 12px;margin-bottom:10px}.scroll td{border:0;padding:6px 0}td select{min-width:0;width:100%}}
-.av{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:var(--sf2)}.av p{margin:6px 0}.av .st{letter-spacing:1px}.av textarea{min-height:60px;margin-top:6px}.av .row{margin-top:8px}.av .btn{padding:9px 16px}
+.npr{display:flex;gap:8px;align-items:center;margin:0 0 8px}.npr>input{flex:1;min-width:0;margin:0}.npf{position:relative;display:flex;align-items:center;gap:6px;border:1px dashed var(--ln2);border-radius:12px;padding:8px 10px;cursor:pointer;white-space:nowrap;margin:0}.npf input{position:absolute;inset:0;opacity:0;cursor:pointer}.npf img{width:36px;height:36px;border-radius:8px;object-fit:cover;display:none}.npf img[src]{display:block}.npx{border:0;background:none;font-size:1.1rem;cursor:pointer;color:var(--mut,#888)}.av{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:var(--sf2)}.av p{margin:6px 0}.av .st{letter-spacing:1px}.av textarea{min-height:60px;margin-top:6px}.av .row{margin-top:8px}.av .btn{padding:9px 16px}
 .nx{display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:0;background:var(--tx,#111);color:var(--bg,#fff);font-weight:700;font-size:.85rem;cursor:pointer;text-align:left}.nx:disabled{opacity:.5}.sd{display:block;margin-top:4px;color:var(--mut,#777)}
 .tkr{display:flex;gap:6px;margin-top:6px}.tkr .tk{flex:1;min-width:0;width:auto;padding:7px 9px;font-size:.85rem}.tkr .tkb{padding:7px 10px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;font-weight:700;cursor:pointer}
 .ct{display:grid;grid-template-columns:56px 1fr;gap:10px 12px;align-items:start}.ct img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--ln)}
@@ -87,10 +87,27 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <!-- 1 ter. Prix et stock -->
 <section class="card hide" id="ctc">
 <h2>🏷️ Prix et stock</h2>
-<p class="m">Change un prix, la quantité en stock à Bamako (0 = sur commande, 3 ou moins = « Plus que N en stock ») ou marque un produit / un coloris épuisé (appuie sur le coloris pour le barrer). « Enregistrer » : le site est à jour pour les clients en quelques secondes. « Prix du site » remet les valeurs d’origine.</p>
+<p class="m">Change un prix, la quantité en stock à Bamako (0 = sur commande, 3 ou moins = « Plus que N en stock ») ou marque un produit / un coloris épuisé (appuie sur le coloris pour le barrer). « Enregistrer » : le site est à jour pour les clients en quelques secondes. « Prix du site » remet les valeurs d’origine. « Retirer du site » cache le produit sans rien perdre (« Remettre sur le site » pour le faire revenir).</p>
 <input id="cQ" placeholder="Rechercher un produit…" style="margin:0 0 12px">
 <div id="cL"><small>Chargement…</small></div>
 <div class="msg" id="cMsg"></div>
+</section>
+
+<!-- 1 bis b. Ajouter un produit -->
+<section class="card hide" id="npc">
+<h2>➕ Ajouter un produit</h2>
+<p class="m">Le produit apparaît tout de suite sur le site, dans sa catégorie, avec sa fiche, le panier et la commande WhatsApp. Pour le modifier ensuite (prix, stock, épuisé) ou le retirer : rubrique « Prix et stock » juste en dessous.</p>
+<div class="g"><div><label for="npN">Nom du produit</label><input id="npN" maxlength="80" placeholder="ex. Souris Attack Shark R1"></div>
+<div><label for="npC">Catégorie</label><select id="npC"></select></div></div>
+<label for="npD">Description courte</label><input id="npD" maxlength="300" placeholder="ex. Souris sans fil 55 g, capteur PAW3311">
+<label class="ctk" style="margin-top:10px"><input type="checkbox" id="npS"> Prix différent selon la taille / le montant</label>
+<div id="npP1"><label for="npPr">Prix (FCFA)</label><input id="npPr" type="number" inputmode="numeric" min="100" step="500" placeholder="ex. 25000"></div>
+<div id="npP2" class="hide"><label>Tailles et prix</label><div id="npSz"></div><button class="btn gh" type="button" id="npSa">+ Ajouter une taille</button></div>
+<label class="ctk" style="margin-top:10px"><input type="checkbox" id="npG"> Produit numérique (code envoyé sur WhatsApp, pas de livraison)</label>
+<label style="margin-top:10px;display:block">Coloris et photos <small>(une photo par coloris, fond blanc ou clair de préférence)</small></label>
+<div id="npCo"></div><button class="btn gh" type="button" id="npCa">+ Ajouter un coloris</button>
+<div class="row" style="margin-top:14px"><button class="btn" type="button" id="npGo">Ajouter au site</button></div>
+<div class="msg" id="npMsg"></div>
 </section>
 
 <!-- 1 ter bis. Codes promo -->
@@ -142,6 +159,7 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div><h3>🏆 Produits les plus commandés</h3><small>Quantités des commandes payées sur la période</small><ul class="top" id="tS"></ul></div>
 <div><h3>👀 Produits les plus vus</h3><small>Fiches produits ouvertes (une fois par visite)</small><ul class="top" id="tV"></ul></div>
 </div>
+<div class="av" style="margin-top:14px"><b>📩 Rapport de la semaine</b><br><small>Chaque lundi matin, tu reçois par e-mail (et sur ntfy) le résumé des 7 derniers jours : ventes, commandes, visites, nouveaux comptes, paniers à relancer, produits les plus vus.</small><div class="row" style="margin-top:8px"><button class="btn gh" type="button" id="wrB">M’envoyer le rapport maintenant</button></div><div class="msg" id="wrMsg"></div></div>
 <h3 style="margin-top:18px">📣 D’où viennent les visiteurs</h3>
 <small>Visites (une par visite) et commandes de la période selon leur source. Mets ces liens dans tes bios et tes pubs pour tout reconnaître : <code>ast-store.com/?src=tiktok</code>, <code>?src=instagram</code>, <code>?src=facebook</code>, <code>?src=snapchat</code>, <code>?src=whatsapp</code>.</small>
 <div class="scroll" style="margin-top:8px"><table><thead><tr><th>Source</th><th>Visites</th><th>Commandes</th><th>Ventes payées</th></tr></thead><tbody id="sR"></tbody></table></div>
@@ -154,6 +172,16 @@ h3{font-size:1rem;margin:22px 0 2px;letter-spacing:-.01em}
 <div class="row" style="margin:0 0 10px"><select id="kF" style="width:auto"><option value="a">À relancer</option><option value="r">Déjà relancés</option><option value="">Tous</option></select></div>
 <div id="kL"><small>Chargement…</small></div>
 <div class="msg" id="kMsg"></div>
+</section>
+
+<!-- 2 bis b. Comptes clients -->
+<section class="card hide" id="acc">
+<h2>👤 Comptes clients</h2>
+<p class="m">Tous les clients inscrits (e-mail ou Google) : commandes, total payé, points fidélité. Appuie sur un client pour voir ses commandes, l’appeler ou lui écrire sur WhatsApp.</p>
+<div class="stats" id="ucS"></div>
+<div class="row" style="margin:10px 0"><input id="ucQ" placeholder="Rechercher un nom, un e-mail, un téléphone" style="flex:1;min-width:0"><select id="ucO" style="width:auto"><option value="last">Dernière connexion</option><option value="new">Nouveaux comptes</option><option value="paid">Plus gros clients</option><option value="pts">Plus de points</option></select></div>
+<div id="ucL"><small>Chargement…</small></div>
+<div class="msg" id="ucMsg"></div>
 </section>
 
 <!-- 2 ter. Parrainages -->
@@ -333,25 +361,80 @@ $("rS").innerHTML='<div class="stat"><small>Amis invités</small><b>'+d.length+'
 Object.keys(pm).forEach(function(k){var p=pm[k];h+='<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(p.n||"Sans nom")+'</b><span class="pill">Reste '+f(Math.max(0,p.g-p.u))+'</span></div><small>'+esc(p.e)+' · gagné '+f(p.g)+' · utilisé '+f(p.u)+'</small><ul style="margin:8px 0 0;padding-left:18px">'+p.f.map(function(x){return '<li><small><b>'+esc(x.filleul||"Sans nom")+'</b> ('+esc(x.filleul_email||"")+') · invité le '+new Date(x.created_at).toLocaleDateString("fr-FR")+' · '+(x.filleul_paye?'✓ commande payée':x.valide?'✓ validé par activité ('+(x.jours_actifs||0)+' jours)':'actif '+(x.jours_actifs||0)+'/10 jours, pas encore de commande payée')+(x.bienvenue?' · bienvenue utilisée sur '+esc(x.bienvenue):'')+'</small></li>'}).join("")+'</ul></div>'});
 $("rL").innerHTML=h||'<small>Aucun parrainage pour le moment.</small>'}
 
+
+/* --- comptes clients (acct_list, acct_orders) --- */
+var AC=[];function aSay(t,ok){$("ucMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+function aDt(d){return d?new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"2-digit"}):"—"}
+async function acLoad(){var r=await sb.rpc("acct_list");if(r.error){$("ucL").innerHTML='<small>'+(/acct_list/.test(r.error.message)?"Pas encore activé : lance outils/supabase-gestion.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
+AC=r.data||[];var now=Date.now(),w=AC.filter(function(a){return now-new Date(a.created)<7*864e5}).length,b=AC.filter(function(a){return a.paid_n>0}).length,g=AC.filter(function(a){return a.prov=="google"}).length;
+$("ucS").innerHTML='<div class="stat"><small>Comptes</small><b>'+AC.length+'</b><i>'+w+' cette semaine</i></div><div class="stat"><small>Ont déjà payé</small><b>'+b+'</b><i>'+(AC.length?Math.round(b*100/AC.length):0)+' % des comptes</i></div><div class="stat"><small>Avec Google</small><b>'+g+'</b><i>'+(AC.length-g)+' par e-mail</i></div>';acR()}
+function acR(){var q=($("ucQ").value||"").toLowerCase().trim(),o=$("ucO").value,l=AC.filter(function(a){return !q||(a.name+" "+a.email+" "+a.tel+" "+a.ville).toLowerCase().indexOf(q)>-1});
+l.sort(function(a,b){if(o=="paid")return b.paid-a.paid;if(o=="pts")return b.pts-a.pts;if(o=="new")return new Date(b.created)-new Date(a.created);return new Date(b.last||0)-new Date(a.last||0)});
+var h="";l.forEach(function(a){var tel=String(a.tel||"").replace(/\D/g,"");if(tel.length==8)tel="223"+tel;
+h+='<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(a.name||a.email.split("@")[0])+'</b><span class="pill">'+(a.prov=="google"?"Google":"E-mail")+(a.ok?"":" · non confirmé")+'</span></div>'
++'<small>'+esc(a.email)+(a.tel?' · '+esc(a.tel):'')+(a.ville?' · '+esc(a.ville):'')+'</small><br>'
++'<small>Inscrit le '+aDt(a.created)+' · vu le '+aDt(a.last)+'</small><br>'
++'<small><b>'+a.n+'</b> commande'+(a.n>1?"s":"")+' · <b>'+f(a.paid)+'</b> payés · <b>'+a.pts+'</b> points fidélité'+(a.cart?' · '+a.cart+' article(s) dans le panier':'')+'</small>'
++'<div class="row" style="margin-top:8px">'+(a.n?'<button class="btn gh" type="button" data-o="'+a.id+'">Voir ses commandes</button>':'')+(tel?'<a class="btn gh" target="_blank" rel="noopener" href="https://wa.me/'+tel+'">WhatsApp</a>':'')+'<a class="btn gh" href="mailto:'+esc(a.email)+'">E-mail</a></div><div data-ol="'+a.id+'"></div></div>'});
+$("ucL").innerHTML=h||'<small>Aucun compte.</small>';
+[].forEach.call($("ucL").querySelectorAll("button[data-o]"),function(b){b.onclick=async function(){var id=b.getAttribute("data-o"),box=$("ucL").querySelector('[data-ol="'+id+'"]');if(box.innerHTML){box.innerHTML="";return}b.disabled=true;var r=await sb.rpc("acct_orders",{u:id});b.disabled=false;if(r.error){aSay("Erreur : "+esc(r.error.message),false);return}
+box.innerHTML=(r.data||[]).map(function(o){return '<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><small><b>'+esc(o.ref||"")+'</b> · '+aDt(o.at)+' · '+f(o.total||0)+' · <span class="pill">'+esc(o.status||"")+'</span><br>'+(Array.isArray(o.items)?o.items.map(esc).join("<br>"):"")+(o.promo?'<br><i>'+esc(o.promo)+'</i>':'')+'</small></div>'}).join("")}})}
+async function wrSend(b){b.disabled=true;var r=await sb.rpc("weekly_report_now");b.disabled=false;$("wrMsg").innerHTML=r.error?'<span class="bad">Non envoyé : '+esc(r.error.message)+'</span>':'<span class="ok">Rapport envoyé ✓ Regarde ta boîte e-mail (et ntfy).</span>'}
+
+/* --- produits ajoutés / retirés (catalog : d.np = nouveau produit, id >= 1000 ; d.hide = retiré du site) --- */
+var NCATS=[];
+function npObj(id,np){var cols=(np.cols||[]).map(function(c,k){var key="u"+id+"_"+k;CIM[key]=c.t||c.im;VIM[key]=c.im;return {n:c.n||"Unique",p:0,im:key}});var o={id:id,c:np.c,n:np.n,d:np.d||"",cols:cols,nw:1};if(np.dg)o.dg=1;if(np.sz&&np.sz.length){o.sz=np.sz.map(function(z){return {l:z.l,p:+z.p}});o.sd=0}else o.pr=+np.pr;return o}
+async function ctHide(b){var el=b.closest(".ct"),id=+el.getAttribute("data-id"),x=CP.filter(function(y){return y.id==id})[0],d=Object.assign({},CR[id]||{}),h=!d.hide;
+if(h&&!confirm("Retirer « "+x.n+" » du site ? Il ne sera plus visible (tu pourras le remettre)."))return;if(h)d.hide=true;else delete d.hide;
+b.disabled=true;var r=await sb.from("catalog").upsert({id:id,d:d}).select("id");b.disabled=false;if(r.error||!r.data||!r.data.length){ctSay("Non enregistré : "+esc(r.error?r.error.message:"droits gérant manquants"),false);return}
+CR[id]=d;ctSay("« "+esc(x.n)+" » "+(h?"retiré du site":"remis sur le site")+" ✓",true);ctR()}
+async function npDel(b){var id=+b.closest(".ct").getAttribute("data-id"),x=CP.filter(function(y){return y.id==id})[0];if(!confirm("Supprimer définitivement « "+x.n+" » et ses photos ? (Pour le cacher seulement : « Retirer du site »)"))return;
+b.disabled=true;var r=await sb.from("catalog").delete().eq("id",id).select("id");if(r.error){b.disabled=false;ctSay("Non supprimé : "+esc(r.error.message),false);return}
+try{var l=await sb.storage.from("produits").list(String(id));if(l.data&&l.data.length)await sb.storage.from("produits").remove(l.data.map(function(o){return id+"/"+o.name}))}catch(e){}
+delete CR[id];CP=CP.filter(function(y){return y.id!=id});ctSay("« "+esc(x.n)+" » supprimé ✓",true);ctR()}
+function npSay(t,ok){$("npMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+function npCoRow(){var d=document.createElement("div");d.className="npr";d.innerHTML='<input placeholder="Coloris (ex. Noir) — vide si un seul" maxlength="40"><label class="npf"><input type="file" accept="image/*"><span>📷 Photo</span><img alt=""></label><button type="button" class="npx" title="Retirer">✕</button>';
+var fi=d.querySelector("input[type=file]");fi.onchange=function(){var f0=fi.files[0],im=d.querySelector("img");if(f0){im.src=URL.createObjectURL(f0);d.querySelector(".npf span").textContent="✓ Photo"}};d.querySelector(".npx").onclick=function(){d.remove()};$("npCo").appendChild(d)}
+function npSzRow(){var d=document.createElement("div");d.className="npr";d.innerHTML='<input placeholder="Taille / montant (ex. 900×400 mm)" maxlength="40"><input type="number" inputmode="numeric" min="100" step="500" placeholder="Prix FCFA"><button type="button" class="npx" title="Retirer">✕</button>';d.querySelector(".npx").onclick=function(){d.remove()};$("npSz").appendChild(d)}
+function npInit(){$("npC").innerHTML='<option value="">Choisis la catégorie</option>'+(NCATS.length?NCATS:[["souris","Souris"],["clavier","Claviers"],["casque","Casques"],["tapis","Tapis de souris"],["manette","Accessoires manette"],["cartes","Cartes cadeaux"]]).map(function(c){return '<option value="'+esc(c[0])+'">'+esc(c[1])+'</option>'}).join("");
+$("npCo").innerHTML="";npCoRow();$("npSz").innerHTML="";npSzRow();npSzRow();$("npCa").onclick=npCoRow;$("npSa").onclick=npSzRow;
+$("npS").onchange=function(){$("npP1").classList.toggle("hide",this.checked);$("npP2").classList.toggle("hide",!this.checked)};$("npGo").onclick=function(){npGo(this)};$("npc").classList.remove("hide")}
+function npImg(file,max){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s),c=document.createElement("canvas"),g=c.getContext("2d");c.width=w;c.height=h;g.drawImage(im,0,0,w,h);
+c.toBlob(function(b){if(b&&b.type=="image/webp")return res(b);g.globalCompositeOperation="destination-over";g.fillStyle="#fff";g.fillRect(0,0,w,h);c.toBlob(function(b2){b2?res(b2):rej()},"image/jpeg",.86)},"image/webp",.86)};im.onerror=function(){rej()};im.src=u})}
+async function npUp(path,blob){var r=await sb.storage.from("produits").upload(path,blob,{contentType:blob.type,cacheControl:"31536000",upsert:false});if(r.error)throw r.error;return sb.storage.from("produits").getPublicUrl(path).data.publicUrl}
+async function npGo(b){var n=$("npN").value.trim(),c=$("npC").value,ds=$("npD").value.trim(),sz=$("npS").checked,np={c:c,n:n,d:ds};
+if(n.length<3){npSay("Écris le nom du produit.",false);return}if(!c){npSay("Choisis la catégorie.",false);return}
+if(sz){np.sz=[].map.call($("npSz").children,function(r){var i=r.querySelectorAll("input");return {l:i[0].value.trim(),p:Math.round(+i[1].value)}}).filter(function(z){return z.l||z.p});if(!np.sz.length||np.sz.some(function(z){return !z.l||!(z.p>=100)})){npSay("Chaque taille a besoin d’un nom et d’un prix (100 FCFA min.).",false);return}}
+else{np.pr=Math.round(+$("npPr").value);if(!(np.pr>=100)){npSay("Écris le prix (100 FCFA min.).",false);return}}
+if($("npG").checked)np.dg=1;
+var rows=[].slice.call($("npCo").children).filter(function(r){return r.querySelector("input[type=file]").files[0]});if(!rows.length){npSay("Ajoute au moins une photo.",false);return}
+var id=1000;Object.keys(CR).forEach(function(k){if(+k>=id)id=+k+1});CP.forEach(function(x){if(x.id>=id)id=x.id+1});
+b.disabled=true;np.cols=[];try{for(var k=0;k<rows.length;k++){npSay("Envoi de la photo "+(k+1)+" / "+rows.length+"…",true);var f0=rows[k].querySelector("input[type=file]").files[0],big=await npImg(f0,1000),th=await npImg(f0,360),ext=big.type=="image/webp"?"webp":"jpg",st=Date.now().toString(36)+k;
+np.cols.push({n:rows[k].querySelector("input").value.trim()||(rows.length>1?"Modèle "+(k+1):"Unique"),im:await npUp(id+"/"+st+"."+ext,big),t:await npUp(id+"/"+st+"-t."+(th.type=="image/webp"?"webp":"jpg"),th)})}}
+catch(e){b.disabled=false;npSay("Photo non envoyée : "+esc(e&&e.message||"réessaie avec une autre photo"),false);return}
+var r=await sb.from("catalog").upsert({id:id,d:{np:np}}).select("id");b.disabled=false;
+if(r.error||!r.data||!r.data.length){npSay("Non ajouté : "+esc(r.error?r.error.message:"droits gérant manquants"),false);return}
+CR[id]={np:np};CP.push(npObj(id,np));ctR();try{vsFill();pcOpts();mlPrFill()}catch(e){}
+npSay("« "+esc(n)+" » est en ligne ✓ <a href=\"https://ast-store.com/#p="+id+"\" target=\"_blank\" rel=\"noopener\">Voir sur le site</a>",true);$("npN").value=$("npD").value=$("npPr").value="";$("npG").checked=false;npInit()}
 /* --- prix et stock (table catalog) --- */
-var CP=[],CIM={},CR={};
+var CP=[],CIM={},CR={},SA={};
 async function ctLoad(){try{var t=await (await fetch("index.html?_="+Date.now())).text(),a=t.indexOf("var SZ1="),b=t.indexOf("\n];",t.indexOf("var P=[",a));
 var im=(t.match(/var IMT=(\{[^\n]*?\});/)||[])[1];if(im)CIM=JSON.parse(im);var im2=(t.match(/var IM=(\{[^\n]*?\});/)||[])[1];if(im2)VIM=JSON.parse(im2);
-CP=new Function(t.slice(a,b+3)+";return P")()}catch(e){$("cL").innerHTML='<small>Impossible de lire la liste des produits du site.</small>';return}
+var ca=(t.match(/var CATS=(\[[^\n]*?\]);/)||[])[1];if(ca)NCATS=JSON.parse(ca);CP=new Function(t.slice(a,b+3)+";return P")()}catch(e){$("cL").innerHTML='<small>Impossible de lire la liste des produits du site.</small>';return}
 var r=await sb.from("catalog").select("id,d");if(r.error){$("cL").innerHTML='<small>'+(/catalog/.test(r.error.message)?"Pas encore activé : lance outils/supabase-catalogue.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
-CR={};(r.data||[]).forEach(function(x){CR[x.id]=x.d||{}});ctR()}
+CR={};(r.data||[]).forEach(function(x){CR[x.id]=x.d||{}});CP=CP.filter(function(x){return !x.nw});Object.keys(CR).forEach(function(id){if(+id>=1000&&CR[id].np)CP.push(npObj(+id,CR[id].np))});SA={};try{var sa=await sb.from("stock_alerts").select("pid").is("sent_at",null);(sa.data||[]).forEach(function(a){SA[a.pid]=(SA[a.pid]||0)+1})}catch(e){}ctR()}
 function ctR(){var q=($("cQ").value||"").toLowerCase(),h="";CP.forEach(function(x){if(q&&(x.n+" "+x.c).toLowerCase().indexOf(q)<0)return;var d=CR[x.id]||{},co=d.co||x.cols.map(function(c,k){return c.out?k:-1}).filter(function(k){return k>-1}),out=d.out!=null?d.out:!!x.out;
-h+='<div class="av ct" data-id="'+x.id+'"><img src="'+esc(CIM[x.cols[0].im]||"")+'" alt="" loading="lazy"><div><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(x.n)+'</b>'+(CR[x.id]?'<span class="pill">Modifié</span>':'')+'</div><div class="ctf">';
+h+='<div class="av ct" data-id="'+x.id+'"><img src="'+esc(CIM[x.cols[0].im]||"")+'" alt="" loading="lazy"><div><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+esc(x.n)+'</b>'+(d.hide?'<span class="pill" style="background:#fde2e2">Retiré du site</span>':x.nw?'<span class="pill">Ajouté par toi</span>':CR[x.id]?'<span class="pill">Modifié</span>':'')+'</div>'+(SA[x.id]?'<small>🔔 '+SA[x.id]+' client'+(SA[x.id]>1?'s attendent':' attend')+' son retour : ils reçoivent un e-mail dès que tu le remets en vente.</small>':'')+'<div class="ctf">';
 if(x.pr!=null)h+='<label>Prix (FCFA)<input type="number" inputmode="numeric" min="0" step="500" data-f="pr" value="'+(+d.pr>0?d.pr:x.pr)+'"></label>';
 else if(x.sz)x.sz.forEach(function(z,k){var zp=z.p!=null?z.p:z[3];if(zp)h+='<label>'+esc(z.l||(z[0]/10+"×"+z[1]/10+" cm · "+z[2]+" mm"))+'<input type="number" inputmode="numeric" min="0" step="500" data-f="sp" data-k="'+k+'" value="'+(d.sp&&+d.sp[k]>0?d.sp[k]:zp)+'"></label>'});
 if(!x.dg)h+='<label>En stock à Bamako<input type="number" inputmode="numeric" min="0" step="1" data-f="stock" value="'+(d.stock!=null?d.stock:"")+'" placeholder="0"></label>';
 h+='</div>';
 if(x.cols.length>1){h+='<div class="ctc">';x.cols.forEach(function(c,k){h+='<button type="button" data-k="'+k+'" class="'+(co.indexOf(k)>-1?"x":"")+'" title="Appuie pour marquer épuisé">'+esc(c.n)+'</button>'});h+='</div>'}
-h+='<label class="ctk"><input type="checkbox" data-f="out"'+(out?" checked":"")+'> Produit épuisé</label><div class="row" style="margin-top:8px"><button class="btn" type="button" data-s="1">Enregistrer</button>'+(CR[x.id]?' <button class="btn gh" type="button" data-r="1">Prix du site</button>':'')+'</div></div></div>'});
+h+='<label class="ctk"><input type="checkbox" data-f="out"'+(out?" checked":"")+'> Produit épuisé</label><div class="row" style="margin-top:8px"><button class="btn" type="button" data-s="1">Enregistrer</button>'+(CR[x.id]&&!x.nw?' <button class="btn gh" type="button" data-r="1">Prix du site</button>':'')+' <button class="btn gh" type="button" data-h="1">'+(d.hide?'Remettre sur le site':'Retirer du site')+'</button>'+(x.nw?' <button class="btn gh" type="button" data-x="1" style="color:#c62828">Supprimer</button>':'')+'</div></div></div>'});
 $("cL").innerHTML=h||'<small>Aucun produit.</small>';
 [].forEach.call($("cL").querySelectorAll(".ctc button"),function(b){b.onclick=function(){b.classList.toggle("x");b.closest(".ct").classList.add("cted")}});
 [].forEach.call($("cL").querySelectorAll(".ct input"),function(i){i.oninput=i.onchange=function(){i.closest(".ct").classList.add("cted")}});
-[].forEach.call($("cL").querySelectorAll("button[data-s]"),function(b){b.onclick=function(){ctSave(b.closest(".ct"),b)}});
+[].forEach.call($("cL").querySelectorAll("button[data-s]"),function(b){b.onclick=function(){ctSave(b.closest(".ct"),b)}});[].forEach.call($("cL").querySelectorAll("button[data-h]"),function(b){b.onclick=function(){ctHide(b)}});[].forEach.call($("cL").querySelectorAll("button[data-x]"),function(b){b.onclick=function(){npDel(b)}});
 [].forEach.call($("cL").querySelectorAll("button[data-r]"),function(b){b.onclick=async function(){var id=+b.closest(".ct").getAttribute("data-id");if(!confirm("Remettre les prix et le stock d’origine du site pour ce produit ?"))return;b.disabled=true;var r=await sb.from("catalog").delete().eq("id",id).select("id");b.disabled=false;if(r.error){ctSay("Non retiré : "+esc(r.error.message),false);return}delete CR[id];ctSay("Valeurs d’origine remises ✓",true);ctR()}})}
 function ctSay(t,ok){$("cMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
 async function ctSave(el,b){var id=+el.getAttribute("data-id"),x=CP.filter(function(y){return y.id==id})[0],d={},bad="";
@@ -363,7 +446,7 @@ if(f=="pr"){if(n!=x.pr)d.pr=n}else{d.sp=d.sp||x.sz.map(function(){return null});
 if(bad){ctSay("Vérifie "+bad+" : au moins 100 FCFA.",false);return}
 if(x.cols.length>1)d.co=[].map.call(el.querySelectorAll(".ctc button"),function(c){return c.classList.contains("x")?+c.getAttribute("data-k"):-1}).filter(function(k){return k>-1});
 if(d.co&&d.co.length==x.cols.length)d.out=true;
-b.disabled=true;var r=await sb.from("catalog").upsert({id:id,d:d}).select("id");b.disabled=false;
+var od=CR[id]||{};if(od.np)d.np=od.np;if(od.hide)d.hide=true;b.disabled=true;var r=await sb.from("catalog").upsert({id:id,d:d}).select("id");b.disabled=false;
 if(r.error||!r.data||!r.data.length){ctSay("Non enregistré : "+esc(r.error?r.error.message:"droits gérant manquants"),false);return}
 CR[id]=d;ctSay("« "+esc(x.n)+" » enregistré ✓ Le site est à jour.",true);ctR()}
 /* --- alerte nouvelle commande (pendant que la page est ouverte) --- */
@@ -400,7 +483,7 @@ function vsCols(){var x=CP.filter(function(y){return y.id==$("vsP").value})[0];i
 function vsRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function vsWrap(g,t,w){var ws=t.split(" "),ls=[],c="";ws.forEach(function(m){var n=(c+" "+m).trim();if(g.measureText(n).width<=w||!c)c=n;else{ls.push(c);c=m}});ls.push(c);return ls}
 function vsDraw(){var x=CP.filter(function(y){return y.id==$("vsP").value})[0];if(!x)return;var k=+$("vsC").value||0,col=x.cols[k],src=VIM[col.im],K=$("vsK"),g=K.getContext("2d"),F='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',W=1080,d=CR[x.id]||{},out=d.out!=null?d.out:!!x.out;
-var im=new Image();im.onload=im.onerror=function(){
+var im=new Image();if(/^https?:/.test(src||""))im.crossOrigin="anonymous";im.onload=im.onerror=function(){
 g.fillStyle="#0b0b0c";g.fillRect(0,0,W,1920);
 g.fillStyle="#fff";g.font="700 46px "+F;g.textAlign="center";g.textBaseline="alphabetic";g.fillText("ast.store",W/2,180);
 vsRR(g,90,230,900,830,60);g.fillStyle="#fff";g.fill();
@@ -440,7 +523,7 @@ M.innerHTML='<span class="ok">Code '+esc(k)+' créé ✓ : −'+p+' % sur '+(o?e
 ["pcK","pcP","pcM","pcF"].forEach(function(i){$(i).value=""});$("pc1").checked=false;$("pcO").value="";pcLoad()}
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();vsFill();pcOpts();pcLoad()});$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();vsFill();pcOpts();pcLoad();npInit()});$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("acc").classList.remove("hide");$("ucQ").oninput=acR;$("ucO").onchange=acR;acLoad();$("wrB").onclick=function(){wrSend(this)};$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
