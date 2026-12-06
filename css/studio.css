@@ -711,3 +711,9 @@ html{touch-action:pan-x pan-y pinch-zoom}
 /* Avis Google dans « Suivre ma commande » (commande livrée) */
 .trkgr{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:12px 14px;border:1px solid var(--ln,#0002);border-radius:14px;background:var(--sf);color:var(--tx);text-decoration:none}
 .trkgr>span:first-child{font-size:1.3rem}.trkgr>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}.trkgr small{color:var(--mut);font-size:.78rem}.trkgr i{font-style:normal;font-size:1.3rem;color:var(--mut)}
+
+/* Photo dans les avis */
+.rvph{position:relative;display:flex;align-items:center;gap:10px;border:1px dashed var(--ln2);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.88rem;color:var(--tx)}
+.rvph input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.rvph small{color:var(--mut)}
+.rvph img{width:44px;height:44px;border-radius:10px;object-fit:cover;display:none}.rvph img[src]{display:block}
+.rvpb{display:block;width:96px;height:96px;margin:8px 0 4px;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:var(--sf2)}.rvpb img{width:100%;height:100%;object-fit:cover;display:block}
