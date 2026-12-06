@@ -717,3 +717,6 @@ html{touch-action:pan-x pan-y pinch-zoom}
 .rvph input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.rvph small{color:var(--mut)}
 .rvph img{width:44px;height:44px;border-radius:10px;object-fit:cover;display:none}.rvph img[src]{display:block}
 .rvpb{display:block;width:96px;height:96px;margin:8px 0 4px;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:var(--sf2)}.rvpb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Garantie sur la fiche produit (06/12/2026) */
+.garb{display:flex;align-items:center;gap:10px;width:100%;margin:-4px 0 12px;padding:10px 14px;border:1px solid var(--ln);border-radius:14px;background:none;color:var(--tx);font:inherit;font-size:.88rem;text-align:left;cursor:pointer}.garb svg{flex:0 0 auto;color:#1f8a4c}.garb span{flex:1;min-width:0}.garb i{font-style:normal;color:var(--mut);font-size:1.2rem}
