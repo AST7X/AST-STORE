@@ -922,9 +922,13 @@ Notification.requestPermission().then(function(p){if(p!="granted")throw 0;return
 .then(function(sub){return pushSave(sub,ref)}).then(function(){try{localStorage.setItem("ast_push","1")}catch(e){}toast("🔔 Notifications activées");[].forEach.call(document.querySelectorAll(".pshb"),function(e){e.outerHTML=pushH(ref)})})
 .catch(function(){if(b)b.disabled=false;try{if(Notification.permission=="denied")toast("Notifications refusées : autorise-les dans les réglages du navigateur")}catch(e){}})}
 function pushSync(ref){if(!pushIs())return;navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(s){if(s)return pushSave(s,ref);try{localStorage.removeItem("ast_push")}catch(e){}}).catch(function(){})}
+/* Bouton « Espace gérant » dans Mon compte, seulement pour le compte gérant (rpc is_admin) : utile dans l'appli installée sur l'écran d'accueil */
+var admK=null,admOk=false;
+function admH(){if(!sb||!uid)return "";if(admK!==uid){admK=uid;admOk=false;sb.rpc("is_admin").then(function(r){admOk=!r.error&&r.data===true;if(admOk&&$("v-acct")&&$("v-acct").style.display!="none")acctR()},function(){})}
+return admOk?'<div class="box"><b>🛠️ Espace gérant</b><br><small>Commandes, produits, réglages et alertes de nouvelle commande sur ce téléphone.</small><br><br><a class="btn" style="width:100%;display:block;text-align:center;text-decoration:none" href="admin.html">Ouvrir l’espace gérant</a></div>':""}
 function acctR(){
 var u=me();if(!u){$("acct").innerHTML='<h2 class="s">👤 Mon compte</h2><div class="box"><p>Un compte est facultatif : il permet de suivre vos commandes et de retrouver votre panier sur tous vos appareils.</p><button class="btn" style="width:100%" onclick="showGate(\'in\')">Se connecter</button><br><br><button class="btn" style="width:100%" onclick="showGate(\'up\')">Créer un compte</button></div>'+pushH()+refH()+adrsH()+favH();return}
-var h='<h2 class="s">👤 Mon compte</h2><div class="box"><b>'+esc(u.name)+'</b><br><small>'+esc(cur)+'</small><br><br><button class="btn" onclick="logout()">Changer de compte</button><br><small>Vous restez connecté sur cet appareil jusqu’à ce que vous changiez de compte.</small></div>'+pushH()+fidH()+refH()+adrsH()+favH()+themeH()+'<h2 class="s">📦 Mes commandes</h2>';
+var h='<h2 class="s">👤 Mon compte</h2><div class="box"><b>'+esc(u.name)+'</b><br><small>'+esc(cur)+'</small><br><br><button class="btn" onclick="logout()">Changer de compte</button><br><small>Vous restez connecté sur cet appareil jusqu’à ce que vous changiez de compte.</small></div>'+admH()+pushH()+fidH()+refH()+adrsH()+favH()+themeH()+'<h2 class="s">📦 Mes commandes</h2>';
 if(!orders.length)h+='<div class="box"><small>Aucune commande pour le moment.</small></div>';
 orders.forEach(function(o,i){
 h+='<div class="box"><div class="row"><b>'+o.id+'</b><small>'+o.d+'</small></div>';
