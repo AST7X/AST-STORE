@@ -719,7 +719,7 @@ var h='<h2 class="s">❤️ Mes favoris</h2>';
 if(!ids.length)return h+'<div class="box"><small>Touchez le cœur sur un produit pour le garder ici.</small></div>';
 h+='<div class="box">';
 ids.forEach(function(k){var x=pr(+k),i=idx[x.id]||0;h+='<div class="sg"><img src="'+IMT[x.cols[i].im]+'" alt=""><div><b>'+x.n+'</b><br><span class="pr">'+pf(price(x,i,ssel(x)),x)+'</span></div><button class="btn" onclick="openP('+x.id+')">Voir</button></div>'});
-return h+'</div>';
+return h+'<small style="display:block;margin-top:10px;color:var(--mut)">'+(uid?'🔔 On te prévient (notification et e-mail) si un de tes favoris baisse de prix ou passe en promo.':'🔔 Crée un compte ou connecte-toi : on te préviendra si un de tes favoris baisse de prix ou passe en promo.')+'</small></div>';
 }
 function sugR(){
 var el=$("sug");if(!el)return;
