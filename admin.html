@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#0b0b0c">
 <title>Espace gérant · AST Store</title>
 <link rel="icon" href="icon-192.png">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="img/admin-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AST Gérant">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{--bg:#0b0c0d;--sf:#151619;--sf2:#1c1d21;--ln:#ffffff14;--ln2:#ffffff26;--tx:#f2f3f5;--mut:#9a9da3;--ac:#c9ccd1;--ok:#6fcf8a;--bad:#ff8a80;color-scheme:dark}
 *{box-sizing:border-box}
@@ -78,6 +84,7 @@ body.vh #nav{display:none!important}
 .hm-a{text-align:left;background:var(--sf2);border:1px solid var(--ln2);border-radius:16px;padding:12px 14px;color:var(--tx);font:inherit;cursor:pointer}.hm-a b{display:block;font-size:1.5rem;letter-spacing:-.02em}.hm-a small{display:block;line-height:1.3}.hm-a.z{opacity:.55}
 .hm-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 0}.hm-h h2{margin:0}
 #hmW .row{justify-content:space-between;align-items:center;margin:26px 0 0!important}
+.hm-app{background:var(--sf);border:1px solid var(--ln2);border-radius:18px;padding:14px 16px;margin:14px 0 0}.hm-app>b{display:block}.hm-app p{margin:4px 0 0;font-size:.86rem;color:var(--mut)}.hm-app .row{margin-top:10px}.hm-app .btn{padding:10px 16px}.hm-app ol{margin:6px 0 0;padding-left:20px;font-size:.86rem;color:var(--mut)}.hm-app.ok{background:none;border-style:dashed}
 .cbk{display:inline-flex;margin:0 0 10px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer}
 </style>
 <script src="config.js"></script>
@@ -86,7 +93,7 @@ body.vh #nav{display:none!important}
 <div class="w">
 <header><div><h1>Espace gérant</h1><small>AST Store · page privée, non référencée</small></div><a class="btn gh" href="./">← Boutique</a></header>
 <nav id="nav"><button type="button" class="btn gh" id="navH">🏠 Accueil</button><select id="navS" aria-label="Aller à une rubrique"></select></nav>
-<section id="home"><div class="hm-td" id="hmTd"></div><div id="hmG"></div><div id="hmW"></div></section>
+<section id="home"><div id="hmApp"></div><div class="hm-td" id="hmTd"></div><div id="hmG"></div><div id="hmW"></div></section>
 
 <!-- 1. Message de suivi pour un client -->
 <section class="card" id="mgc">
@@ -253,6 +260,20 @@ body.vh #nav{display:none!important}
 <input id="cfGr" type="url" inputmode="url" placeholder="https://g.page/r/…/review">
 <div class="row"><button class="btn" type="button" id="cfGo">Enregistrer les réglages</button><button class="btn gh" type="button" id="cfRs">Remettre les réglages d’origine</button></div>
 <div class="msg" id="cfMsg"></div>
+</section>
+
+<!-- Réponses rapides WhatsApp -->
+<section class="card hide" id="qrc">
+<h2>💬 Réponses rapides</h2>
+<p class="m">Les questions qui reviennent tout le temps : appuie sur une réponse, elle se met dans le message (tu peux la modifier), puis « Copier » ou « Ouvrir dans WhatsApp ». Les chiffres (délai, livraison, code promo…) viennent de tes réglages.</p>
+<div class="g"><div><label for="qrT">Téléphone du client (facultatif)</label><input id="qrT" type="tel" inputmode="tel" placeholder="70 00 00 00"></div><div><label for="qrN">Prénom du client (facultatif)</label><input id="qrN" placeholder="Awa"></div>
+<div><label for="qrR">N° de commande (pour le suivi / le reçu)</label><input id="qrR" placeholder="MG-ABC123" autocapitalize="characters"></div><div><label for="qrP">Produit (pour envoyer son lien)</label><select id="qrP"><option value="">—</option></select></div></div>
+<input id="qrQ" placeholder="🔍 Chercher une réponse (délai, paiement, promo…)" style="margin-top:12px">
+<div id="qrL" class="ctc" style="margin-top:10px"></div>
+<label for="qrX" style="display:block;margin-top:12px">Message</label><textarea id="qrX" rows="6" style="min-height:130px"></textarea>
+<div class="row"><a class="btn wa" id="qrW" target="_blank" rel="noopener" href="#">Ouvrir dans WhatsApp</a><button class="btn gh" type="button" id="qrC">Copier</button><button class="btn gh" type="button" id="qrS">⭐ Garder comme ma réponse</button></div>
+<div class="msg" id="qrMsg"></div>
+<details style="margin-top:14px"><summary><b>Mes réponses</b> <small id="qrMc"></small></summary><div id="qrM" style="margin-top:8px"></div></details>
 </section>
 
 <!-- 3 a. Créer une commande (reçue sur WhatsApp) -->
@@ -537,6 +558,45 @@ var msg="Bonjour "+n.split(" ")[0]+", ta commande AST Store est bien enregistré
 ocSay("Commande "+ref+" créée ✓ <a class=\"btn wa\" style=\"padding:8px 14px\" target=\"_blank\" rel=\"noopener\" href=\""+esc(waLink(t,msg))+"\">Envoyer au client sur WhatsApp</a> <a class=\"btn gh\" style=\"padding:8px 14px\" target=\"_blank\" rel=\"noopener\" href=\"recu.html?ref="+ref+"\">🧾 Reçu</a>",true);
 $("ocN").value=$("ocT").value=$("ocE").value=$("ocA").value=$("ocP").value="";$("ocR").value=0;$("ocEm").textContent="";$("ocL").innerHTML="";ocRow();refresh()}
 
+
+/* --- Réponses rapides WhatsApp (rubrique 💬). Mes réponses : catalog id 0, d.qr=[{t,x}] --- */
+var QR=[
+["👋 Bonjour","Bonjour{nom} 👋 Bienvenue chez AST Store ! Comment je peux t’aider ?\n\nTu peux aussi voir tous nos produits ici : https://ast-store.com/"],
+["⏱️ Délai de livraison","Nos produits sont sur commande : on les commande chez notre fournisseur dès que ton paiement est confirmé. Livraison en {delai}. Tu suis chaque étape sur le site et tu es prévenu à chaque changement."],
+["🚚 Frais de livraison","{frais}. La livraison est offerte dès {free} d’achat. On livre partout au Mali."],
+["💳 Comment payer","Le paiement se fait par Orange Money{wave} au 79 30 38 41.\n\n1. Envoie le montant\n2. Fais une capture de l’écran de confirmation\n3. Envoie-la ici sur WhatsApp avec ton numéro de commande\n\nOn confirme ton paiement et on lance la commande."],
+["🛒 Comment commander","C’est simple :\n1. Va sur https://ast-store.com/\n2. Choisis ton produit et ta couleur, ajoute-le au panier\n3. Remplis ton adresse de livraison\n4. Appuie sur « Commander sur WhatsApp » et paie par Orange Money{wave}\n\nTu reçois un numéro de commande pour suivre ta livraison."],
+["❓ C’est disponible ?","Oui, on peut te le commander 👍 Nos produits sont sur commande : dès que ton paiement est confirmé, on le commande chez notre fournisseur et tu le reçois en {delai}."],
+["🔗 Lien du produit","Voici le produit : {plien}\n\nTu y trouves les photos, les couleurs, le prix et les caractéristiques. Tu peux commander directement depuis la page."],
+["✅ Paiement reçu","Paiement bien reçu, merci{nom} ✅ Ta commande {ref} est confirmée, on la lance tout de suite.\n\nSuis-la ici : {suivi}"],
+["📍 Suivre ma commande","Tu peux suivre ta commande {ref} étape par étape ici : {suivi}\n\nTu es aussi prévenu à chaque changement."],
+["🧾 Reçu","Voici ton reçu pour la commande {ref} : {recu}\n\nTu peux l’enregistrer en PDF depuis la page."],
+["🏷️ Code promo du moment","{offre}"],
+["👤 Créer un compte","Crée ton compte gratuit sur https://ast-store.com/ (« Mon compte ») : tu retrouves toutes tes commandes, tu gagnes des points fidélité (100 points = {fval} de réduction) et tu peux inviter des amis ({ref1} pour toi et pour lui)."],
+["🤝 Parrainage","Invite un ami sur AST Store : il reçoit {ref1} sur sa commande et toi aussi ! Ton lien d’invitation est dans « Mon compte » sur https://ast-store.com/"],
+["↩️ Remboursement","Tu peux demander l’annulation et le remboursement tant que ta commande n’est pas encore commandée chez notre fournisseur. Après cette étape, le produit est déjà acheté pour toi et on ne peut plus rembourser."],
+["⭐ Demander un avis","Merci pour ta commande{nom} 🙏 Si tu es content, laisse-nous un avis : {suivi} (bouton « Noter »).{grev} Ça nous aide énormément !"],
+["🙏 Merci","Merci beaucoup{nom} pour ta confiance 🙏 N’hésite pas si tu as la moindre question. Bon jeu ! 🎮"]];
+var QRM=[];
+function qrCtx(){var X=mlCtx(),d=CFD||{},c=(CR[0]||{}).cfg||{},n=$("qrN").value.trim(),ref=$("qrR").value.trim().toUpperCase(),pid=$("qrP").value,f1=c.fr1!=null?c.fr1:d.fr1,f2=c.fr2!=null?c.fr2:d.fr2;
+X.nom=n?" "+n:"";X.ref=ref||"MG-……";X.suivi=SITE+"#suivi="+(ref||"");X.recu=SITE+"recu.html?ref="+(ref||"");X.ref1=f(window.MLREF||1000);
+X.frais=f1==f2?"Livraison : "+f(f1)+" partout au Mali":"Livraison : "+f(f1)+" à Bamako et Kati, "+f(f2)+" dans les autres villes";X.wave=" ou Wave";
+X.plien=pid?(window.QPL&&QPL[pid]?SITE+"p/"+QPL[pid]:SITE+"#p="+pid):"(choisis le produit en haut)";X.offre=X.on?"En ce moment : −"+X.pct+" % "+X.first+" avec le code "+X.code+" 🎁 Entre-le dans ton panier sur https://ast-store.com/"+(X.finl?" ("+X.finl.trim().replace(/\.$/,"").toLowerCase()+")":""):"Pas de code promo en ce moment, mais la livraison est offerte dès "+X.free+" d’achat.";
+X.grev=c.grev?" Et si tu as 30 secondes, un avis Google : "+c.grev:"";return X}
+function qrFill(t){var X=qrCtx();return String(t).replace(/\{(\w+)\}/g,function(m,a){return X[a]!=null?X[a]:m})}
+function qrR(){var q=($("qrQ").value||"").toLowerCase(),L=QRM.map(function(x,i){return [x.t,x.x,"m"+i]}).concat(QR.map(function(x,i){return [x[0],x[1],"b"+i]}));
+$("qrL").innerHTML=L.filter(function(x){return !q||(x[0]+" "+x[1]).toLowerCase().indexOf(q)>-1}).map(function(x){return '<button type="button" data-q="'+x[2]+'">'+(x[2][0]=="m"?"⭐ ":"")+esc(x[0])+'</button>'}).join("")||'<small>Aucune réponse ne correspond.</small>';
+[].forEach.call($("qrL").querySelectorAll("button"),function(b){b.onclick=function(){var k=b.dataset.q,t=k[0]=="m"?QRM[+k.slice(1)].x:QR[+k.slice(1)][1];$("qrX").value=qrFill(t);qrUp();$("qrX").focus();$("qrMsg").innerHTML=""}});
+$("qrMc").textContent=QRM.length?"("+QRM.length+")":"";$("qrM").innerHTML=QRM.length?QRM.map(function(x,i){return '<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>⭐ '+esc(x.t)+'</b><button class="btn gh" style="padding:6px 12px" type="button" data-qd="'+i+'">Retirer</button></div><small style="white-space:pre-wrap">'+esc(x.x)+'</small></div>'}).join(""):'<small>Écris un message, puis « ⭐ Garder comme ma réponse » pour le retrouver ici. Tu peux mettre {nom}, {ref}, {suivi}, {delai}… ils seront remplis tout seuls.</small>';
+[].forEach.call($("qrM").querySelectorAll("button[data-qd]"),function(b){b.onclick=function(){if(!confirm("Retirer cette réponse ?"))return;QRM.splice(+b.dataset.qd,1);qrStore("Réponse retirée.")}})}
+function qrUp(){$("qrW").href=waLink($("qrT").value,$("qrX").value)}
+async function qrStore(okm){var d=Object.assign({},CR[0]||{},{qr:QRM}),r=await sb.from("catalog").upsert({id:0,d:d}).select("id");if(r.error||!r.data||!r.data.length){$("qrMsg").innerHTML='<span class="bad">Non enregistré : '+esc(r.error?r.error.message:"accès refusé")+'</span>';return}CR[0]=d;$("qrMsg").innerHTML='<span class="ok">'+okm+'</span>';qrR()}
+function qrInit(){$("qrc").classList.remove("hide");QRM=((CR[0]||{}).qr||[]).filter(function(x){return x&&x.t&&x.x});
+$("qrP").innerHTML='<option value="">—</option>'+(CP||[]).filter(function(x){return !(CR[x.id]||{}).hide}).map(function(x){return '<option value="'+x.id+'">'+esc(x.n)+'</option>'}).join("");
+$("qrQ").oninput=qrR;$("qrX").oninput=$("qrT").oninput=qrUp;
+$("qrC").onclick=function(){var t=$("qrX").value;function ok(){$("qrMsg").innerHTML='<span class="ok">Message copié ✓ Colle-le dans WhatsApp.</span>'}try{navigator.clipboard.writeText(t).then(ok,function(){$("qrX").select();document.execCommand("copy");ok()})}catch(e){$("qrX").select();document.execCommand("copy");ok()}};
+$("qrS").onclick=function(){var x=$("qrX").value.trim();if(!x){$("qrMsg").innerHTML='<span class="bad">Écris d’abord le message.</span>';return}var t=prompt("Nom de cette réponse (ex. « Garantie », « Horaires ») :","");if(!t||!t.trim())return;if(QRM.length>=40){$("qrMsg").innerHTML='<span class="bad">40 réponses maximum.</span>';return}QRM.unshift({t:t.trim().slice(0,40),x:x.slice(0,1500)});qrStore("Réponse gardée ✓ Elle est en premier dans la liste.")};
+qrR();qrUp()}
 /* --- Réglages de la boutique : ligne 0 de catalog, d.cfg (lue par cfgApply() dans index.html) --- */
 var CFD=null,CFS={bs:[],nw:[],pm:[]};
 function cfDef(t){var g=function(re){var m=t.match(re);return m?m[1]:null};var sel={bs:[],nw:[],pm:[]};try{sel=JSON.parse(g(/var SEL=(\{[^\n]*?\}),GREV/).replace(/(\w+):/g,'"$1":'))}catch(e){}
@@ -565,7 +625,7 @@ CR[0]=d;cfSay("Réglages enregistrés ✓ Le site est à jour pour les clients."
 /* --- prix et stock (table catalog) --- */
 var CP=[],CIM={},CR={};
 async function ctLoad(){try{var t=await (await fetch("index.html?_="+Date.now())).text(),a=t.indexOf("var SZ1="),b=t.indexOf("\n];",t.indexOf("var P=[",a));
-var im=(t.match(/var IMT=(\{[^\n]*?\});/)||[])[1];if(im)CIM=JSON.parse(im);try{var fm=t.match(/var FID=\{pas:(\d+),palier:(\d+),val:(\d+)\}/);if(fm)window.MLFID={pas:+fm[1],palier:+fm[2],val:+fm[3]};var rm=t.match(/var REF=\{val:(\d+)/);if(rm)window.MLREF=+rm[1]}catch(e){}var im2=(t.match(/var IM=(\{[^\n]*?\});/)||[])[1];if(im2)VIM=JSON.parse(im2);
+var im=(t.match(/var IMT=(\{[^\n]*?\});/)||[])[1];if(im)CIM=JSON.parse(im);try{var pl=(t.match(/var PL=(\{[^\n]*?\});/)||[])[1];if(pl)window.QPL=JSON.parse(pl)}catch(e){}try{var fm=t.match(/var FID=\{pas:(\d+),palier:(\d+),val:(\d+)\}/);if(fm)window.MLFID={pas:+fm[1],palier:+fm[2],val:+fm[3]};var rm=t.match(/var REF=\{val:(\d+)/);if(rm)window.MLREF=+rm[1]}catch(e){}var im2=(t.match(/var IM=(\{[^\n]*?\});/)||[])[1];if(im2)VIM=JSON.parse(im2);
 var ca=(t.match(/var CATS=(\[[^\n]*?\]);/)||[])[1];if(ca)NCATS=JSON.parse(ca);CP=new Function(t.slice(a,b+3)+";return P")()}catch(e){$("cL").innerHTML='<small>Impossible de lire la liste des produits du site.</small>';return}
 var r=await sb.from("catalog").select("id,d");if(r.error){$("cL").innerHTML='<small>'+(/catalog/.test(r.error.message)?"Pas encore activé : lance outils/supabase-catalogue.sql dans Supabase.":"Erreur : "+esc(r.error.message))+'</small>';return}
 CR={};(r.data||[]).forEach(function(x){CR[x.id]=x.d||{}});CP=CP.filter(function(x){return !x.nw});Object.keys(CR).forEach(function(id){if(+id>=1000&&CR[id].np)CP.push(npObj(+id,CR[id].np))});ctR()}
@@ -704,7 +764,7 @@ M.innerHTML='<span class="ok">Code '+esc(k)+' créé ✓ : −'+p+' % sur '+(o?e
 
 /* ===== Navigation : accueil avec rubriques groupées, une rubrique affichée à la fois (#v=id) ===== */
 var NAV=[
-{g:"Commandes",it:[["odc","📦","Commandes","Voir les commandes, changer l’étape, reçus"],["occ","✍️","Créer une commande","Commande reçue sur WhatsApp ou en boutique"],["mgc","📨","Prévenir un client","Message WhatsApp prêt à envoyer"],["pkc","🛒","Paniers abandonnés","Relancer ceux qui n’ont pas commandé"]]},
+{g:"Commandes",it:[["odc","📦","Commandes","Voir les commandes, changer l’étape, reçus"],["occ","✍️","Créer une commande","Commande reçue sur WhatsApp ou en boutique"],["mgc","📨","Prévenir un client","Message WhatsApp prêt à envoyer"],["qrc","💬","Réponses rapides","Réponses prêtes aux questions fréquentes"],["pkc","🛒","Paniers abandonnés","Relancer ceux qui n’ont pas commandé"]]},
 {g:"Boutique et produits",it:[["ctc","🏷️","Prix et stock","Changer un prix, retirer un produit"],["cfc","⚙️","Réglages de la boutique","Livraison, offre, bandeau, À la une, avis Google"],["npc","➕","Ajouter un produit","Nouveau produit avec ses photos"],["pcc","🎟️","Codes promo","Créer, mettre en pause, supprimer"]]},
 {g:"Clients",it:[["acc","👤","Comptes clients","Inscrits, commandes, points fidélité"],["avc","⭐","Avis clients","Publier ou refuser les avis"],["rfc","🎁","Parrainages","Qui a invité qui"]]},
 {g:"Communication",it:[["psc","🔔","Notifications","Message sur le téléphone des clients"],["mlc","📧","E-mails aux inscrits","Écrire une campagne e-mail"],["vsc","📱","Visuels TikTok / Instagram","Image story avec le prix"]]},
@@ -723,18 +783,49 @@ if(v=="odc"&&st!=null){$("fS").value=st;$("fQ").value="";try{table()}catch(e){}}
 $("navS").value=v;var t=v=="home"?"Espace gérant":NV[v][2];document.title=t+" · AST Store";
 if(push!==false){var u="#v="+v;if(location.hash!=u)history.pushState(null,"",v=="home"?location.pathname:u)}window.scrollTo(0,0)}
 function navInit(){document.body.classList.add("in");$("odH").textContent="📦 Commandes";$("odP").textContent="Change l’étape d’une commande : le client la voit tout de suite sur « Suivre ma commande ». Filtre par étape pour voir ce qui reste à faire.";navUp();
-$("hmW").appendChild($("who").parentNode);
+$("hmW").appendChild($("who").parentNode);appR();
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-v]");if(b&&($("home").contains(b))){navGo(b.getAttribute("data-v"),b.hasAttribute("data-st")&&b.getAttribute("data-st")?b.getAttribute("data-st"):(b.classList.contains("hm-a")?"":null))}});
 $("navH").onclick=function(){navGo("home")};$("navS").onchange=function(){navGo(this.value,this.value=="odc"?"":null)};
 window.addEventListener("popstate",function(){var m=location.hash.match(/v=(\w+)/);navGo(m?m[1]:"home",null,false)});
 var m=location.hash.match(/v=(\w+)/);navGo(m?m[1]:"home",null,false)}
+
+/* ===== Appli gérant : installation (admin.webmanifest) + alertes de commande sur ce téléphone (push_admin_on) ===== */
+var GVAPID="BAnWTayR-heUNVBe9vj9FAzziHfsGXDh119TRNyGIXYwOSuPu5WVswQr1r8Dn0W0ATiMbo810twSq3KnZqE66Mc",gInst=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();gInst=e;try{appR()}catch(x){}});
+window.addEventListener("appinstalled",function(){gInst=null;try{appR()}catch(x){}});
+function appStd(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+function appIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1)}
+function appPushOk(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol=="https:"}
+function appOn(){try{return localStorage.getItem("ast_admpush")=="1"&&Notification.permission=="granted"}catch(e){return false}}
+function appKey(){var b=GVAPID.replace(/-/g,"+").replace(/_/g,"/"),p="=".repeat((4-b.length%4)%4),r=atob(b+p),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function appR(){var e=$("hmApp");if(!e)return;var st=appStd(),ios=appIOS(),on=appOn(),h="";
+if(st&&on){e.innerHTML='<div class="hm-app ok"><b>✅ Appli gérant installée · alertes de commande activées</b><div class="row"><button class="btn gh" type="button" id="apT">M’envoyer une notification test</button><button class="btn gh" type="button" id="apX">Couper les alertes</button></div><div class="msg" id="apM"></div></div>'}
+else{h='<div class="hm-app"><b>📲 Ton espace gérant en appli sur le téléphone</b><p>Une icône « AST Gérant » sur ton écran d’accueil, et une notification à chaque nouvelle commande.</p>';
+if(!st){if(gInst)h+='<div class="row"><button class="btn" type="button" id="apI">Installer l’appli</button></div>';
+else if(ios)h+='<ol><li>Ouvre cette page dans <b>Safari</b></li><li>Appuie sur <b>Partager</b> (carré avec une flèche ↑)</li><li>« <b>Sur l’écran d’accueil</b> » puis « Ajouter »</li><li>Ouvre l’appli <b>AST Gérant</b> et reviens ici pour activer les alertes</li></ol>';
+else h+='<ol><li>Ouvre le menu du navigateur <b>⋮</b> (Chrome)</li><li>« <b>Installer l’application</b> » ou « Ajouter à l’écran d’accueil »</li></ol>'}
+if(!on){if(!appPushOk())h+='<p>'+(ios&&!st?'Sur iPhone, les alertes marchent seulement depuis l’appli installée (étapes ci-dessus).':'Ce navigateur ne permet pas les notifications.')+'</p>';
+else h+='<div class="row"><button class="btn'+(st||!gInst?'':' gh')+'" type="button" id="apN">🔔 Recevoir les nouvelles commandes ici</button></div>'}
+else h+='<p>🔔 Alertes de commande activées sur ce navigateur. <a href="#" id="apT2">Test</a> · <a href="#" id="apX2">Couper</a></p>';
+e.innerHTML=h+'<div class="msg" id="apM"></div></div>'}
+var b;if(b=$("apI"))b.onclick=function(){gInst.prompt();gInst.userChoice.then(function(){gInst=null;appR()})};
+if(b=$("apN"))b.onclick=function(){appSub(this)};
+[["apT",appTest],["apT2",appTest],["apX",appOff],["apX2",appOff]].forEach(function(x){var el=$(x[0]);if(el)el.onclick=function(ev){ev.preventDefault();x[1](el)}})}
+function apSay(t,ok){var m=$("apM");if(m)m.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
+async function appSub(b){b.disabled=true;try{var p=await Notification.requestPermission();if(p!="granted"){b.disabled=false;apSay("Notifications refusées. Autorise-les dans les réglages du téléphone (Notifications → AST Gérant / navigateur), puis réessaie.",false);return}
+var reg=await navigator.serviceWorker.register("sw.js");reg=await navigator.serviceWorker.ready;var sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey()});
+var r=await sb.rpc("push_admin_on",{sub:sub.toJSON()});if(r.error||r.data!="ok")throw new Error(r.error?r.error.message:"refusé");
+localStorage.setItem("ast_admpush","1");appR();apSay("Alertes activées ✓ Tu vas recevoir une notification test.",true);sb.rpc("push_admin_test")}
+catch(e){b.disabled=false;apSay("Impossible d’activer : "+esc(e.message||e),false)}}
+async function appTest(){var r=await sb.rpc("push_admin_test");apSay(r.error?"Erreur : "+esc(r.error.message):"Notification envoyée ✓ Elle arrive dans quelques secondes.",!r.error)}
+async function appOff(){try{var reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sb.rpc("push_admin_stop",{ep:sub.endpoint})}catch(e){}localStorage.removeItem("ast_admpush");appR();apSay("Alertes coupées sur ce téléphone.",true)}
 /* Compteurs : commandes, avis à valider, paniers à relancer */
 (function(){var _t=table;table=function(){_t.apply(this,arguments);if(document.body.classList.contains("in"))navUp()};
 var _c=ckR;ckR=function(){_c.apply(this,arguments);navC.pkc=(window.cks||[]).filter(function(c){return !c.relanced_at}).length;if(document.body.classList.contains("in"))navUp()};
 var _a=avLoad;avLoad=function(){return Promise.resolve(_a.apply(this,arguments)).then(function(){if($("aF").value=="attente"){navC.avc=(window.avs||[]).length;if(document.body.classList.contains("in"))navUp()}})}})();
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
 async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();mlTpInit();vsFill();pcOpts();pcLoad();npInit();psFill();ocInit();cfInit()});$("psc").classList.remove("hide");psLoad();$("psG").onclick=function(){psSend(this)};$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("acc").classList.remove("hide");$("ucQ").oninput=acR;$("ucO").onchange=acR;acLoad();$("wrB").onclick=function(){wrSend(this)};$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;navInit();await refresh()}
+async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();mlTpInit();vsFill();pcOpts();pcLoad();npInit();psFill();ocInit();cfInit().then(qrInit)});$("psc").classList.remove("hide");psLoad();$("psG").onclick=function(){psSend(this)};$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("acc").classList.remove("hide");$("ucQ").oninput=acR;$("ucO").onchange=acR;acLoad();$("wrB").onclick=function(){wrSend(this)};$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;navInit();await refresh()}
 (async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
 sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};

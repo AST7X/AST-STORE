@@ -1,4 +1,4 @@
-// AST Store : envoi des notifications Web Push aux clients.
+// AST Store : envoi des notifications Web Push aux clients (et au gérant : corps « adm »).
 // Appelée par la base (public.push_send via pg_net) avec l'en-tête x-push-key = Vault « push_secret ».
 // Les clés VAPID sont lues dans le Vault par public.push_cfg() (réservée à service_role).
 import webpush from "npm:web-push@3.6.7";
@@ -20,7 +20,9 @@ Deno.serve(async (req) => {
   const title = String(b.title || "AST Store").slice(0, 60), body = String(b.body || "").slice(0, 180);
   const url = /^https:\/\/ast-store\.com\//.test(b.url || "") ? b.url : "https://ast-store.com/";
   let q = sb.from("push_subs").select("endpoint,p256dh,auth");
-  if (!b.all) {
+  if (b.adm) {
+    q = q.eq("adm", true); // téléphones du gérant (outils/supabase-push-gerant.sql)
+  } else if (!b.all) {
     const ors: string[] = [];
     if (b.uid && /^[0-9a-f-]{36}$/.test(b.uid)) ors.push(`user_id.eq.${b.uid}`);
     if (b.ref && /^MG-[A-Z0-9]{4,12}$/.test(b.ref)) ors.push(`refs.cs.{${b.ref}}`);
