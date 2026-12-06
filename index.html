@@ -549,15 +549,17 @@ if(d.out!=null)x.out=!!d.out;
 if(d.co)x.cols.forEach(function(c,k){c.out=d.co.indexOf(k)>-1})})}
 /* Réglages de la boutique (admin.html > ⚙️ Réglages) : ligne 0 de la table catalog, d.cfg */
 var CFG0=null;
-function cfgApply(c){if(!CFG0)CFG0={fr:[FRAIS[1],FRAIS[2]],free:FREE,delai:DELAI,off:{fin:OFFRE.fin,txt:OFFRE.txt,code:OFFRE.code},po:PROMOS[OFFRE.code]?JSON.parse(JSON.stringify(PROMOS[OFFRE.code])):null,an:AN.slice(2),sel:JSON.parse(JSON.stringify(SEL)),grev:GREV};
-var o=CFG0;FRAIS[1]=o.fr[0];FRAIS[2]=o.fr[1];FREE=o.free;DELAI=o.delai;delete PROMOS[OFFRE.code];OFFRE.fin=o.off.fin;OFFRE.txt=o.off.txt;OFFRE.code=o.off.code;if(o.po)PROMOS[OFFRE.code]=JSON.parse(JSON.stringify(o.po));SEL=JSON.parse(JSON.stringify(o.sel));GREV=o.grev;var an=o.an;
+function cfgApply(c){if(!CFG0)CFG0={gar:GAR.j,fr:[FRAIS[1],FRAIS[2]],free:FREE,delai:DELAI,off:{fin:OFFRE.fin,txt:OFFRE.txt,code:OFFRE.code},po:PROMOS[OFFRE.code]?JSON.parse(JSON.stringify(PROMOS[OFFRE.code])):null,an:AN.slice(2),sel:JSON.parse(JSON.stringify(SEL)),grev:GREV};
+var o=CFG0;FRAIS[1]=o.fr[0];FRAIS[2]=o.fr[1];FREE=o.free;DELAI=o.delai;delete PROMOS[OFFRE.code];OFFRE.fin=o.off.fin;OFFRE.txt=o.off.txt;OFFRE.code=o.off.code;if(o.po)PROMOS[OFFRE.code]=JSON.parse(JSON.stringify(o.po));SEL=JSON.parse(JSON.stringify(o.sel));GREV=o.grev;GAR={j:o.gar,t:garT(o.gar)};var an=o.an;
 c=c||{};var n=function(v){v=Math.round(+v);return isFinite(v)&&v>=0?v:null};
 if(n(c.fr1)!=null)FRAIS[1]=n(c.fr1);if(n(c.fr2)!=null)FRAIS[2]=n(c.fr2);if(n(c.free))FREE=n(c.free);if(c.delai)DELAI=String(c.delai).slice(0,40);
 if(c.off){delete PROMOS[OFFRE.code];var k=String(c.off.code||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,20),pc=n(c.off.pct);if(c.off.on&&k&&pc&&pc<=90){OFFRE.code=k;OFFRE.txt=String(c.off.txt||"Offre du moment").slice(0,40);OFFRE.fin=c.off.fin||"";PROMOS[k]={pct:pc,first:c.off.first?1:0};if(OFFRE.fin)PROMOS[k].fin=OFFRE.fin}}
 if(c.an&&c.an.length)an=c.an.map(function(t){return String(t).slice(0,90)}).filter(Boolean);
+var gj=n(c.gar);if(gj&&gj>=7&&gj<=365)GAR={j:gj,t:garT(gj)};
 if(c.sel)["bs","nw","pm"].forEach(function(k){if(Array.isArray(c.sel[k]))SEL[k]=c.sel[k].map(Number)});
 if(/^https:\/\/(g\.page|maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+|search\.google\.com|goo\.gl)\//.test(c.grev||""))GREV=c.grev;
-AN.length=0;AN.push("Livraison au Mali en "+DELAI+" 🚚","Livraison offerte dès "+f(FREE)+" 🎁");an.forEach(function(t){AN.push(t)});ai=0;try{ann(0);cdTick()}catch(e){}}
+AN.length=0;AN.push("Livraison au Mali en "+DELAI+" 🚚","Livraison offerte dès "+f(FREE)+" 🎁");an.forEach(function(t){AN.push(t)});ai=0;try{ann(0);cdTick()}catch(e){}try{if($("v-info")&&$("v-info").innerHTML)infoR();if($("v-faq")&&$("v-faq").innerHTML)faqR()}catch(e){}}
+function garT(j){j=+j;return j==7?"1 semaine":j%7==0&&j<=28?(j/7)+" semaines":j==30?"1 mois":j%30==0&&j<360?(j/30)+" mois":j==365?"1 an":j+" jours"}
 function catLoad(){var c=null;try{c=JSON.parse(localStorage.getItem("ast_cat")||"null")}catch(e){}try{if(c)catApply(c)}catch(e){}
 if(!SB_URL||!window.fetch)return;
 fetch(SB_URL+"/rest/v1/catalog?select=id,d",{headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY}}).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(rows){var t=JSON.stringify(rows);if(t==JSON.stringify(c))return;try{localStorage.setItem("ast_cat",t)}catch(e){}catApply(rows);seoLD();
