@@ -74,6 +74,7 @@ body:not(.in) #nav,body:not(.in) #home,body:not(.in) .card:not(#odc){display:non
 #nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:10px 0;margin:0 0 4px;background:var(--bg);border-bottom:1px solid var(--ln)}
 #nav .btn{padding:10px 14px;flex:none}#nav select{flex:1;min-width:0;padding:10px 12px}
 body.vh #nav{display:none!important}
+.offb{margin:8px 0;padding:10px 14px;border-radius:14px;border:1px solid var(--ln2);background:var(--sf2);font-size:.88rem;line-height:1.4}.offb b{display:block}.offb button{margin-top:6px;border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
 .hm-g{margin:20px 0 0}.hm-g h3{margin:0 0 10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
 .hm-l{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:760px){.hm-l{grid-template-columns:1fr 1fr}}@media(max-width:400px){.hm-t{padding:12px 12px 11px;min-height:0}.hm-t small{font-size:.74rem}}
 .hm-t{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px 14px 13px;color:var(--tx);font:inherit;cursor:pointer;min-height:92px}
@@ -92,6 +93,7 @@ body.vh #nav{display:none!important}
 <body>
 <div class="w">
 <header><div><h1>Espace gérant</h1><small>AST Store · page privée, non référencée</small></div><a class="btn gh" href="./">← Boutique</a></header>
+<div id="offB" class="offb hide" role="status"></div>
 <nav id="nav"><button type="button" class="btn gh" id="navH">🏠 Accueil</button><select id="navS" aria-label="Aller à une rubrique"></select></nav>
 <section id="home"><div id="hmApp"></div><div class="hm-td" id="hmTd"></div><div id="hmG"></div><div id="hmW"></div></section>
 
@@ -426,20 +428,21 @@ $("tb").innerHTML=h||'<tr><td colspan="5"><small>Aucune commande à afficher.</s
 [].forEach.call($("tb").querySelectorAll("select"),function(s){s.onchange=function(){save(s.getAttribute("data-id"),s.value,s)}});
 [].forEach.call($("tb").querySelectorAll(".nx"),function(b){b.onclick=function(){next(b.getAttribute("data-id"),b.getAttribute("data-st"),b)}});
 [].forEach.call($("tb").querySelectorAll(".tkb"),function(b){b.onclick=function(){var i=$("tb").querySelector('.tk[data-id="'+b.getAttribute("data-id")+'"]');saveTk(b.getAttribute("data-id"),i.value.trim(),b)}})}
-async function saveTk(id,tk,el){el.disabled=true;var cur=rows.filter(function(o){return String(o.id)==String(id)})[0]||{},up={tracking:tk||null},adv=tk&&/^(Envoyée sur WhatsApp|Paiement confirmé|Commandée chez le fournisseur)$/.test(cur.status||"Envoyée sur WhatsApp");if(adv)up.status="En route vers le Mali";var r=await sb.from("orders").update(up).eq("id",id).select();el.disabled=false;
+async function saveTk(id,tk,el){el.disabled=true;var cur=rows.filter(function(o){return String(o.id)==String(id)})[0]||{},up={tracking:tk||null},adv=tk&&/^(Envoyée sur WhatsApp|Paiement confirmé|Commandée chez le fournisseur)$/.test(cur.status||"Envoyée sur WhatsApp");if(adv)up.status="En route vers le Mali";var r=await ordUp(id,up);el.disabled=false;
 if(r.error&&/tracking/i.test(r.error.message)){say("Code non enregistré : ajoute d’abord la colonne dans Supabase (SQL Editor) : alter table orders add column tracking text;",false);return}
 if(r.error||!r.data||!r.data.length){say("Code non enregistré : ton compte n’a pas encore le droit de modifier les commandes.",false);return}
 rows.forEach(function(o){if(String(o.id)==String(id)){o.tracking=tk||null;if(adv)o.status=up.status}});stats();table();say(tk?"Code de suivi enregistré ✓"+(adv?" Étape passée à « En route vers le Mali ».":"")+" Le client le voit dans « Suivre ma commande ». Pense à le prévenir.":"Code de suivi retiré.",true)}
 /* Plus de remboursement dès que la commande est passée chez le fournisseur */
 function noRefund(st){var i=FLOW.indexOf(st||"");return i>=2}
-async function save(id,st,el,w){var cur=rows.filter(function(o){return String(o.id)==String(id)})[0];if(/rembours/i.test(st)&&cur&&noRefund(cur.status)){if(w)w.close();say("Impossible : cette commande est déjà passée chez le fournisseur, elle ne peut plus être remboursée.",false);table();return false}el.disabled=true;var r=await sb.from("orders").update({status:st}).eq("id",id).select();el.disabled=false;
+async function save(id,st,el,w){var cur=rows.filter(function(o){return String(o.id)==String(id)})[0];if(/rembours/i.test(st)&&cur&&noRefund(cur.status)){if(w)w.close();say("Impossible : cette commande est déjà passée chez le fournisseur, elle ne peut plus être remboursée.",false);table();return false}el.disabled=true;var r=await ordUp(id,{status:st});el.disabled=false;
 if(r.error||!r.data||!r.data.length){if(w)w.close();say("Étape non enregistrée : ton compte n’a pas encore le droit de modifier les commandes.",false);await refresh();return false}
 var o0=null;rows.forEach(function(o,i){if(String(o.id)==String(id)){rows[i]=Object.assign(o,r.data[0]);o0=rows[i]}});stats();table();
 if(w&&o0){w.location.href=waLink(telOf(o0),build(o0.ref,(o0.name||"").split(" ")[0],st,o0.tracking));say("Étape « "+esc(st)+" » enregistrée ✓ WhatsApp s’ouvre avec le message pour le client : il n’y a plus qu’à appuyer sur Envoyer.",true)}
 else say("Étape enregistrée ✓ Pense à prévenir le client (bouton « Prévenir »).",true);return true}
 /* Étape suivante en un geste : enregistre puis ouvre WhatsApp avec le message prêt (fenêtre ouverte tout de suite pour ne pas être bloquée) */
 function next(id,st,b){var w=null;try{w=window.open("about:blank","_blank")}catch(e){}save(id,st,b,w)}
-async function refresh(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(r.error){say("Impossible de lire les commandes : "+esc(r.error.message),false);rows=[]}else rows=r.data||[];stats();table();}
+async function refresh(){var r;try{r=await sb.from("orders").select("*").order("created_at",{ascending:false})}catch(e){r={error:e}}
+if(r.error){var c=offGet();if(c&&offNet(r.error)){rows=c.rows;offSt.at=c.at;offApply()}else{say("Impossible de lire les commandes : "+esc(r.error.message||r.error),false);rows=[]}}else{rows=r.data||[];offPut();offSt.at=null;offApply()}stats();table();offR()}
 /* --- avis clients --- */
 var avs=[];function aSay(t,ok){$("aMsg").innerHTML='<span class="'+(ok?'ok':'bad')+'">'+t+'</span>'}
 var AST={attente:"À valider",publie:"Publié",refuse:"Refusé"};
@@ -876,10 +879,10 @@ clSay(tk?"Code de suivi enregistré sur tout le colis ✓ Chaque client le voit 
 async function clGo(p,st,b){var ti=FLOW.indexOf(st),os=clOf(p.id).filter(function(o){return !clDead(o)}),mv=os.filter(function(o){var i=clIdx(o);return i>=1&&i<ti}),un=os.filter(function(o){return clIdx(o)<1}).length;
 if(!mv.length){clSay(un&&un==os.length?"Les commandes de ce colis ne sont pas encore payées : passe-les d’abord à « Paiement confirmé ».":"Toutes les commandes payées de ce colis sont déjà à « "+esc(st)+" » ou plus loin.",false);return}
 if(!confirm("Passer "+mv.length+" commande"+(mv.length>1?"s":"")+" à « "+st+" » ? Chaque client sera prévenu par e-mail et notification (s’il les a)."))return;
-b.disabled=true;var up={status:st};if(p.tracking)up.tracking=p.tracking;var r=await sb.from("orders").update(up).in("id",mv.map(function(o){return o.id})).select();b.disabled=false;
+b.disabled=true;var up={status:st};if(p.tracking)up.tracking=p.tracking;var dd=[],er=null;for(var mi=0;mi<mv.length;mi++){var x=await ordUp(mv[mi].id,up);if(x.data&&x.data[0])dd.push(x.data[0]);else er=x.error}var r={data:dd,error:dd.length?null:er};b.disabled=false;
 if(r.error||!r.data||!r.data.length){clSay("Non enregistré : "+esc(r.error?r.error.message:"ton compte n’a pas le droit de modifier les commandes."),false);return}
 r.data.forEach(function(d){rows.forEach(function(o,i){if(String(o.id)==String(d.id))rows[i]=Object.assign(o,d)})});
-await sb.from("parcels").update({status:st,closed:st=="Livrée"&&os.every(function(o){return o.status=="Livrée"})}).eq("id",p.id);
+try{await sb.from("parcels").update({status:st,closed:st=="Livrée"&&os.every(function(o){return o.status=="Livrée"})}).eq("id",p.id)}catch(e){}
 clWa[p.id]=r.data.map(function(o){return {t:"💬 "+((o.name||"").split(" ")[0]||o.ref)+" · "+o.ref,u:waLink(telOf(o),build(o.ref,(o.name||"").split(" ")[0],st,o.tracking))}});
 clSay(r.data.length+" commande"+(r.data.length>1?"s":"")+" passée"+(r.data.length>1?"s":"")+" à « "+esc(st)+" » ✓ E-mails et notifications partent tout seuls. Tu peux aussi prévenir chaque client sur WhatsApp ci-dessous."+(un?" ("+un+" non payée"+(un>1?"s":"")+" laissée"+(un>1?"s":"")+" de côté.)":""),true);
 stats();table();clLoad()}
@@ -888,11 +891,43 @@ stats();table();clLoad()}
 var _rf=refresh;refresh=async function(){await _rf.apply(this,arguments);clR()};
 var _c=ckR;ckR=function(){_c.apply(this,arguments);navC.pkc=(window.cks||[]).filter(function(c){return !c.relanced_at}).length;if(document.body.classList.contains("in"))navUp()};
 var _a=avLoad;avLoad=function(){return Promise.resolve(_a.apply(this,arguments)).then(function(){if($("aF").value=="attente"){navC.avc=(window.avs||[]).length;if(document.body.classList.contains("in"))navUp()}})}})();
+/* ===== Hors ligne : commandes gardées sur le téléphone, changements envoyés au retour du réseau (sw.js garde la page) ===== */
+var offSt={at:null,err:""},offBusy=false;
+function offNet(e){var m=String((e&&(e.message||e.details))||e||"");return navigator.onLine===false||/fetch|network|load failed|timed? ?out|abort|connexion/i.test(m)}
+function offGet(){try{var c=JSON.parse(localStorage.getItem("ast_admrows")||"null");return c&&c.rows?c:null}catch(e){return null}}
+function offPut(){try{localStorage.setItem("ast_admrows",JSON.stringify({at:Date.now(),rows:rows.slice(0,600)}))}catch(e){}}
+function offQ(){try{return JSON.parse(localStorage.getItem("ast_admq")||"[]")}catch(e){return []}}
+function offSet(q){if(q.length)localStorage.setItem("ast_admq",JSON.stringify(q));else localStorage.removeItem("ast_admq")}
+function offApply(){offQ().forEach(function(it){rows.forEach(function(o){if(String(o.id)==String(it.id))Object.assign(o,it.up)})})}
+function offUser(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)){var j=JSON.parse(localStorage.getItem(k));if(j&&j.user&&j.user.id)return j.user}}}catch(e){}return null}
+function offD(t){var d=new Date(t);return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
+function offR(){var B=$("offB");if(!B)return;var q=offQ(),n=q.length,h="";
+if(offSt.at||navigator.onLine===false)h+='<b>📴 Hors ligne</b>'+(offSt.at?'Commandes telles qu’elles étaient le '+esc(offD(offSt.at))+'. ':'')+'Tu peux changer les étapes : elles partiront dès que le réseau revient.';
+if(n)h+=(h?'<br>':'')+'<b>⏳ '+n+' changement'+(n>1?"s":"")+' en attente d’envoi</b>'+q.slice(0,4).map(function(it){var o=rows.filter(function(x){return String(x.id)==String(it.id)})[0];return esc((o&&o.ref)||("#"+it.id))+" → "+esc(it.up.status||("suivi "+(it.up.tracking||"retiré")))}).join(" · ")+(n>4?" …":"")+(offSt.err?'<br><small>Dernier essai refusé : '+esc(offSt.err)+'</small><br><button type="button" id="offX">Abandonner ces changements</button>':'')+(navigator.onLine!==false?' <button type="button" id="offG">Envoyer maintenant</button>':'');
+B.innerHTML=h;B.classList.toggle("hide",!h);if($("offG"))$("offG").onclick=offFlush;if($("offX"))$("offX").onclick=function(){if(confirm("Abandonner les changements pas encore envoyés ?")){offSet([]);offSt.err="";refresh()}}}
+async function ordUp(id,up){if(navigator.onLine!==false&&!offQ().length){try{var r=await sb.from("orders").update(up).eq("id",id).select();if(!r.error||!offNet(r.error))return r}catch(e){}}
+var q=offQ();q.push({id:id,up:up,at:Date.now()});offSet(q);var o=rows.filter(function(x){return String(x.id)==String(id)})[0]||{id:id};
+setTimeout(function(){say("📴 Pas de réseau : changement gardé sur ce téléphone. Il partira tout seul dès que le réseau revient (le client sera prévenu à ce moment-là).",true);offR()},60);return {data:[Object.assign({},o,up)],error:null,queued:true}}
+async function offFlush(){if(offBusy||navigator.onLine===false||!sb)return;var q=offQ();if(!q.length)return;offBusy=true;var n=0;try{await sb.auth.getSession()}catch(e){}
+while(q.length){var it=q[0],r;try{r=await sb.from("orders").update(it.up).eq("id",it.id).select()}catch(e){r={error:e}}
+if(r.error){offSt.err=offNet(r.error)?"":String(r.error.message||r.error);break}
+offSt.err="";q.shift();offSet(q);n++}
+offBusy=false;offR();if(n){say("✓ "+n+" changement"+(n>1?"s":"")+" fait"+(n>1?"s":"")+" hors ligne envoyé"+(n>1?"s":"")+". Les clients sont prévenus.",true);refresh()}}
+window.addEventListener("online",function(){offFlush();if(sb&&document.body.classList.contains("in"))refresh()});
+window.addEventListener("offline",offR);setInterval(offFlush,30000);
+/* Garde la page et la base de connexion sur le téléphone pour l’ouvrir sans réseau */
+(function(){try{if(!("serviceWorker" in navigator)||location.protocol.indexOf("http")!=0)return;navigator.serviceWorker.register("sw.js").catch(function(){});
+if(!window.caches||navigator.onLine===false)return;window.addEventListener("load",function(){setTimeout(function(){caches.open("ast-adm-1").then(function(c){
+fetch(location.pathname,{cache:"no-store"}).then(function(r){if(r.ok)return c.put("/admin.html",r.redirected?new Response(r.body,{status:r.status,statusText:r.statusText,headers:r.headers}):r)}).catch(function(){});
+["config.js","admin.webmanifest"].forEach(function(u){fetch(u,{cache:"no-store"}).then(function(r){if(r.ok)c.put("/"+u,r)}).catch(function(){})});
+var L="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";c.match(L).then(function(m){if(!m)fetch(L,{mode:"no-cors"}).then(function(r){c.put(L,r)}).catch(function(){})})})},2500)})}catch(e){}})();
 /* Accès réservé au seul compte gérant : la base (fonction is_admin) décide, aucun e-mail écrit ici */
-async function isAdm(){try{var r=await sb.rpc("is_admin");return !r.error&&r.data===true}catch(e){return false}}
-async function enterAdm(u){if(!(await isAdm())){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();mlTpInit();vsFill();pcOpts();pcLoad();npInit();psFill();ocInit();cfInit().then(qrInit)});$("clc").classList.remove("hide");$("clN").placeholder="ex. "+clDef();$("clG").onclick=function(){clNew(this)};$("psc").classList.remove("hide");psLoad();$("psG").onclick=function(){psSend(this)};$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("acc").classList.remove("hide");$("ucQ").oninput=acR;$("ucO").onchange=acR;acLoad();$("wrB").onclick=function(){wrSend(this)};$("bkB").onclick=function(){bkSend(this)};$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;navInit();await refresh();clLoad()}
-(async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">La base de données n’est pas configurée sur ce site (fichier config.js).</p>';return}
-sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);
+async function isAdm(){try{var r=await sb.rpc("is_admin");if(r.error&&offNet(r.error))return "net";return !r.error&&r.data===true}catch(e){return "net"}}
+async function enterAdm(u){var ad=await isAdm();if(ad===true)localStorage.setItem("ast_admok",u.id);else if(ad==="net"&&localStorage.getItem("ast_admok")==u.id)ad=true;
+if(ad==="net"){$("lg").classList.remove("hide");say("Pas de réseau : connecte-toi une première fois avec du réseau sur ce téléphone.",false);return}
+if(ad!==true){await sb.auth.signOut();$("lg").classList.remove("hide");$("adm").classList.add("hide");say("Accès refusé : ce compte n’est pas le compte gérant.",false);return}$("lMsg").innerHTML="";$("pkc").classList.remove("hide");$("ctc").classList.remove("hide");$("cQ").oninput=ctR;ctLoad().then(function(){mlPrFill();mlTpInit();vsFill();pcOpts();pcLoad();npInit();psFill();ocInit();cfInit().then(qrInit)});$("clc").classList.remove("hide");$("clN").placeholder="ex. "+clDef();$("clG").onclick=function(){clNew(this)};$("psc").classList.remove("hide");psLoad();$("psG").onclick=function(){psSend(this)};$("pcc").classList.remove("hide");$("pcG").onclick=pcSave;$("acc").classList.remove("hide");$("ucQ").oninput=acR;$("ucO").onchange=acR;acLoad();$("wrB").onclick=function(){wrSend(this)};$("bkB").onclick=function(){bkSend(this)};$("vsc").classList.remove("hide");$("vsP").onchange=vsCols;$("vsC").onchange=vsDraw;$("vsL").onchange=vsDraw;$("vsD").onclick=function(){vsBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=vsName();document.body.appendChild(a);a.click();a.remove();$("vsMsg").innerHTML='<span class="ok">Image téléchargée ✓</span>'})};$("vsS").onclick=function(){vsBlob(function(bl){var fl=new File([bl],vsName(),{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:"Commande sur ast-store.com"}).catch(function(){});else $("vsD").click()})};$("mlc").classList.remove("hide");mlLoad();$("mlT").onclick=function(){mlSend(true,this)};$("mlG").onclick=function(){mlSend(false,this)};watchNew();setInterval(watchNew,45000);try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}$("kF").onchange=ckR;ckLoad();$("rfc").classList.remove("hide");rfLoad();$("stc").classList.remove("hide");$("avc").classList.remove("hide");$("aF").onchange=avLoad;avLoad();window.__uid=u.id;$("lg").classList.add("hide");$("adm").classList.remove("hide");$("who").textContent="Connecté : "+u.email;navInit();await refresh();clLoad();offFlush()}
+(async function(){var ok=await loadSB();if(!ok){$("lg").innerHTML='<p class="m">'+(navigator.onLine===false||(C.SB_URL&&C.SB_KEY)?'📴 Pas de réseau. Ouvre l’espace gérant une fois avec du réseau sur ce téléphone : ensuite il marchera aussi hors ligne.':'La base de données n’est pas configurée sur ce site (fichier config.js).')+'</p>';return}
+sb=window.supabase.createClient(C.SB_URL,C.SB_KEY);var s=(await sb.auth.getSession()).data.session;if(s&&s.user)enterAdm(s.user);else{var su=offUser();if(su)enterAdm(su)}
 $("lB").onclick=async function(){var r=await sb.auth.signInWithPassword({email:$("lE").value.trim(),password:$("lP").value});if(r.error){say("Connexion impossible : vérifie l’e-mail et le mot de passe.",false);return}$("lMsg").innerHTML="";enterAdm(r.data.user)};
 $("rB").onclick=function(){pvC={};srcC={};refresh();ckLoad();rfLoad()};$("oB").onclick=async function(){await sb.auth.signOut();location.reload()};
 $("fQ").oninput=table;$("fS").onchange=table})();
