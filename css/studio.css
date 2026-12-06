@@ -707,3 +707,7 @@ html{touch-action:pan-x pan-y pinch-zoom}
 .pshb p{margin:6px 0 10px;font-size:.9rem;color:var(--mut)}.pshb .btn{width:100%}.pshb.on small{display:block;color:var(--mut);margin-top:4px}
 /* Lien reçu (trkCard) */
 .trkrc{display:block;text-align:center;margin:10px 0;padding:12px;border:1px solid var(--ln,#ddd);border-radius:14px;font-weight:700;color:var(--tx);text-decoration:none;background:var(--sf,#fff)}
+
+/* Avis Google dans « Suivre ma commande » (commande livrée) */
+.trkgr{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:12px 14px;border:1px solid var(--ln,#0002);border-radius:14px;background:var(--sf);color:var(--tx);text-decoration:none}
+.trkgr>span:first-child{font-size:1.3rem}.trkgr>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}.trkgr small{color:var(--mut);font-size:.78rem}.trkgr i{font-style:normal;font-size:1.3rem;color:var(--mut)}
