@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable | AST Store</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon-192.png?v=4" type="image/png">
+<!-- AST Store : page servie par Cloudflare Pages pour toute adresse qui n'existe pas.
+     Les suggestions viennent de /sitemap.xml (pages produits p/ et catégories boutique/) : rien à mettre à jour quand un produit change. -->
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#111;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:560px;margin:0 auto;padding:22px 20px 48px}
+.top{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700;letter-spacing:-.01em}.top img{width:34px;height:34px;border-radius:9px}
+.big{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:44px 0 8px;color:#d2d2d7}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0 0 18px;color:#6e6e73}
+.s{display:flex;gap:8px;margin:0 0 22px}.s input{flex:1;min-width:0;font:inherit;padding:13px 16px;border:1px solid #d2d2d7;border-radius:14px;background:#f5f5f7;color:#111;-webkit-appearance:none}
+.s input:focus{outline:2px solid #111;outline-offset:1px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem inherit;font-family:inherit;padding:13px 20px;border-radius:999px;border:1px solid #111;background:#111;color:#fff;text-decoration:none;cursor:pointer}
+.b.g{background:none;color:#111;border-color:#d2d2d7}.b.wa{background:#25d366;border-color:#25d366;color:#fff}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#6e6e73;margin:26px 0 10px}
+.l{display:grid;gap:8px}.l a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid #e5e5ea;border-radius:14px;text-decoration:none;color:#111;font-weight:600}
+.l a:after{content:"→";color:#6e6e73;font-weight:400}.l a:active{background:#f5f5f7}
+.r{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+</style></head><body><div class="w">
+<a class="top" href="/"><img src="/icon-192.png?v=4" alt="">ast.store</a>
+<div class="big" aria-hidden="true">404</div>
+<h1>Cette page n’existe pas (ou plus)</h1>
+<p>Le lien est peut-être mal écrit, ou le produit a changé de nom. Cherche-le ici :</p>
+<form class="s" id="f"><input id="q" type="search" enterkeyhint="search" placeholder="ex. souris, clavier, PS5…" aria-label="Rechercher un produit"><button class="b" type="submit">Chercher</button></form>
+<div id="sg" hidden><h2>Tu cherchais peut-être</h2><div class="l" id="sgl"></div></div>
+<h2>Les rayons</h2>
+<div class="l" id="cat">
+<a href="/boutique/souris-gaming-bamako">Souris gaming</a>
+<a href="/boutique/clavier-gaming-mali">Claviers gaming</a>
+<a href="/boutique/casque-gaming-bamako">Casques et écouteurs</a>
+<a href="/boutique/tapis-de-souris-bamako">Tapis de souris</a>
+<a href="/boutique/accessoires-manette-ps5-mali">Accessoires manette</a>
+<a href="/boutique/carte-playstation-mali">Cartes cadeaux</a>
+</div>
+<div class="r"><a class="b" href="/">Aller à la boutique</a><a class="b wa" href="https://wa.me/22379303841?text=Bonjour%20AST%20Store%2C%20je%20cherche%20un%20produit%20%3A%20">Demander sur WhatsApp</a></div>
+</div>
+<script>
+(function(){
+var path=decodeURIComponent(location.pathname||"").toLowerCase().replace(/\.html?$/,"").replace(/\/+$/,"");
+var words=path.split(/[\/\-_. ]+/).filter(function(w){return w&&w.length>1&&!/^(p|boutique|www|html|ast|store)$/.test(w)});
+var q=document.getElementById("q");q.value=words.join(" ");
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var v=q.value.trim();location.href="/"+(v?"#q="+encodeURIComponent(v):"")};
+function nm(s){return s.replace(/-/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()}).replace(/(\d)he\b/gi,"$1HE").replace(/\bPs5\b/g,"PS5").replace(/\bV Bucks\b/,"V-Bucks")}
+function lev(a,b){if(a==b)return 0;var m=[],i,j;for(i=0;i<=b.length;i++)m[i]=[i];for(j=0;j<=a.length;j++)m[0][j]=j;for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]==a[j-1]?0:1));return m[b.length][a.length]}
+function score(slug){var sw=slug.split("-"),s=0;words.forEach(function(w){var best=0;sw.forEach(function(x){if(x==w)best=Math.max(best,3);else if(x.length>2&&(x.indexOf(w)==0||w.indexOf(x)==0))best=Math.max(best,2);else if(w.length>3&&lev(w,x)<=(w.length>6?2:1))best=Math.max(best,2)});s+=best});
+var flat=slug.replace(/-/g,""),pf=words.join("");if(pf.length>3&&(flat.indexOf(pf)>-1||lev(pf,flat)<=2))s+=3;return s}
+if(!words.length)return;
+fetch("/sitemap.xml").then(function(r){return r.text()}).then(function(t){
+var u=[];t.replace(/<loc>https:\/\/ast-store\.com\/(p|boutique)\/([a-z0-9-]+)<\/loc>/g,function(_,d,s){u.push({d:d,s:s,sc:score(s)+(d=="p"?.5:0)})});
+var top=u.filter(function(x){return x.sc>=2}).sort(function(a,b){return b.sc-a.sc}).slice(0,4);if(!top.length)return;
+document.getElementById("sgl").innerHTML=top.map(function(x){return '<a href="/'+x.d+'/'+x.s+'">'+(x.d=="boutique"?"Rayon · ":"")+nm(x.d=="boutique"?x.s.replace(/-(bamako|mali)$/,""):x.s)+'</a>'}).join("");
+document.getElementById("sg").hidden=false}).catch(function(){});
+})();
+</script>
+</body></html>

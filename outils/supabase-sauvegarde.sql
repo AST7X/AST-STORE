@@ -1,6 +1,7 @@
 -- AST Store : sauvegarde automatique chaque semaine (lundi 8 h 10) par e-mail au gérant (alerte_email).
 -- Pièces jointes CSV (s'ouvrent dans Excel / Numbers / Google Sheets) : commandes, clients, inscrits e-mail, avis,
--- et catalogue.json (prix, produits ajoutés, réglages de la boutique). Lancé le 06/12/2026.
+-- colis (coûts), dépenses, et catalogue.json (prix, produits ajoutés, réglages de la boutique). Lancé le 06/12/2026.
+-- Commandes : colonnes « Colis » et « Coût (FCFA) » (order_costs) ajoutées le 06/12/2026.
 -- Bouton « M'envoyer la sauvegarde maintenant » dans admin.html (rpc backup_now, réservé à is_admin()).
 
 -- Champ CSV : entre guillemets, séparateur « ; » (Excel en français)
@@ -34,16 +35,16 @@ revoke all on function public.mail_send_att(text, text, text, jsonb, text) from 
 create or replace function public.backup_send() returns jsonb
 language plpgsql security definer set search_path = public, auth as $$
 declare dest text; dj text := to_char(now() at time zone 'Africa/Bamako', 'YYYY-MM-DD');
-  c1 text; c2 text; c3 text; c4 text; c5 text; n1 int; n2 int; n3 int; n4 int; x text;
+  c1 text; c2 text; c3 text; c4 text; c5 text; c6 text; c7 text; n1 int; n2 int; n3 int; n4 int; n6 int; n7 int; x text;
 begin
   select decrypted_secret into dest from vault.decrypted_secrets where name = 'alerte_email';
   if coalesce(dest, '') !~ '@' then return jsonb_build_object('ok', false, 'why', 'alerte_email manquant'); end if;
 
-  select count(*), 'Date;Numéro;Nom;E-mail;Adresse et téléphone;Articles;Livraison (FCFA);Total (FCFA);Réduction;Étape;Code colis;Source' || chr(10)
-    || coalesce(string_agg(concat_ws(';', csv_f(to_char(created_at at time zone 'Africa/Bamako', 'DD/MM/YYYY HH24:MI')), csv_f(ref), csv_f(name), csv_f(email), csv_f(address),
-       csv_f((select string_agg(v, ' | ') from jsonb_array_elements_text(case when jsonb_typeof(items) = 'array' then items else '[]'::jsonb end) v)),
-       coalesce(fee, 0)::text, coalesce(total, 0)::text, csv_f(promo), csv_f(status), csv_f(tracking), csv_f(src)), chr(10) order by created_at desc), '')
-    into n1, c1 from public.orders;
+  select count(*), 'Date;Numéro;Nom;E-mail;Adresse et téléphone;Articles;Livraison (FCFA);Total (FCFA);Réduction;Étape;Code colis;Source;Colis;Coût (FCFA)' || chr(10)
+    || coalesce(string_agg(concat_ws(';', csv_f(to_char(o.created_at at time zone 'Africa/Bamako', 'DD/MM/YYYY HH24:MI')), csv_f(o.ref), csv_f(o.name), csv_f(o.email), csv_f(o.address),
+       csv_f((select string_agg(v, ' | ') from jsonb_array_elements_text(case when jsonb_typeof(o.items) = 'array' then o.items else '[]'::jsonb end) v)),
+       coalesce(o.fee, 0)::text, coalesce(o.total, 0)::text, csv_f(o.promo), csv_f(o.status), csv_f(o.tracking), csv_f(o.src), csv_f(pa.name), coalesce(oc.cost::text, '')), chr(10) order by o.created_at desc), '')
+    into n1, c1 from public.orders o left join public.parcels pa on pa.id = o.parcel_id left join public.order_costs oc on oc.order_id = o.id;
 
   select count(*), 'E-mail;Nom;Connexion;Compte créé le;Dernière connexion;Téléphone;Ville;Commandes;Payé (FCFA)' || chr(10)
     || coalesce(string_agg(concat_ws(';', csv_f(u.email), csv_f(coalesce(nullif(u.raw_user_meta_data->>'name', ''), u.raw_user_meta_data->>'full_name')),
@@ -61,6 +62,16 @@ begin
     || coalesce(string_agg(concat_ws(';', csv_f(to_char(created_at, 'DD/MM/YYYY')), csv_f(product_name), csv_f(name), rating::text, csv_f(body), csv_f(case when verified then 'oui' else 'non' end), csv_f(status), csv_f(reply)), chr(10) order by created_at desc), '')
     into n4, c4 from public.reviews;
 
+  select count(*), 'Colis;Créé le;Code de suivi;Étape;Terminé;Achat fournisseur (FCFA);Transport (FCFA);Commandes' || chr(10)
+    || coalesce(string_agg(concat_ws(';', csv_f(p.name), csv_f(to_char(p.created_at at time zone 'Africa/Bamako', 'DD/MM/YYYY')), csv_f(p.tracking), csv_f(p.status),
+       csv_f(case when p.closed then 'oui' else 'non' end), coalesce(p.cost_goods::text, ''), coalesce(p.cost_ship::text, ''),
+       csv_f((select string_agg(ref, ' ' order by id) from public.orders where parcel_id = p.id))), chr(10) order by p.created_at desc), '')
+    into n6, c6 from public.parcels p;
+
+  select count(*), 'Date;Dépense;Montant (FCFA)' || chr(10)
+    || coalesce(string_agg(concat_ws(';', csv_f(to_char(e.d, 'DD/MM/YYYY')), csv_f(e.label), e.amount::text), chr(10) order by e.d desc, e.id desc), '')
+    into n7, c7 from public.expenses e;
+
   select coalesce(jsonb_pretty(jsonb_agg(jsonb_build_object('id', c.id, 'd', c.d) order by c.id)), '[]') into c5 from public.catalog c;
 
   x := 'Ta sauvegarde de la semaine est en pièces jointes :<br><br>'
@@ -68,6 +79,8 @@ begin
     || '👤 <b>clients.csv</b> : ' || n2 || ' comptes<br>'
     || '📧 <b>inscrits.csv</b> : ' || n3 || ' inscrits e-mail<br>'
     || '⭐ <b>avis.csv</b> : ' || n4 || ' avis<br>'
+    || '🚚 <b>colis.csv</b> : ' || n6 || ' colis (avec leurs coûts)<br>'
+    || '💸 <b>depenses.csv</b> : ' || n7 || ' dépenses<br>'
     || '🏷️ <b>catalogue.json</b> : prix, produits ajoutés et réglages de la boutique<br><br>'
     || 'Les fichiers .csv s’ouvrent dans Excel, Numbers ou Google Sheets. Garde cet e-mail : il contient les coordonnées de tes clients, ne le transfère pas.';
   perform public.mail_send_att(dest, 'Sauvegarde AST Store du ' || to_char(now() at time zone 'Africa/Bamako', 'DD/MM/YYYY'),
@@ -78,8 +91,10 @@ begin
       jsonb_build_object('filename', 'clients-' || dj || '.csv', 'content', b64_file(c2)),
       jsonb_build_object('filename', 'inscrits-' || dj || '.csv', 'content', b64_file(c3)),
       jsonb_build_object('filename', 'avis-' || dj || '.csv', 'content', b64_file(c4)),
+      jsonb_build_object('filename', 'colis-' || dj || '.csv', 'content', b64_file(c6)),
+      jsonb_build_object('filename', 'depenses-' || dj || '.csv', 'content', b64_file(c7)),
       jsonb_build_object('filename', 'catalogue-' || dj || '.json', 'content', replace(encode(convert_to(c5, 'UTF8'), 'base64'), chr(10), ''))));
-  return jsonb_build_object('ok', true, 'commandes', n1, 'clients', n2, 'inscrits', n3, 'avis', n4);
+  return jsonb_build_object('ok', true, 'commandes', n1, 'clients', n2, 'inscrits', n3, 'avis', n4, 'colis', n6, 'depenses', n7);
 end $$;
 revoke all on function public.backup_send() from public, anon, authenticated;
 
