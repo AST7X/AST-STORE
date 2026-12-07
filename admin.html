@@ -87,6 +87,12 @@ body.vh #nav{display:none!important}
 #hmW .row{justify-content:space-between;align-items:center;margin:26px 0 0!important}
 .hm-app{background:var(--sf);border:1px solid var(--ln2);border-radius:18px;padding:14px 16px;margin:14px 0 0}.hm-app>b{display:block}.hm-app p{margin:4px 0 0;font-size:.86rem;color:var(--mut)}.hm-app .row{margin-top:10px}.hm-app .btn{padding:10px 16px}.hm-app ol{margin:6px 0 0;padding-left:20px;font-size:.86rem;color:var(--mut)}.hm-app.ok{background:none;border-style:dashed}
 .cbk{display:inline-flex;margin:0 0 10px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer}
+.wk-n{display:block;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln2);border-radius:18px;padding:12px 16px;margin:14px 0 0;color:var(--tx);font:inherit;cursor:pointer}.wk-n small{display:block;color:var(--mut);font-size:.8rem}.wk-n b{display:block;font-size:1.02rem;margin:2px 0}.wk-n span{font-size:.84rem;color:var(--mut)}
+.wk-d{display:flex;gap:6px;overflow-x:auto;margin:10px 0 12px;padding-bottom:2px}.wk-d button{flex:none;background:var(--bg);color:var(--tx);border:1px solid var(--ln2);border-radius:999px;padding:8px 13px;font:inherit;font-size:.86rem;cursor:pointer}.wk-d button.on{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:700}
+.wk-l{display:flex;flex-direction:column;gap:6px}.wk-r{display:flex;gap:10px;align-items:stretch;border-radius:12px;background:var(--bg);border:1px solid var(--ln)}.wk-r i{font-style:normal;flex:none;width:112px;padding:9px 0 9px 10px;font-weight:700;font-size:.78rem;white-space:nowrap;font-variant-numeric:tabular-nums}.wk-r span{flex:1;padding:9px 12px 9px 10px;border-left:4px solid var(--mut);font-size:.9rem}
+.wk-r.c span{border-color:#9aa0a6}.wk-r.b span{border-color:#4c8df6}.wk-r.e span{border-color:#f9ab00}.wk-r.r span{border-color:#34a853}.wk-r.s span{border-color:#a142f4}
+.wk-r.now{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}.wk-r.now i::after{content:" ● maintenant";display:block;color:var(--ok);font-size:.7rem;font-weight:600}.wk-r.past{opacity:.5}
+.wk-g{margin-top:14px;border:1px dashed var(--ln2);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.5}
 </style>
 <script src="config.js"></script>
 </head>
@@ -95,7 +101,7 @@ body.vh #nav{display:none!important}
 <header><div><h1>Espace gérant</h1><small>AST Store · page privée, non référencée</small></div><a class="btn gh" href="./">← Boutique</a></header>
 <div id="offB" class="offb hide" role="status"></div>
 <nav id="nav"><button type="button" class="btn gh" id="navH">🏠 Accueil</button><select id="navS" aria-label="Aller à une rubrique"></select></nav>
-<section id="home"><div id="hmApp"></div><div class="hm-td" id="hmTd"></div><div id="hmG"></div><div id="hmW"></div></section>
+<section id="home"><div id="hmApp"></div><div id="hmNow"></div><div class="hm-td" id="hmTd"></div><div id="hmG"></div><div id="hmW"></div></section>
 
 <!-- 1. Message de suivi pour un client -->
 <section class="card" id="mgc">
@@ -359,6 +365,12 @@ body.vh #nav{display:none!important}
 <div class="msg" id="aMsg"></div>
 </section>
 
+<section class="card" id="sec">
+<h2>🗓️ Ma semaine</h2>
+<p class="m">Ton planning cours + boutique. Le moment en cours est surligné en vert.</p>
+<div class="wk-d" id="wkD"></div><div class="wk-l" id="wkL"></div>
+<div class="wk-g"><b>📌 Mes 3 règles</b><br>1. Pas de boutique pendant les cours : les commandes attendent 16h.<br>2. Livraisons seulement mardi, jeudi, vendredi (dès 16h30) et samedi.<br>3. À partir de 19h30, téléphone posé : le sommeil d’abord.</div>
+</section>
 <section class="card" id="rpc">
 <h2>💡 Rappels</h2>
 <p class="m">Étapes vues par le client : Envoyée sur WhatsApp → Paiement confirmé → Commandée chez le fournisseur → En route vers le Mali → Arrivée à Bamako → Livrée. La date de chaque étape est notée et montrée au client. Un statut contenant « Annulée » ou « Remboursement » arrête le suivi. Dès « Commandée chez le fournisseur », la commande ne peut plus être remboursée (le client ne voit plus le bouton de remboursement).</p>
@@ -832,7 +844,7 @@ var NAV=[
 {g:"Boutique et produits",it:[["ctc","🏷️","Prix et stock","Changer un prix, retirer un produit"],["cfc","⚙️","Réglages de la boutique","Livraison, offre, bandeau, À la une, avis Google"],["npc","➕","Ajouter un produit","Nouveau produit avec ses photos"],["pcc","🎟️","Codes promo","Créer, mettre en pause, supprimer"]]},
 {g:"Clients",it:[["acc","👤","Comptes clients","Inscrits, commandes, points fidélité"],["avc","⭐","Avis clients","Publier ou refuser les avis"],["rfc","🎁","Parrainages","Qui a invité qui"]]},
 {g:"Communication",it:[["psc","🔔","Notifications","Message sur le téléphone des clients"],["mlc","📧","E-mails aux inscrits","Écrire une campagne e-mail"],["vsc","📱","Visuels TikTok / Instagram","Image story avec le prix"]]},
-{g:"Chiffres et aide",it:[["stc","📊","Statistiques","Ventes, visites, rapport, sauvegarde"],["bnc","💰","Bénéfice","Ce que tu gagnes vraiment, dépenses"],["rpc","💡","Rappels","Étapes de commande, liens utiles"]]}];
+{g:"Chiffres et aide",it:[["stc","📊","Statistiques","Ventes, visites, rapport, sauvegarde"],["bnc","💰","Bénéfice","Ce que tu gagnes vraiment, dépenses"],["sec","🗓️","Ma semaine","Ton planning cours + boutique"],["rpc","💡","Rappels","Étapes de commande, liens utiles"]]}];
 var NV={};NAV.forEach(function(g){g.it.forEach(function(t){NV[t[0]]=t})});
 var navV="home",navC={};
 function navSel(){var h='<option value="home">Aller à…</option>';NAV.forEach(function(g){h+='<optgroup label="'+g.g+'">'+g.it.map(function(t){return '<option value="'+t[0]+'">'+t[1]+' '+t[2]+(navC[t[0]]?' ('+navC[t[0]]+')':'')+'</option>'}).join("")+'</optgroup>'});$("navS").innerHTML=h;$("navS").value=navV=="home"?"home":navV}
@@ -847,12 +859,32 @@ if(v=="odc"&&st!=null){$("fS").value=st;$("fQ").value="";try{table()}catch(e){}}
 $("navS").value=v;var t=v=="home"?"Espace gérant":NV[v][2];document.title=t+" · AST Store";
 if(push!==false){var u="#v="+v;if(location.hash!=u)history.pushState(null,"",v=="home"?location.pathname:u)}window.scrollTo(0,0)}
 function navInit(){document.body.classList.add("in");$("odH").textContent="📦 Commandes";$("odP").textContent="Change l’étape d’une commande : le client la voit tout de suite sur « Suivre ma commande ». Filtre par étape pour voir ce qui reste à faire.";navUp();
-$("hmW").appendChild($("who").parentNode);appR();
+$("hmW").appendChild($("who").parentNode);appR();try{wkInit()}catch(e){}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-v]");if(b&&($("home").contains(b))){navGo(b.getAttribute("data-v"),b.hasAttribute("data-st")&&b.getAttribute("data-st")?b.getAttribute("data-st"):(b.classList.contains("hm-a")?"":null))}});
 $("navH").onclick=function(){navGo("home")};$("navS").onchange=function(){navGo(this.value,this.value=="odc"?"":null)};
 window.addEventListener("popstate",function(){var m=location.hash.match(/v=(\w+)/);navGo(m?m[1]:"home",null,false)});
 var m=location.hash.match(/v=(\w+)/);navGo(m?m[1]:"home",null,false)}
 
+
+/* ===== Ma semaine : planning du gérant (cours + boutique), moment en cours sur l'accueil ===== */
+var WKA=[["6h15","6h30","b","📱 Vérifier commandes et WhatsApp"],["7h","16h","c","🎓 Cours"],["16h","16h45","r","🍽️ Manger et souffler"],["16h45","17h","b","📱 Répondre aux clients"],["17h","18h","c","🎓 Cours"],["18h15","19h15","e","📚 Devoirs et révisions"],["19h15","19h40","b","🤝 5 contacts clients"],["19h40","20h","s","📵 Téléphone posé, préparer demain"],["20h","","s","😴 Dodo"]],
+WKB=function(x){return [["6h15","6h30","b","📱 Commandes et messages"],["7h","16h","c","🎓 Cours"],["16h","16h30","r","🍽️ Manger et souffler"],["16h30","17h45","b","🛵 Livraisons et colis"],["17h45","18h45","e","📚 Devoirs"],["18h45","19h30",x?"b":"e",x?"🎬 1 vidéo TikTok":"📖 15 min d’apprentissage + réponses clients"],["19h30","20h","s","📵 Pause écran"],["20h","","s","😴 Dodo"]]},
+WK=[[["Matin","","r","😴 Repos"],["","","e","📚 1 h de révisions"],["","","b","🎬 Filmer 2-3 TikTok (45 min)"],["","","b","📊 Bilan de la semaine (30 min)"],["","","r","🎉 Le reste : libre"]],
+WKA,WKB(1),WKA,WKB(0),
+[["6h15","6h30","b","📱 Commandes et messages"],["7h","12h","c","🎓 Cours"],["12h","14h","r","🍽️ Repas et repos (pas de boutique)"],["14h","16h","c","🎓 Cours"],["16h15","18h","b","🛵 Livraisons"],["18h","18h45","b","📦 Commandes fournisseur (📋 À commander)"],["18h45","19h30","b","🤝 5 contacts clients"],["19h30","20h","s","📵 Pause écran"],["20h","","s","😴 Dodo"]],
+[["Matin","","b","🛵 Livraisons"],["Midi","","r","🍽️ Repos"],["Après-midi","","b","🎮 Salles de jeux, tournois"],["17h","18h","e","📚 Devoirs"],["Soir","","r","🎉 Libre"]]],
+WKJ=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],wkSel=null;
+function wkM(t){var m=String(t).match(/^(\d+)h(\d*)$/);return m?+m[1]*60+(+m[2]||0):null}
+function wkNow(){var d=new Date(),j=d.getDay(),n=d.getHours()*60+d.getMinutes(),L=WK[j],k=-1;
+L.forEach(function(r,i){var a=wkM(r[0]),b=wkM(r[1]);if(a==null)return;if(b==null){var nx=L.slice(i+1).map(function(x){return wkM(x[0])}).filter(function(x){return x!=null})[0];b=nx!=null?nx:(r[3].indexOf("Dodo")>=0?24*60:a)}if(n>=a&&n<b)k=i});return {j:j,n:n,k:k}}
+function wkR(){var N=wkNow(),j=wkSel==null?N.j:wkSel,o=[1,2,3,4,5,6,0];
+$("wkD").innerHTML=o.map(function(x){return '<button type="button" data-j="'+x+'" class="'+(x==j?'on':'')+'">'+WKJ[x].slice(0,3)+(x==N.j?' •':'')+'</button>'}).join("");
+$("wkL").innerHTML=WK[j].map(function(r,i){var c=r[2];if(j==N.j){if(i==N.k)c+=" now";else{var b=wkM(r[1]);if(b!=null&&N.n>=b)c+=" past"}}return '<div class="wk-r '+c+'"><i>'+(r[0]&&r[1]?r[0]+" – "+r[1]:(r[0]||"·"))+'</i><span>'+r[3]+'</span></div>'}).join("");
+[].forEach.call($("wkD").querySelectorAll("button"),function(b){b.onclick=function(){wkSel=+b.getAttribute("data-j");wkR()}})}
+function wkHome(){var e=$("hmNow");if(!e)return;var N=wkNow(),L=WK[N.j],r=N.k>=0?L[N.k]:null,nx=null;
+for(var i=(N.k>=0?N.k+1:0);i<L.length;i++){var a=wkM(L[i][0]);if(a!=null&&a>N.n){nx=L[i];break}}
+e.innerHTML='<button type="button" class="wk-n" data-v="sec"><small>🗓️ '+WKJ[N.j]+' · Ma semaine</small><b>'+(r?"Maintenant : "+r[3]:(N.j==0||N.j==6?(N.j==0?"Dimanche : repos, révisions et bilan":"Samedi : journée boutique"):(N.n<375?"😴 Dodo":"Temps libre")))+'</b><span>'+(r&&r[1]?"jusqu’à "+r[1]:"")+(nx?(r&&r[1]?" · ":"")+"Ensuite à "+nx[0]+" : "+nx[3]:"")+'</span></button>'}
+function wkInit(){if(!$("wkL"))return;wkR();wkHome();setInterval(function(){wkHome();if(!$("sec").classList.contains("off")&&wkSel==null)wkR()},60000)}
 /* ===== Appli gérant : installation (admin.webmanifest) + alertes de commande sur ce téléphone (push_admin_on) ===== */
 var GVAPID="BAnWTayR-heUNVBe9vj9FAzziHfsGXDh119TRNyGIXYwOSuPu5WVswQr1r8Dn0W0ATiMbo810twSq3KnZqE66Mc",gInst=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();gInst=e;try{appR()}catch(x){}});
