@@ -720,3 +720,6 @@ html{touch-action:pan-x pan-y pinch-zoom}
 
 /* Garantie sur la fiche produit (06/12/2026) */
 .garb{display:flex;align-items:center;gap:10px;width:100%;margin:-4px 0 12px;padding:10px 14px;border:1px solid var(--ln);border-radius:14px;background:none;color:var(--tx);font:inherit;font-size:.88rem;text-align:left;cursor:pointer}.garb svg{flex:0 0 auto;color:#1f8a4c}.garb span{flex:1;min-width:0}.garb i{font-style:normal;color:var(--mut);font-size:1.2rem}
+
+/* Crédit WebCraft Studio (bas de page, 07/12/2026) */
+.wcs{margin:14px auto 0;font-size:.74rem;color:var(--mut)}.wcs a{color:var(--tx);font-weight:600;text-decoration:underline;text-underline-offset:2px}
