@@ -38,7 +38,7 @@ td{padding:10px 6px;border-bottom:1px solid #eee;vertical-align:top}td.q{width:4
 <script>
 (function(){
 var C=window.AST_CONFIG||{},U=C.SB_URL,K=C.SB_KEY,$=function(i){return document.getElementById(i)};
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function f(n){return Math.round(+n||0).toLocaleString("fr-FR").replace(/[  ]/g," ")+" FCFA"}
 function dt(d){if(!d)return "—";var x=new Date(d);return isNaN(x)?"—":x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
 var ref=(new URLSearchParams(location.search).get("ref")||(location.hash.match(/MG-[A-Z0-9]+/i)||[""])[0]).toUpperCase().trim();

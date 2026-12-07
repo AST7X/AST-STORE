@@ -309,7 +309,7 @@ try{build()}catch(e){try{rvObs();twScan()}catch(x){}}
 packsR();shipR();render();acctR();infoR();chipsR();tab("shop");try{hashR()}catch(e){}setTimeout(function(){try{rvLoad()}catch(e){}},1200);
 }
 function save(){if(!cur){sv("mg_guest",{cart:cart,idx:idx,sel:sel,promo:promo,ship:ship,fav:fav,adrs:adrs});return}if(cloud){clearTimeout(saveT);saveT=setTimeout(saveCloud,700);return}var u=users();if(!u[cur])return;u[cur].cart=cart;u[cur].orders=orders;u[cur].idx=idx;u[cur].sel=sel;u[cur].promo=promo;u[cur].ship=ship;u[cur].fav=fav;u[cur].adrs=adrs;sv("mg_users",u)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function wa(t){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(t)}
 var PA=null;function pr(id){return (PA||P).filter(function(x){return x.id==id})[0]}
 function price(x,i,s){return x.pr!=null?x.pr:(x.sz?szp(x.sz[s]):x.cols[i].p)}
@@ -449,7 +449,9 @@ function nlR(){var e=$("nl");if(!e)return;e.innerHTML='<h2 class="ttl">Reste au 
 /* vues produits et visites (statistiques de l'espace gérant, comptées une fois par session) */
 // Paniers abandonnés : le panier (avec téléphone) est gardé côté Supabase pour que le gérant puisse relancer sur WhatsApp
 var ckT=null,ckLast="";
-function ckKey(){var k="";try{k=localStorage.getItem("ast_ck")||""}catch(e){}if(k.length<12){k=Date.now().toString(36)+Math.random().toString(36).slice(2,12);try{localStorage.setItem("ast_ck",k)}catch(e){}}return k}
+function mgRnd(n){var a="abcdefghijklmnopqrstuvwxyz0123456789",r="";try{var u=new Uint32Array(n);crypto.getRandomValues(u);for(var i=0;i<n;i++)r+=a[u[i]%36]}catch(e){r=Date.now().toString(36)+Math.random().toString(36).slice(2)}return r}
+function mgRef(){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="";try{var u=new Uint32Array(6);crypto.getRandomValues(u);for(var i=0;i<6;i++)r+=a[u[i]%a.length]}catch(e){for(var j=0;j<6;j++)r+=a[Math.floor(Math.random()*a.length)]}return "MG-"+r}
+function ckKey(){var k="";try{k=localStorage.getItem("ast_ck")||""}catch(e){}if(k.length<12){k=mgRnd(24);try{localStorage.setItem("ast_ck",k)}catch(e){}}return k}
 function ckApi(fn,b){if(!SB_URL||!SB_KEY)return;try{fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(b)}).catch(function(){})}catch(e){}}
 function cartSync(nm){var tel=(ship.tel||"").trim(),ok=tel.replace(/\D/g,"").length>=8,it=lastItems.slice(0,40),sig=ok||!it.length?JSON.stringify([it,tel,nm]):"";
 if(!sig||sig==ckLast)return;clearTimeout(ckT);ckT=setTimeout(function(){var was=0;try{was=localStorage.getItem("ast_ck")}catch(e){}if(!it.length&&!was)return;ckLast=sig;ckApi("cart_save",{k:ckKey(),tel:tel,nm:(nm||"").slice(0,80),it:it,tot:it.length?lastTotal:0});if(!it.length)try{localStorage.removeItem("ast_ck")}catch(e){}},2500)}
@@ -849,7 +851,7 @@ var el=$("shs");if(el){el.className="shs"+(m?"":" ok");el.innerHTML=m?'<b>Où do
 adrR();return !m}
 function render(){
 var ks=Object.keys(cart),h="",t=0,n=0,tp=0,hasDg=false,u=me(),nm=u?u.name:(ship.nom||"");
-lastItems=[];lastPromo="";pend="MG-"+Date.now().toString(36).toUpperCase().slice(-6);
+lastItems=[];lastPromo="";pend=mgRef();
 var msg="Bonjour, c’est "+nm+(cur?" ("+cur+")":" (commande sans compte)")+". Je souhaite commander ("+pend+") :\n";
 if(!ks.length){$("cart").innerHTML='<div class="empt"><div class="empi">🛒</div><b>Ton panier est vide</b><small>Découvre nos souris, claviers et casques livrés au Mali.</small><button class="btn" onclick="tab(\'shop\')">Découvrir la boutique</button></div>';$("co").innerHTML="";ckShow(0)}
 else{

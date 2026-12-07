@@ -393,7 +393,8 @@ var TXT={
 "Annulée":"ta commande {n} est annulée. Écris-nous si tu as la moindre question.",
 "Remboursée":"le remboursement de ta commande {n} est effectué. Merci de ta patience."};
 function $(i){return document.getElementById(i)}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mgRef(){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="";try{var u=new Uint32Array(6);crypto.getRandomValues(u);for(var i=0;i<6;i++)r+=a[u[i]%a.length]}catch(e){for(var j=0;j<6;j++)r+=a[Math.floor(Math.random()*a.length)]}return "MG-"+r}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function f(n){return (Math.round(+n||0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
 function tel(t){var d=String(t||"").replace(/\D/g,"");if(d.length==8)d="223"+d;return d}
 function waLink(phone,text){var p=tel(phone);return "https://wa.me/"+(p||"")+"?text="+encodeURIComponent(text)}
@@ -614,7 +615,7 @@ async function ocGo(b){var n=$("ocN").value.trim(),t=$("ocT").value.trim(),ad=$(
 if(n.length<2){ocSay("Écris le nom du client.",false);return}if(t.replace(/\D/g,"").length<8){ocSay("Écris le téléphone du client (8 chiffres).",false);return}
 if(!o.L.length||o.L.some(function(l){return !(l.u>0)})){ocSay("Ajoute au moins un produit avec son prix.",false);return}
 var allDg=o.L.every(function(l){return l.dg});if(!allDg&&ad.length<3){ocSay("Écris l’adresse de livraison.",false);return}
-var ref="MG-"+Date.now().toString(36).toUpperCase().slice(-6),pm=o.rd?(($("ocP").value.trim()||"Remise")+" : −"+f(o.rd)):"";
+var ref=mgRef(),pm=o.rd?(($("ocP").value.trim()||"Remise")+" : −"+f(o.rd)):"";
 var row={user_id:a?a.id:null,email:a?a.email:($("ocE").value.trim()||null),name:n,ref:ref,items:o.L.map(function(l){return l.txt}),total:o.t,promo:pm,address:(allDg?"Cartes cadeaux – code par WhatsApp":ad)+" – Tél : "+t,fee:o.fe,status:st,src:"admin"};
 if(!confirm("Créer la commande "+ref+" pour "+n+" ("+f(o.t)+") ?"))return;
 b.disabled=true;var r=await sb.from("orders").insert(row).select("id");if(r.error&&/src/.test(r.error.message||"")){delete row.src;r=await sb.from("orders").insert(row).select("id")}b.disabled=false;
