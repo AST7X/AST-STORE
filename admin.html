@@ -93,6 +93,8 @@ body.vh #nav{display:none!important}
 .wk-r.c span{border-color:#9aa0a6}.wk-r.b span{border-color:#4c8df6}.wk-r.e span{border-color:#f9ab00}.wk-r.r span{border-color:#34a853}.wk-r.s span{border-color:#a142f4}
 .wk-r.now{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}.wk-r.now i::after{content:" ● maintenant";display:block;color:var(--ok);font-size:.7rem;font-weight:600}.wk-r.past{opacity:.5}
 .wk-g{margin-top:14px;border:1px dashed var(--ln2);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.5}
+.ob{background:var(--sf);border:1px solid var(--ln2);border-radius:18px;padding:13px 16px;margin:12px 0 0}.ob-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ob-h small{color:var(--mut);font-size:.8rem}.ob-h button{background:none;border:0;color:var(--ac);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0}
+.ob b.big{display:block;font-size:1.35rem;margin:4px 0 2px}.ob-bar{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--ln2);overflow:hidden;margin:8px 0 6px}.ob-bar i{display:block;height:100%;background:var(--ok);border-radius:99px}.ob p{margin:2px 0 0;font-size:.85rem;color:var(--mut)}.ob p.w{color:#f9ab00}.ob a{color:var(--ac);cursor:pointer}
 </style>
 <script src="config.js"></script>
 </head>
@@ -101,7 +103,7 @@ body.vh #nav{display:none!important}
 <header><div><h1>Espace gérant</h1><small>AST Store · page privée, non référencée</small></div><a class="btn gh" href="./">← Boutique</a></header>
 <div id="offB" class="offb hide" role="status"></div>
 <nav id="nav"><button type="button" class="btn gh" id="navH">🏠 Accueil</button><select id="navS" aria-label="Aller à une rubrique"></select></nav>
-<section id="home"><div id="hmApp"></div><div id="hmNow"></div><div class="hm-td" id="hmTd"></div><div id="hmG"></div><div id="hmW"></div></section>
+<section id="home"><div id="hmApp"></div><div id="hmNow"></div><div id="hmObj"></div><div class="hm-td" id="hmTd"></div><div id="hmG"></div><div id="hmW"></div></section>
 
 <!-- 1. Message de suivi pour un client -->
 <section class="card" id="mgc">
@@ -860,7 +862,7 @@ if(v=="odc"&&st!=null){$("fS").value=st;$("fQ").value="";try{table()}catch(e){}}
 $("navS").value=v;var t=v=="home"?"Espace gérant":NV[v][2];document.title=t+" · AST Store";
 if(push!==false){var u="#v="+v;if(location.hash!=u)history.pushState(null,"",v=="home"?location.pathname:u)}window.scrollTo(0,0)}
 function navInit(){document.body.classList.add("in");$("odH").textContent="📦 Commandes";$("odP").textContent="Change l’étape d’une commande : le client la voit tout de suite sur « Suivre ma commande ». Filtre par étape pour voir ce qui reste à faire.";navUp();
-$("hmW").appendChild($("who").parentNode);appR();try{wkInit()}catch(e){}
+$("hmW").appendChild($("who").parentNode);appR();try{wkInit()}catch(e){}try{objR()}catch(e){}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-v]");if(b&&($("home").contains(b))){navGo(b.getAttribute("data-v"),b.hasAttribute("data-st")&&b.getAttribute("data-st")?b.getAttribute("data-st"):(b.classList.contains("hm-a")?"":null))}});
 $("navH").onclick=function(){navGo("home")};$("navS").onchange=function(){navGo(this.value,this.value=="odc"?"":null)};
 window.addEventListener("popstate",function(){var m=location.hash.match(/v=(\w+)/);navGo(m?m[1]:"home",null,false)});
@@ -885,7 +887,26 @@ $("wkL").innerHTML=WK[j].map(function(r,i){var c=r[2];if(j==N.j){if(i==N.k)c+=" 
 function wkHome(){var e=$("hmNow");if(!e)return;var N=wkNow(),L=WK[N.j],r=N.k>=0?L[N.k]:null,nx=null;
 for(var i=(N.k>=0?N.k+1:0);i<L.length;i++){var a=wkM(L[i][0]);if(a!=null&&a>N.n){nx=L[i];break}}
 e.innerHTML='<button type="button" class="wk-n" data-v="sec"><small>🗓️ '+WKJ[N.j]+' · Ma semaine</small><b>'+(r?"Maintenant : "+r[3]:(N.j==0||N.j==6?(N.j==0?"Dimanche : repos, révisions et bilan":"Samedi : journée boutique"):(N.n<375?"😴 Dodo":"Temps libre")))+'</b><span>'+(r&&r[1]?"jusqu’à "+r[1]:"")+(nx?(r&&r[1]?" · ":"")+"Ensuite à "+nx[0]+" : "+nx[3]:"")+'</span></button>'}
-function wkInit(){if(!$("wkL"))return;wkR();wkHome();setInterval(function(){wkHome();if(!$("sec").classList.contains("off")&&wkSel==null)wkR()},60000)}
+function wkInit(){if(!$("wkL"))return;wkR();wkHome();setInterval(function(){wkHome();try{objR()}catch(e){}if(!$("sec").classList.contains("off")&&wkSel==null)wkR()},60000)}
+
+/* ===== Objectif du mois : bénéfice net du mois (même calcul que « 💰 Bénéfice ») sur l'accueil, objectif dans catalog id 0 d.obj ===== */
+function objGoal(){var g=+((CR[0]||{}).obj);return g>0?g:100000}
+function objNet(){var r=range("mois"),pd=(window.rows||[]).filter(function(o){return inR(o,r)&&isPaid(o)}),kn=pd.filter(function(o){return costOf(o)!=null}),
+gp=kn.reduce(function(a,o){return a+(+o.total||0)-costOf(o)},0),ex=(EXP||[]).filter(function(e){var t=new Date(e.d+"T12:00:00");return t>=r[0]&&t<r[1]}).reduce(function(a,e){return a+(+e.amount||0)},0);
+return {net:gp-ex,un:pd.length-kn.length,n:pd.length}}
+function objR(){var e=$("hmObj");if(!e)return;var g=objGoal(),d=new Date(),mo=d.toLocaleDateString("fr-FR",{month:"long"}),
+left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1,h='<div class="ob"><div class="ob-h"><small>🎯 Objectif de '+mo+' : '+f(g)+' de bénéfice</small><button type="button" id="obE">Modifier</button></div>';
+if(OC==null){e.innerHTML=h+'<p>Calcul en cours…</p></div>';$("obE").onclick=objEdit;return}
+var x=objNet(),p=Math.max(0,Math.min(100,Math.round(x.net/g*100))),rest=g-x.net;
+h+='<b class="big">'+f(Math.max(0,x.net))+' <small style="font-size:.8rem;color:var(--mut);font-weight:500">('+p+' %)</small></b><div class="ob-bar"><i style="width:'+p+'%"></i></div>';
+h+=rest<=0?'<p style="color:var(--ok)">🎉 Objectif atteint ! Bravo, tout ce qui vient en plus est du bonus.</p>':'<p>Encore <b style="color:var(--tx)">'+f(rest)+'</b> · '+left+' jour'+(left>1?"s":"")+' restant'+(left>1?"s":"")+' · environ '+f(Math.ceil(rest/left/500)*500)+' par jour</p>';
+if(x.net<0)h+='<p class="w">Tes dépenses du mois dépassent pour l’instant le bénéfice des ventes.</p>';
+if(x.un)h+='<p class="w">⚠️ '+x.un+' commande'+(x.un>1?"s":"")+' payée'+(x.un>1?"s":"")+' sans coût, pas comptée'+(x.un>1?"s":"")+' : <a data-ob="1">mets le coût dans 💰 Bénéfice</a></p>';
+e.innerHTML=h+'</div>';$("obE").onclick=objEdit;var a=e.querySelector("[data-ob]");if(a)a.onclick=function(){navGo("bnc")}}
+async function objEdit(){var v=prompt("Objectif de bénéfice du mois (FCFA) :",String(objGoal()));if(v==null)return;var n=Math.round(+String(v).replace(/[^0-9]/g,""));
+if(!(n>=1000)){alert("Mets un montant d’au moins 1 000 FCFA.");return}var d=Object.assign({},CR[0]||{},{obj:n}),r=await sb.from("catalog").upsert({id:0,d:d}).select("id");
+if(r.error||!r.data||!r.data.length){alert("Non enregistré : "+(r.error?r.error.message:"accès refusé"));return}CR[0]=d;objR()}
+(function(){var _b=bnR;bnR=function(){try{_b.apply(this,arguments)}finally{try{objR()}catch(e){}}}})();
 /* ===== Appli gérant : installation (admin.webmanifest) + alertes de commande sur ce téléphone (push_admin_on) ===== */
 var GVAPID="BAnWTayR-heUNVBe9vj9FAzziHfsGXDh119TRNyGIXYwOSuPu5WVswQr1r8Dn0W0ATiMbo810twSq3KnZqE66Mc",gInst=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();gInst=e;try{appR()}catch(x){}});
