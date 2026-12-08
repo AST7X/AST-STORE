@@ -491,7 +491,8 @@ function mFade(fn){var d=document.documentElement;if(RM0()){fn();return}d.classL
 function RM0(){return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}
 function modeR(){var dk=document.documentElement.getAttribute("data-mode")=="dark",m=document.querySelector('meta[name="theme-color"]'),b=$("mbtn");var cs=document.querySelector('meta[name="color-scheme"]');if(cs)cs.setAttribute("content",dk?"dark":"only light");if(m)m.setAttribute("content",getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#000000");if(b)b.setAttribute("aria-label",dk?"Passer en mode clair":"Passer en mode sombre")}
 function recAdd(id){try{var r=(JSON.parse(localStorage.getItem("ast_rv")||"[]")).filter(function(k){return k!=id});r.unshift(id);localStorage.setItem("ast_rv",JSON.stringify(r.slice(0,8)))}catch(e){}}
-function recR(){var e=$("recent");if(!e)return;var r=[];try{r=JSON.parse(localStorage.getItem("ast_rv")||"[]")}catch(er){}var h="";r.forEach(function(id){var x=P.filter(function(p){return p.id==id})[0];if(x)h+=card(x)});
+/* « Vu récemment » retiré à la demande du client (08/12/2026) : le bloc reste vide */
+function recR(){var e=$("recent");if(e)e.innerHTML="";return;var r=[];try{r=JSON.parse(localStorage.getItem("ast_rv")||"[]")}catch(er){}var h="";r.forEach(function(id){var x=P.filter(function(p){return p.id==id})[0];if(x)h+=card(x)});
 if(r.length<2||!h){e.innerHTML="";return}e.innerHTML='<h2 class="ttl">Vus récemment</h2><div class="car">'+h+'</div>';try{rvObs();twScan()}catch(er){}}
 var SITE="https://ast-store.com/";
 var TSTEPS=[["📨","Commande envoyée","Ta commande est arrivée chez nous sur WhatsApp."],["🧡","Paiement confirmé","Ton paiement est validé."],["🛍️","Commandée chez le fournisseur","Ton article est réservé et préparé."],["✈️","En route vers le Mali","Ton colis voyage vers Bamako."],["📍","Arrivée à Bamako","Ton colis est arrivé, on te contacte pour la livraison."],["✅","Livrée","Bon jeu !"]];
