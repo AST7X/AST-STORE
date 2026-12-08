@@ -761,3 +761,16 @@ html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-
   html[data-skin="studio"] .pc .pr{font-size:1.02rem}
   html[data-skin="studio"] .pc .btn.ab{padding:8px 6px;font-size:.78rem;min-height:0;width:100%}
 }
+/* Téléphone plus clair (08/12/2026) : plus de grand titre d'accueil ni de tuiles catégories en double (les raccourcis du haut suffisent),
+   plus de bandeau défilant ni de flèche « haut », titres de rayon plus petits avec « Voir tout » à droite. */
+@media(max-width:899px){
+  html[data-skin="studio"] #land,html[data-skin="studio"] .adv,html[data-skin="studio"] .totop{display:none!important}
+  html[data-skin="studio"] .qn .qb.hot{background:var(--sf);color:var(--tx);border-color:var(--ln)}
+  html[data-skin="studio"] .srch{margin:6px 0 10px}
+  html[data-skin="studio"] .ttl.big{font-size:1.7rem;margin-top:22px}
+  html[data-skin="studio"] #cats .ttl{display:inline-block;font-size:1.45rem;margin:24px 0 10px}
+  html[data-skin="studio"] #cats .ttl+br{display:none}
+  html[data-skin="studio"] #cats .more{display:flex;float:right;margin-top:22px;font-size:.88rem;gap:6px}
+  html[data-skin="studio"] #cats .more i{padding:5px 10px;border-radius:10px}
+  html[data-skin="studio"] #cats .car{clear:both}
+}
