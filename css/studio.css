@@ -723,3 +723,11 @@ html{touch-action:pan-x pan-y pinch-zoom}
 
 /* Crédit WebCraft Studio (bas de page, 07/12/2026) */
 .wcs{margin:14px auto 0;font-size:.74rem;color:var(--mut)}.wcs a{color:var(--tx);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+/* Barre du bas : icônes au trait façon Instagram (08/12/2026), pleines quand l'onglet est ouvert */
+.nav .nvi{display:flex;justify-content:center;height:26px;align-items:center;margin-bottom:2px}
+.nav .nvi svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.nav button.on .nvi svg{stroke-width:2.2}
+.nav button.on .nvi .f{fill:currentColor}
+.nav button.on .nvi .k{stroke:var(--bg)}
+html[data-skin="studio"] .nav button.on::before{display:none}
+html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-width:17px;line-height:15px;padding:1px 4px}
