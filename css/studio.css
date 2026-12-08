@@ -736,3 +736,28 @@ html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-
 .vwt button{flex:1;border:0;border-radius:999px;padding:9px 10px;background:none;color:var(--mut);font:600 .82rem var(--body);cursor:pointer}
 .vwt button.on{background:var(--pbg);color:var(--ptx)}
 .vwn{font:500 .8rem var(--body);color:var(--mut);margin-left:6px}
+/* Cartes produits compactes sur téléphone (08/12/2026) : 4 à 6 produits par écran au lieu de 2.
+   Description, disponibilité et Partager restent dans la fiche produit. */
+.swm{display:none}
+@media(max-width:899px){
+  html[data-skin="studio"] .car:not(.wrap){gap:10px}
+  html[data-skin="studio"] .car:not(.wrap) .pc{flex:0 0 calc(50% - 5px);max-width:none}
+  html[data-skin="studio"] .car.wrap{gap:10px}
+  html[data-skin="studio"] .car.wrap .pc{flex:1 1 calc(50% - 5px);max-width:calc(50% - 5px)}
+  html[data-skin="studio"] .pc{border-radius:18px}
+  html[data-skin="studio"] .pc .pi{margin:5px 5px 0;border-radius:14px}
+  html[data-skin="studio"] .pc .hrt{width:30px;height:30px;font-size:.85rem;top:6px;left:6px}
+  html[data-skin="studio"] .pc .pb{padding:8px 10px 10px;gap:5px}
+  html[data-skin="studio"] .pc .pi{aspect-ratio:1/.84}
+  html[data-skin="studio"] .pc .sl1{padding:4%}
+  html[data-skin="studio"] .pc .pb h4{font-size:.9rem;line-height:1.2;height:auto;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html[data-skin="studio"] .pc .atr,html[data-skin="studio"] .pc .stk,html[data-skin="studio"] .pc .btn.shr,html[data-skin="studio"] .pc .rvln:empty{display:none!important}
+  html[data-skin="studio"] .pc .sws{gap:5px;min-height:0;align-items:center;flex-wrap:nowrap}
+  html[data-skin="studio"] .pc .sw{width:24px;height:24px;flex:0 0 24px}
+  html[data-skin="studio"] .pc .sw:nth-of-type(n+5){display:none}
+  html[data-skin="studio"] .pc .swm{display:inline-block;font:600 .72rem var(--body);color:var(--mut);cursor:pointer}
+  html[data-skin="studio"] .pc .sel{padding:7px 28px 7px 10px;font-size:.78rem;min-height:0}
+  html[data-skin="studio"] .pc .bt{gap:6px;margin-top:2px}
+  html[data-skin="studio"] .pc .pr{font-size:1.02rem}
+  html[data-skin="studio"] .pc .btn.ab{padding:8px 6px;font-size:.78rem;min-height:0;width:100%}
+}
