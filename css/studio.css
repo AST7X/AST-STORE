@@ -794,3 +794,12 @@ html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-
 #ckbar b{font:700 1.08rem var(--head,inherit);color:var(--tx)}
 #ckbar .btn{flex:1;padding:12px 10px;font-size:.9rem;background:#25d366!important;color:#fff!important;border-color:#25d366!important}
 @media(prefers-reduced-motion:reduce){#ash{transition:none}}
+
+/* Fenêtre de confirmation commune (09/12/2026) : petite version sans boutons, icône ronde, erreur */
+#ash .ashi{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font:700 1.05rem var(--body);background:#e7f6ec;color:#16803c}
+#ash.ko .ashi{background:#fdeaea;color:#c0392b}
+#ash.sm{padding:10px 12px;flex-wrap:nowrap}
+#ash .ashx{text-align:left;align-items:flex-start}
+#ash.sm .ashx span{white-space:normal}
+[data-mode="dark"] #ash .ashi{background:rgba(37,211,102,.16);color:#5ee08f}
+[data-mode="dark"] #ash.ko .ashi{background:rgba(231,76,60,.18);color:#ff8a7a}
