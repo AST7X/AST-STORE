@@ -272,7 +272,7 @@ body.vh #nav{display:none!important}
 <p class="m">Change la livraison, l’offre du moment, le bandeau du haut, les produits « À la une » et ton lien d’avis Google. « Enregistrer » : le site est à jour pour les clients en quelques secondes.</p>
 <h3>🚚 Livraison</h3>
 <div class="g"><div><label for="cfF1">Bamako et Kati (FCFA)</label><input id="cfF1" type="number" inputmode="numeric" min="0" step="500"></div><div><label for="cfF2">Autres villes du Mali (FCFA)</label><input id="cfF2" type="number" inputmode="numeric" min="0" step="500"></div>
-<div><label for="cfFr">Livraison offerte dès (FCFA d’achat)</label><input id="cfFr" type="number" inputmode="numeric" min="1000" step="1000"></div><div><label for="cfDl">Délai affiché</label><input id="cfDl" maxlength="40" placeholder="3 à 4 semaines"></div></div>
+<div><label for="cfFr">Livraison offerte dès (FCFA d’achat, 0 = jamais offerte)</label><input id="cfFr" type="number" inputmode="numeric" min="0" step="1000"></div><div><label for="cfDl">Délai affiché</label><input id="cfDl" maxlength="40" placeholder="3 à 4 semaines"></div></div>
 <div style="margin-top:10px"><label for="cfGa">🛡️ Garantie des produits</label><select id="cfGa"><option value="7">1 semaine</option><option value="14">2 semaines</option><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">1 an</option></select><small>À partir de la livraison, contre les pannes et défauts de fabrication (hors cartes cadeaux). Affichée sur chaque fiche produit, dans les questions fréquentes, les conditions et ta réponse rapide « Garantie ».</small></div>
 <h3>🏷️ Offre du moment</h3>
 <label class="ctk" style="margin:6px 0 10px"><input type="checkbox" id="cfOn"> Afficher l’offre (compte à rebours sur l’accueil + onglet Promos)</label>
@@ -653,7 +653,8 @@ X.nom=n?" "+n:"";X.ref=ref||"MG-……";X.suivi=SITE+"#suivi="+(ref||"");X.recu=
 X.frais=f1==f2?"Livraison : "+f(f1)+" partout au Mali":"Livraison : "+f(f1)+" à Bamako et Kati, "+f(f2)+" dans les autres villes";X.wave=" ou Wave";var gj=+(c.gar||d.gar||14);X.garj=gj;X.gar=garT(gj);
 X.plien=pid?(window.QPL&&QPL[pid]?SITE+"p/"+QPL[pid]:SITE+"#p="+pid):"(choisis le produit en haut)";X.offre=X.on?"En ce moment : −"+X.pct+" % "+X.first+" avec le code "+X.code+" 🎁 Entre-le dans ton panier sur https://ast-store.com/"+(X.finl?" ("+X.finl.trim().replace(/\.$/,"").toLowerCase()+")":""):"Pas de code promo en ce moment, mais la livraison est offerte dès "+X.free+" d’achat.";
 X.grev=c.grev?" Et si tu as 30 secondes, un avis Google : "+c.grev:"";return X}
-function qrFill(t){var X=qrCtx();return String(t).replace(/\{(\w+)\}/g,function(m,a){return X[a]!=null?X[a]:m})}
+function noFree(t,X){return X.free?String(t):String(t).replace(/[^.!?\n]*\{free\}[^.!?\n]*[.!?]?/g,"").replace(/ {2,}/g," ")}
+function qrFill(t){var X=qrCtx();return noFree(t,X).replace(/\{(\w+)\}/g,function(m,a){return X[a]!=null?X[a]:m})}
 function qrR(){var q=($("qrQ").value||"").toLowerCase(),L=QRM.map(function(x,i){return [x.t,x.x,"m"+i]}).concat(QR.map(function(x,i){return [x[0],x[1],"b"+i]}));
 $("qrL").innerHTML=L.filter(function(x){return !q||(x[0]+" "+x[1]).toLowerCase().indexOf(q)>-1}).map(function(x){return '<button type="button" data-q="'+x[2]+'">'+(x[2][0]=="m"?"⭐ ":"")+esc(x[0])+'</button>'}).join("")||'<small>Aucune réponse ne correspond.</small>';
 [].forEach.call($("qrL").querySelectorAll("button"),function(b){b.onclick=function(){var k=b.dataset.q,t=k[0]=="m"?QRM[+k.slice(1)].x:QR[+k.slice(1)][1];$("qrX").value=qrFill(t);qrUp();$("qrX").focus();$("qrMsg").innerHTML=""}});
@@ -671,11 +672,11 @@ qrR();qrUp()}
 var CFD=null,CFS={bs:[],nw:[],pm:[]};
 function cfDef(t){var g=function(re){var m=t.match(re);return m?m[1]:null};var sel={bs:[],nw:[],pm:[]};try{sel=JSON.parse(g(/var SEL=(\{[^\n]*?\}),GREV/).replace(/(\w+):/g,'"$1":'))}catch(e){}
 var of={};try{of=new Function("return "+g(/var OFFRE=(\{[^\n]*?\});/))()}catch(e){}
-return {fr1:+g(/var FRAIS=\{1:(\d+)/)||3000,fr2:+g(/var FRAIS=\{1:\d+,2:(\d+)/)||3000,free:+g(/var FREE=(\d+)/)||75000,delai:g(/var DELAI="([^"]*)"/)||"",gar:+g(/var GAR=\{j:(\d+)/)||14,
+return {fr1:+g(/var FRAIS=\{1:(\d+)/)||3000,fr2:+g(/var FRAIS=\{1:\d+,2:(\d+)/)||3000,free:(function(v){return v==null?75000:+v})(g(/var FREE=(\d+)/)),delai:g(/var DELAI="([^"]*)"/)||"",gar:+g(/var GAR=\{j:(\d+)/)||14,
 off:{on:true,txt:of.txt||"",code:of.code||"",pct:+g(/PROMOS=\{\w+:\{pct:(\d+)/)||5,first:/PROMOS=\{\w+:\{pct:\d+,first:1/.test(t),fin:of.fin||""},an:[],sel:sel,grev:""}}
 function cfSelR(){var T=[["bs","🔥 Best-sellers"],["nw","✨ Nouveautés"],["pm","🏷️ Promos"]],h="";T.forEach(function(t){h+='<div style="margin:10px 0 4px"><b>'+t[1]+'</b> <small>('+CFS[t[0]].length+')</small></div><div class="ctc">'+CP.filter(function(x){return !(CR[x.id]||{}).hide}).map(function(x){var on=CFS[t[0]].indexOf(x.id)>-1;return '<button type="button" data-k="'+t[0]+'" data-id="'+x.id+'" style="'+(on?'background:var(--tx);color:var(--bg);border-color:var(--tx)':'')+'">'+(on?'✓ ':'')+esc(x.n)+'</button>'}).join("")+'</div>'});$("cfSel").innerHTML=h;
 [].forEach.call($("cfSel").querySelectorAll("button"),function(b){b.onclick=function(){var a=CFS[b.dataset.k],id=+b.dataset.id,i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);cfSelR()}})}
-function cfFill(c){var d=CFD;c=c||{};var o=c.off||d.off;$("cfF1").value=c.fr1!=null?c.fr1:d.fr1;$("cfF2").value=c.fr2!=null?c.fr2:d.fr2;$("cfFr").value=c.free||d.free;$("cfDl").value=c.delai||d.delai;$("cfGa").value=String(c.gar||d.gar||14);
+function cfFill(c){var d=CFD;c=c||{};var o=c.off||d.off;$("cfF1").value=c.fr1!=null?c.fr1:d.fr1;$("cfF2").value=c.fr2!=null?c.fr2:d.fr2;$("cfFr").value=(c.free!=null?c.free:d.free);$("cfDl").value=c.delai||d.delai;$("cfGa").value=String(c.gar||d.gar||14);
 $("cfOn").checked=o.on!==false;$("cfOt").value=o.txt||"";$("cfOc").value=o.code||"";$("cfOp").value=o.pct||"";$("cfO1").checked=!!o.first;$("cfOf").value=o.fin?String(o.fin).slice(0,10):"";
 $("cfAn").value=(c.an||[]).join("\n");var sl=c.sel||d.sel;CFS={bs:(sl.bs||[]).slice(),nw:(sl.nw||[]).slice(),pm:(sl.pm||[]).slice()};$("cfGr").value=c.grev||"";cfSelR()}
 async function cfInit(){try{var t=await (await fetch("index.html?_="+Date.now())).text();CFD=cfDef(t)}catch(e){CFD=cfDef("")}
@@ -686,7 +687,7 @@ async function cfSave(b){var n=function(i){return Math.round(+$(i).value)},c={fr
 off:{on:$("cfOn").checked,txt:$("cfOt").value.trim(),code:$("cfOc").value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,""),pct:n("cfOp"),first:$("cfO1").checked,fin:$("cfOf").value?$("cfOf").value+"T23:59:59Z":""},
 an:$("cfAn").value.split("\n").map(function(x){return x.trim()}).filter(Boolean).slice(0,8),sel:CFS,grev:$("cfGr").value.trim()};
 if(!(c.fr1>=0)||!(c.fr2>=0))return cfSay("Indique les frais de livraison (0 = gratuit).",false);
-if(!(c.free>=1000))return cfSay("« Livraison offerte dès » doit être d’au moins 1 000 FCFA.",false);
+if(!(c.free===0||c.free>=1000))return cfSay("« Livraison offerte dès » : 0 (jamais offerte) ou au moins 1 000 FCFA.",false);
 if(c.off.on&&(!c.off.code||!(c.off.pct>=1&&c.off.pct<=90)))return cfSay("Pour afficher l’offre, il faut un code et une réduction entre 1 et 90 %.",false);
 if(c.off.on&&c.off.fin&&Date.parse(c.off.fin)<Date.now())return cfSay("La date de fin de l’offre est déjà passée.",false);
 if(c.grev&&!/^https:\/\/(g\.page|maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+|search\.google\.com|goo\.gl)\//.test(c.grev))return cfSay("Le lien d’avis doit être un lien Google (https://g.page/… ou https://search.google.com/…).",false);
@@ -776,12 +777,13 @@ var MLT=[
 function mlTpInit(){var h='<option value="">Choisir un modèle…</option>';MLT.forEach(function(g){h+='<optgroup label="'+g[0]+'">'+g[1].map(function(t){return '<option value="'+t[0]+'">'+t[1]+'</option>'}).join("")+'</optgroup>'});$("mlTp").innerHTML=h;$("mlTp").onchange=function(){mlTpUse(this.value)}}
 function mlCtx(){var d=CFD||{},c=(CR[0]||{}).cfg||{},o=c.off||d.off||{},fin=o.fin?new Date(o.fin):null,on=o.on!==false&&o.code&&o.pct&&(!fin||fin>new Date());
 var fs=function(n){return f(n)};return {on:on,code:o.code||"",pct:o.pct||"",first:o.first?"sur ta 1re commande":"sur ta commande",finl:fin?"Valable jusqu’au "+fin.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+".\n\n":"",
-free:fs(c.free||d.free||75000),delai:c.delai||d.delai||"3 à 4 semaines",ref:fs(window.MLREF||1000),fpas:fs(window.MLFID?MLFID.pas:1000),fpal:(window.MLFID?MLFID.palier:100),fval:fs(window.MLFID?MLFID.val:5000),an:new Date().getFullYear()+(new Date().getMonth()>=9?1:0)}}
+free:(function(v){return v?fs(v):""})(c.free!=null?+c.free:(d.free!=null?d.free:75000)),delai:c.delai||d.delai||"3 à 4 semaines",ref:fs(window.MLREF||1000),fpas:fs(window.MLFID?MLFID.pas:1000),fpal:(window.MLFID?MLFID.palier:100),fval:fs(window.MLFID?MLFID.val:5000),an:new Date().getFullYear()+(new Date().getMonth()>=9?1:0)}}
 function mlTpUse(k){var t=null;MLT.forEach(function(g){g[1].forEach(function(x){if(x[0]==k)t=x})});$("mlTpH").textContent="";if(!t)return;
-var X=mlCtx();if(/\{(code|pct)\}/.test(t[2]+t[4])&&!X.on){$("mlTpH").innerHTML='<span class="bad">Aucune offre active : active-la d’abord dans ⚙️ Réglages de la boutique.</span>';$("mlTp").value="";return}
+var X=mlCtx();if(/\{free\}/.test(t[2]+t[3])&&!X.free){$("mlTpH").innerHTML='<span class="bad">La livraison n’est plus offerte : règle « Livraison offerte dès » dans ⚙️ Réglages pour utiliser ce modèle.</span>';$("mlTp").value="";return}
+if(/\{(code|pct)\}/.test(t[2]+t[4])&&!X.on){$("mlTpH").innerHTML='<span class="bad">Aucune offre active : active-la d’abord dans ⚙️ Réglages de la boutique.</span>';$("mlTp").value="";return}
 if(t[6]=="choisir"&&!$("mlPr").value){$("mlTpH").innerHTML='<span class="bad">Choisis d’abord le produit dans « Le bouton ouvre » (plus bas), puis reprends le modèle.</span>';$("mlPr").focus();$("mlTp").value="";return}
 var pn=$("mlPr").value?$("mlPr").options[$("mlPr").selectedIndex].text:"";X.prod=pn;X.offrel=X.on?"En ce moment : −"+X.pct+" % "+X.first+" avec le code "+X.code+".":"";
-var R=function(v){return String(v).replace(/\{(\w+)\}/g,function(m,a){return X[a]!=null?X[a]:m}).replace(/\n{3,}/g,"\n\n").trim()};
+var R=function(v){return noFree(v,X).replace(/\{(\w+)\}/g,function(m,a){return X[a]!=null?X[a]:m}).replace(/\n{3,}/g,"\n\n").trim()};
 $("mlSu").value=R(t[2]);$("mlTi").value=R(t[3]);$("mlTx").value=R(t[4]);$("mlIm").value=t[5]||"";if(t[6]!="choisir")$("mlPr").value="";$("mlBt").value=t[7];
 $("mlTpH").innerHTML='<span class="ok">Modèle rempli ✓ Relis, modifie si besoin, puis « M’envoyer un test ».</span>'}
 function mlPrFill(){var o='<option value="">La boutique</option>';(CP||[]).forEach(function(x){o+='<option value="'+x.id+'">'+esc(x.n)+'</option>'});$("mlPr").innerHTML=o}

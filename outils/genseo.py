@@ -111,7 +111,7 @@ footer{{margin-top:40px;border-top:1px solid #eee;padding:22px 0 40px;font-size:
 <nav class="bc" aria-label="Fil d’Ariane"><a href="/">AST Store</a> › {h1s}</nav>
 <h1>{h1}</h1>
 <div class="in">{intro}</div>
-<ul class="pts"><li>🚚 Livraison partout au Mali</li><li>📦 Offerte dès {free}</li><li>📱 Paiement {paye}</li><li>💬 Commande sur WhatsApp</li></ul>
+<ul class="pts"><li>🚚 Livraison partout au Mali</li>{freeli}<li>📱 Paiement {paye}</li><li>💬 Commande sur WhatsApp</li></ul>
 <div class="g">{cards}</div>
 <h3>Commander depuis Bamako ou le reste du Mali</h3>
 <div class="info">
@@ -143,7 +143,7 @@ for c, slug, h1, h1s, desc, intro in CAT:
                   + f'<b>{"Épuisé" if x["out"] else e(prix)}</b></div></a>')
     liv = (("Code envoyé sur WhatsApp juste après le paiement, aucun frais de livraison."
             if c == "cartes" else
-            f"Partout au Mali en {DELAI}. {fcfa(FRAIS)}, offerte dès {fcfa(FREE)} d’achat. Les produits en stock à Bamako partent tout de suite."))
+            f"Partout au Mali en {DELAI}. Livraison : {fcfa(FRAIS)}{(", offerte dès "+fcfa(FREE)+" d’achat") if FREE else ""}. Les produits en stock à Bamako partent tout de suite."))
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/#p={x['id']}", "item": {
         "@type": "Product", "name": x["n"], "description": x["d"], "image": f"{SITE}/{x['im']}", "sku": f"AST-{x['id']}",
         "offers": ({"@type": "AggregateOffer", "lowPrice": x["min"], "highPrice": x["max"], "priceCurrency": "XOF"} if x["max"] > x["min"]
@@ -159,7 +159,7 @@ for c, slug, h1, h1s, desc, intro in CAT:
         {"@type": "ItemList", "name": h1, "itemListElement": items}]}
     others = "".join(f'<li><a href="/boutique/{s2}">{e(t2)}</a></li>' for c2, s2, t2, *_ in CAT if c2 != c)
     out = PAGE.format(title=e(f"{h1} – prix en FCFA | AST Store"), desc=e(desc), url=url, h1=e(h1), h1s=e(h1s),
-                      intro="".join(f"<p>{e(p)}</p>" for p in intro), free=e(fcfa(FREE)), paye=e(PAYE), cards=cards, liv=e(liv),
+                      intro="".join(f"<p>{e(p)}</p>" for p in intro), freeli=(f"<li>📦 Offerte dès {e(fcfa(FREE))}</li>" if FREE else "<li>🛵 Bamako, Kati et toutes les villes</li>"), paye=e(PAYE), cards=cards, liv=e(liv),
                       wtxt=urllib.parse.quote("Bonjour, j’ai une question sur : " + h1s),
                       others=others, ogimg=f"{SITE}/og-image.png",
                       ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
