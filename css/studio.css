@@ -803,3 +803,13 @@ html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-
 #ash.sm .ashx span{white-space:normal}
 [data-mode="dark"] #ash .ashi{background:rgba(37,211,102,.16);color:#5ee08f}
 [data-mode="dark"] #ash.ko .ashi{background:rgba(231,76,60,.18);color:#ff8a7a}
+
+/* Paiement : étapes repliées derrière « Comment payer ? » (09/12/2026) */
+.pyd{margin:12px 0 4px;border:1px solid var(--ln2);border-radius:14px;background:var(--sf)}
+.pyd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px;font:600 .92rem var(--body);color:var(--tx)}
+.pyd>summary::-webkit-details-marker{display:none}
+.pyd>summary small{font-weight:500;color:var(--mut);font-size:.78rem}
+.pyd>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.pyd[open]>summary::after{transform:rotate(-135deg)}
+.pyd .pys{margin:0;padding:0 14px 12px 14px}
+@media (prefers-reduced-motion:reduce){.pyd>summary::after{transition:none}}
