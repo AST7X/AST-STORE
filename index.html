@@ -213,10 +213,10 @@ function ssel(x){return sel[x.id]!=null?sel[x.id]:(x.sd||0)}
 var P=[
 {id:2,c:"souris",n:"Attack Shark X3",d:"Souris sans fil 49 g PAW3395",pr:47000,cols:[{n:"Orange",p:47000,im:"x3o"},{n:"Rouge motifs",p:47000,im:"x3r"},{n:"Noir motifs",p:47000,im:"x3b"},{n:"Blanc motifs",p:47000,im:"x3w"},{n:"Noir",p:47000,im:"x3k"},{n:"Blanc",p:47000,im:"x3u"},{n:"Violet",p:47000,im:"x3v"}]},
 {id:7,c:"souris",n:"VXE Dragonfly R1",d:"Souris sans fil PAW3395 Bluetooth 2.4G",pr:52000,cols:[{n:"R1 SE Plus (noir)",p:52000,im:"r1b"},{n:"R1 Pro MAX (blanc)",p:52000,im:"r1w"}]},
-{id:3,c:"clavier",n:"AULA F75",d:"Clavier mécanique RGB 75 %",pr:77000,cols:[{n:"Bleu dégradé",p:83500,im:"f1"},{n:"Violet blanc bleu",p:80000,im:"f2"},{n:"Noir (Thunder Black)",p:77500,im:"f3"},{n:"Vert cèdre",p:77500,im:"f4"}]},
+{id:3,c:"clavier",n:"AULA F75",d:"Clavier mécanique RGB 75 %",pr:75000,cols:[{n:"Bleu dégradé",p:83500,im:"f1"},{n:"Violet blanc bleu",p:80000,im:"f2"},{n:"Noir (Thunder Black)",p:77500,im:"f3"},{n:"Vert cèdre",p:77500,im:"f4"}]},
 {id:4,c:"clavier",n:"AULA HERO 68HE",d:"Clavier magnétique Rapid Trigger",pr:80000,bd:"Meilleur clavier du marché",cols:[{n:"Rouge contour",p:80000,im:"h1"},{n:"Rose",p:80000,im:"hp"},{n:"Violet",p:80000,im:"hv"},{n:"Noir",p:80000,im:"hk"}]},
 {id:12,c:"clavier",n:"Clavier K61 60 %",d:"Clavier mécanique 61 touches RGB",pr:30000,cols:[{n:"Noir",p:0,im:"k61n"},{n:"Blanc",p:0,im:"k61b"}]},
-{id:5,c:"casque",n:"MCHOSE V9 Pro",d:"Casque sans fil 2.4G Bluetooth 7.1",pr:57000,cols:[{n:"Noir",p:57000,im:"v9n"},{n:"Blanc bleu",p:57000,im:"v9wb"},{n:"Noir rouge",p:57000,im:"v9nr"},{n:"Rose",p:57000,im:"v9p"}]},
+{id:5,c:"casque",n:"MCHOSE V9 Pro",d:"Casque sans fil 2.4G Bluetooth 7.1",pr:55000,cols:[{n:"Noir",p:55000,im:"v9n"},{n:"Blanc bleu",p:55000,im:"v9wb"},{n:"Noir rouge",p:55000,im:"v9nr"},{n:"Rose",p:55000,im:"v9p"}]},
 {id:8,c:"casque",n:"TANGZU Wan’er SG",d:"Écouteurs intra-auriculaires Hi-Fi",pr:10000,cols:[{n:"Noir",p:17000,im:"tz1"},{n:"Bleu avec micro",p:18000,im:"tz3"},{n:"Blanc",p:17000,im:"tz4"}]},
 {id:11,c:"casque",n:"Casque gaming filaire",d:"Casque gaming avec micro jack 3,5 mm",pr:20000,cols:[{n:"Bleu",p:0,im:"hb"},{n:"Rouge",p:0,im:"hr"}]},
 {id:6,c:"tapis",n:"Tapis topographique",d:"Grand tapis de bureau noir",sz:SZ1,cols:[{n:"Lignes grises",p:0,im:"tp1"},{n:"Lignes blanches",p:0,im:"tp3"}]},
@@ -699,7 +699,7 @@ function pkk(pk){return sel["pk"+pk.id]||0}
 /* Prix d'un pack : pr fixe, sinon somme des produits moins la remise rm. pkOld = prix barré en rouge (old, sinon somme des produits) */
 function pkSum(pk){var t=0;pk.items.forEach(function(it){var x=pr(it.p);t+=price(x,it.i||0,ssel(x))});return t}
 /* Transport (09/12/2026) : hausse ajoutée à chaque produit (PKA, id → montant) ; un pack = anciens prix − remise + 12 000 une seule fois */
-var PKX=12000,PKA={2:12000,7:12000,3:12000,5:12000,14:12000,13:5000,15:7500,8:3000,12:5000};
+var PKX=12000,PKA={2:12000,7:12000,3:10000,5:10000,14:12000,13:5000,15:7500,8:3000,12:5000};
 function pkPrice(pk){if(pk.pr!=null)return pk.pr;var a=0;pk.items.forEach(function(it){a+=PKA[it.p]||0});return Math.max(0,pkSum(pk)-(pk.rm||0)-a+(a?PKX:0))}
 function pkOld(pk){var o=pk.old||pkSum(pk);return o>pkPrice(pk)?o:0}
 function isDg(o){return !o.pk&&!!pr(o.id).dg}
