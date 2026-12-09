@@ -392,6 +392,8 @@ else if(c.contains("avb"))e.innerHTML=avH(x,i);else if(c.contains("gpr"))e.inner
 });
 }
 function share(x){return "https://wa.me/?text="+encodeURIComponent("Regarde ce produit sur AST Store : "+x.n+" – "+f(price(x,idx[x.id]||0,ssel(x)))+"\n"+location.href)}
+/* Photos HD de la fiche produit (09/12/2026) : img/hd/<nom>.webp (1200 px, agrandies par super-résolution), sauf cartes cadeaux et produits ajoutés */
+function imHD(k){var p=IM[k]||"";return /^img\/[^\/]+\.webp$/.test(p)&&!/^img\/gc/.test(p)?p.replace("img/","img/hd/"):p}
 function openP(id){
 var ov=$("dov");
 if(!id){ov.classList.remove("on");curP=0;recR();if(/^#p=/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}return}
@@ -399,7 +401,7 @@ curP=id;try{history.replaceState(null,"","#p="+id)}catch(e){}ov.scrollTop=0;
 recAdd(id);pvAdd(id);
 var x=pr(id),i=idx[id]||0,s=ssel(x),sl="",sw="",o="",m=x.cols.length>1,sp="",out=isOut(x,i);
 x.cols.forEach(function(c,k){
-sl+='<div class="sl1">'+(c.im?'<img src="'+IM[c.im]+'" alt="'+ialt(x,c)+'">':CI[x.c])+'</div>';
+sl+='<div class="sl1">'+(c.im?'<img src="'+imHD(c.im)+'" alt="'+ialt(x,c)+'" decoding="async" onerror="this.onerror=null;this.src=\''+IM[c.im]+'\'">':CI[x.c])+'</div>';
 if(m)sw+='<button class="sw'+(k==i?' on':'')+'" data-p="'+x.id+'" data-i="'+k+'" title="'+c.n+'" aria-label="'+c.n+'" onclick="pick('+x.id+','+k+')"><img src="'+IMT[c.im]+'" alt="" decoding="async"></button>';
 });
 if(x.sz)x.sz.forEach(function(z,k){o+='<option value="'+k+'"'+(k==s?' selected':'')+'>'+szl(z)+(x.pr==null?' · '+f(szp(z)):'')+'</option>'});
