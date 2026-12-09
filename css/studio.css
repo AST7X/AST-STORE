@@ -774,3 +774,23 @@ html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-
   html[data-skin="studio"] #cats .more i{padding:5px 10px;border-radius:10px}
   html[data-skin="studio"] #cats .car{clear:both}
 }
+/* Fenêtre « Ajouté au panier » (09/12/2026) */
+#ash{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px;border-radius:18px;background:var(--sf);border:1px solid var(--ln2);box-shadow:0 18px 40px -16px rgba(0,0,0,.35);transform:translateY(140%);opacity:0;transition:transform .35s var(--e,ease),opacity .25s;pointer-events:none}
+#ash.on{transform:none;opacity:1;pointer-events:auto}
+#ash img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--sf2);flex:0 0 48px}
+#ash .ashx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#ash .ashx b{font:600 .92rem var(--body);color:var(--tx)}
+#ash .ashx span{font-size:.82rem;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ash .ashx small{font-size:.74rem;color:var(--mut)}
+#ash .ashb{display:flex;gap:8px;width:100%}
+#ash .ashb .btn{flex:1;padding:11px;font-size:.88rem}
+#ash .ashc{flex:0 0 auto;border:1px solid var(--ln2);background:none;color:var(--tx);border-radius:999px;padding:10px 16px;font:600 .86rem var(--body);cursor:pointer}
+@media(min-width:900px){#ash{left:auto;right:24px;bottom:24px;width:380px}}
+/* Barre « Commander » collée en bas du panier sur téléphone (09/12/2026) */
+#ckbar{position:fixed;left:0;right:0;z-index:39;display:none;align-items:center;gap:12px;padding:10px 14px;background:var(--bg);border-top:1px solid var(--ln)}
+#ckbar.on{display:flex}
+#ckbar>div{display:flex;flex-direction:column;line-height:1.1}
+#ckbar small{font-size:.72rem;color:var(--mut)}
+#ckbar b{font:700 1.08rem var(--head,inherit);color:var(--tx)}
+#ckbar .btn{flex:1;padding:12px 10px;font-size:.9rem;background:#25d366!important;color:#fff!important;border-color:#25d366!important}
+@media(prefers-reduced-motion:reduce){#ash{transition:none}}
