@@ -103,6 +103,7 @@ Langue du site et des échanges : **français**.
 
 ## Compatibilité des produits (02/12/2026)
 - Bloc « Compatible avec » sur la fiche produit (`cpH(x)`, entre la disponibilité et les caractéristiques) : badges sobres (`.cpb`, icônes SVG `CPI`, styles en bas de `css/studio.css`), « Pas de … » en pointillés pour ce qui ne marche pas, petite précision dessous.
+- MCHOSE V9 Pro (id 5) : PS5 / PS4 ajoutés le 10/12/2026 (confirmé par le client et les revendeurs LDLC, Newegg ; site du fabricant non joignable), avec le récepteur USB 2.4G, pas en Bluetooth.
 - Données : `var CPT={id:{ok:[clés],no:[textes],n:"précision"}}`, libellés dans `CPK`. **Ne mettre que ce que le fabricant confirme** (vérifié sur les fiches fabricants le 02/12). Un nouveau produit sans entrée dans `CPT` n'affiche simplement pas le bloc.
 - La recherche trouve aussi les produits par compatibilité (« ps5 », « mac », « android »…) grâce à `cpTx()`.
 
