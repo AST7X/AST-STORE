@@ -130,12 +130,12 @@ var OFFRE={fin:"2026-12-31T23:59:59Z",txt:"Offre de lancement",code:"AST7X"};
 var INFPCT=5,INF=[];
 var VILLES=[["Bamako",1],["Kati",1],["Koulikoro",2],["Sikasso",2],["Ségou",2],["Mopti",2],["Koutiala",2],["Kayes",2],["Gao",2],["Tombouctou",2],["Autre ville",2]];
 var SPECS={
-17:["Anneaux de précision pour les joysticks de manette","Taille : 2 cm × 0,5 cm","Noir souple, gris dur ou assortiment mixte","Se commande avec un autre produit (souris, clavier, casque, tapis…) ou dès 10 000 FCFA d’accessoires manette"],
+17:["Anneaux de précision pour les joysticks de manette","Taille : 2 cm × 0,5 cm","Assortiment mixte (souple et dur) dans le pack","Vendus uniquement en pack avec les rehausseurs Contrôle Freak (Pack Manette)"],
 18:["Housse de protection en silicone pour manette PS5","Protège la manette et améliore la prise en main","7 motifs au choix","Se commande avec un autre produit (souris, clavier, casque, tapis…) ou dès 10 000 FCFA d’accessoires manette"],
 13:["Clavier esport à interrupteurs magnétiques","Précision 0,01 mm, taux de retour 8K","Rétroéclairage RGB"],
 14:["Clavier esport à interrupteurs magnétiques","Boîtier aluminium (version Pro), format compact","Plusieurs versions : blanc RGB, V2, Pro relief et 68 touches noir"],
 15:["Souris sans fil avec base de charge magnétique","Base RGB avec port USB pour le récepteur","Coloris rouge, blanc ou noir"],
-16:["Rehausseurs de joysticks pour manette","Meilleure précision et meilleure prise en main","Vendus par paire, en blanc, violet ou noir","Se commande avec un autre produit (souris, clavier, casque, tapis…) ou dès 10 000 FCFA d’accessoires manette"],
+16:["Rehausseurs de joysticks pour manette","Meilleure précision et meilleure prise en main","Vendus par paire, en blanc, violet ou noir","Vendus uniquement en pack avec les anneaux Precision Ring (Pack Manette)"],
 20:["Recharge ton portefeuille PlayStation Store","Code numérique envoyé par WhatsApp","Aucun frais de livraison"],
 21:["Monnaie du jeu Fortnite : skins, passes, objets","Code numérique envoyé par WhatsApp","Aucun frais de livraison"],
 24:["Moins cher : les V-Bucks sont ajoutés directement sur ton compte Epic Games","⚠️ Moins sécurisé que la carte V-Bucks classique : tu dois nous donner accès à ton compte Epic Games (on te guide sur WhatsApp). Pense à changer ton mot de passe après","Tu préfères le plus sûr ? Prends la carte V-Bucks classique (code à utiliser toi-même)","Aucun frais de livraison"],
@@ -147,7 +147,7 @@ var SPECS={
 4:["Interrupteurs magnétiques Rapid Trigger (précision 0,01 mm)","Taux de retour 8K, filaire, boîtier lumineux RGB néon","Plaque métallique, compatible interrupteurs mixtes"],
 12:["Clavier mécanique compact 60 %, 61 touches, filaire","Rétroéclairage RGB"],
 5:["Compatible PS5 et PS4 : avec le récepteur USB 2.4G branché sur la console (pas en Bluetooth)","Sans fil 2.4G + Bluetooth 5.3, son surround 7.1","Haut-parleurs 53 mm, égaliseur personnalisable","Batterie 2000 mAh, micro intégré"],
-8:["Écouteurs intra-auriculaires Hi-Fi, pilote dynamique 10 mm","Câble détachable, jack 3,5 mm","Version avec micro : bleu"],
+8:["Compatible PS5 et PS4 : à brancher sur la prise jack 3,5 mm de la manette","Écouteurs intra-auriculaires Hi-Fi, pilote dynamique 10 mm","Câble détachable, jack 3,5 mm","Version avec micro : bleu"],
 11:["Casque gaming avec micro","Jack 3,5 mm, commande sur le câble"],
 6:["Grand tapis de bureau, motif topographique","Épaisseur 2 mm, nombreuses tailles"],
 9:["Tapis gaming X-Raypad Equate Plus V2, bords cousus","Tailles de 20×20 à 50×50 cm, épaisseur 2 à 5 mm"],
@@ -166,7 +166,7 @@ var CPT={
 14:{ok:["win","mac","lin","cons"],n:"Filaire USB. Sur PS5 et Xbox : avec le câble USB, seulement dans les jeux qui acceptent le clavier."},
 12:{ok:["usb","cons"],n:"Clavier filaire USB classique. Sur PS5 et Xbox : avec le câble USB, seulement dans les jeux qui acceptent le clavier."},
 5:{ok:["win","mac","ps5","ps4","ns","tel"],n:"PS5 et PS4 : avec le récepteur USB 2.4G branché sur la console (pas en Bluetooth). PC, ordinateur portable, Nintendo Switch, téléphone et tablette : Bluetooth, 2.4G ou câble."},
-8:{ok:["jack","tel","win","ns"],n:"Tout appareil avec une prise jack 3,5 mm, y compris les manettes PS4, PS5 et Xbox. iPhone et téléphones sans prise jack : il faut un adaptateur."},
+8:{ok:["jack","ps5","ps4","tel","win","ns"],n:"Tout appareil avec une prise jack 3,5 mm, y compris les manettes PS4, PS5 et Xbox. iPhone et téléphones sans prise jack : il faut un adaptateur."},
 11:{ok:["jack","tel","win","ps5","ps4","ns"],n:"À brancher sur la prise jack 3,5 mm du téléphone, de l’ordinateur ou de la manette. iPhone et téléphones sans prise jack : il faut un adaptateur."},
 6:{ok:["mou"]},9:{ok:["mou"]},10:{ok:["mou"]},
 16:{ok:["ps5","ps4"],n:"Fixation à 4 pattes pour les joysticks des manettes PlayStation."},
@@ -217,7 +217,7 @@ var P=[
 {id:4,c:"clavier",n:"AULA HERO 68HE",d:"Clavier magnétique Rapid Trigger",pr:80000,cols:[{n:"Rouge contour",p:80000,im:"h1"},{n:"Rose",p:80000,im:"hp"},{n:"Violet",p:80000,im:"hv"},{n:"Noir",p:80000,im:"hk"}]},
 {id:12,c:"clavier",n:"Clavier K61 60 %",d:"Clavier mécanique 61 touches RGB",pr:30000,cols:[{n:"Noir",p:0,im:"k61n"},{n:"Blanc",p:0,im:"k61b"}]},
 {id:5,c:"casque",n:"MCHOSE V9 Pro",d:"Casque sans fil 2.4G Bluetooth 7.1, compatible PS5",pr:55000,cols:[{n:"Noir",p:55000,im:"v9n"},{n:"Blanc bleu",p:55000,im:"v9wb"},{n:"Noir rouge",p:55000,im:"v9nr"},{n:"Rose",p:55000,im:"v9p"}]},
-{id:8,c:"casque",n:"TANGZU Wan’er SG",d:"Écouteurs intra-auriculaires Hi-Fi",pr:10000,cols:[{n:"Noir",p:17000,im:"tz1"},{n:"Bleu avec micro",p:18000,im:"tz3"},{n:"Blanc",p:17000,im:"tz4"}]},
+{id:8,c:"casque",n:"TANGZU Wan’er SG",d:"Écouteurs intra-auriculaires Hi-Fi, compatibles PS5",pr:10000,cols:[{n:"Noir",p:17000,im:"tz1"},{n:"Bleu avec micro",p:18000,im:"tz3"},{n:"Blanc",p:17000,im:"tz4"}]},
 {id:11,c:"casque",n:"Casque gaming filaire",d:"Casque gaming avec micro jack 3,5 mm",pr:20000,cols:[{n:"Bleu",p:0,im:"hb"},{n:"Rouge",p:0,im:"hr"}]},
 {id:6,c:"tapis",n:"Tapis topographique",d:"Grand tapis de bureau noir",sz:SZ1,cols:[{n:"Lignes grises",p:0,im:"tp1"},{n:"Lignes blanches",p:0,im:"tp3"}]},
 {id:9,c:"tapis",n:"Tapis X-Raypad Equate Plus V2",d:"Tapis gaming X-Raypad",sz:SZX,sd:11,cols:[{n:"Noir",p:0,im:"xr1"},{n:"Rouge",p:0,im:"xr2"},{n:"Rose",p:0,im:"xr3"},{n:"Bleu",p:0,im:"xr4"}]},
@@ -377,7 +377,7 @@ sl+='<div class="sl1">'+(c.im?(k==i?'<img src="'+IM[c.im]+'" alt="'+ialt(x,c)+'"
 if(m)sw+='<button class="sw'+(k==i?' on':'')+'" data-p="'+x.id+'" data-i="'+k+'" title="'+c.n+'" aria-label="'+c.n+'" onclick="pick('+x.id+','+k+')"><img src="'+IMT[c.im]+'" alt="" loading="lazy" decoding="async"></button>';
 });
 if(x.sz)x.sz.forEach(function(z,k){o+='<option value="'+k+'"'+(k==s?' selected':'')+'>'+szl(z)+'</option>'});
-return '<div class="pc rv"><div class="pi'+(x.dg?' dgp':'')+'" onclick="openP('+x.id+')"><button class="hrt'+(fav[x.id]?' on':'')+'" data-p="'+x.id+'" aria-label="Favori" onclick="event.stopPropagation();togFav('+x.id+')">♥</button>'+(x.bd?'<span class="bd">'+x.bd+'</span>':'')+'<div class="sl" data-p="'+x.id+'" style="transform:translateX(-'+i*100+'%)">'+sl+'</div>'+gp(x,s)+'</div><div class="pb"><h4 onclick="openP('+x.id+')">'+x.n+'</h4><div class="rvln" data-r="'+x.id+'">'+rvLine(x.id)+'</div>'+atr(x)+'<div class="sws">'+sw+(x.cols.length>4?'<span class="swm" onclick="openP('+x.id+')">+'+(x.cols.length-4)+'</span>':'')+'</div>'+(x.sz?'<select class="sel" data-p="'+x.id+'" onchange="setSz('+x.id+',this.value)">'+o+'</select>':'')+'<div class="bt"><div class="pr pp" data-p="'+x.id+'">'+pf(price(x,i,s),x)+'</div>'+stk(x)+'<button class="btn ab" data-p="'+x.id+'" onclick="addP('+x.id+')"'+(isOut(x,i)?' disabled':'')+'>'+(isOut(x,i)?'Épuisé':'Ajouter au panier')+'</button><button class="btn shr" onclick="shrP('+x.id+')">'+SHI+' Partager</button></div></div></div>';
+return '<div class="pc rv"><div class="pi'+(x.dg?' dgp':'')+'" onclick="openP('+x.id+')"><button class="hrt'+(fav[x.id]?' on':'')+'" data-p="'+x.id+'" aria-label="Favori" onclick="event.stopPropagation();togFav('+x.id+')">♥</button>'+(x.bd?'<span class="bd">'+x.bd+'</span>':'')+'<div class="sl" data-p="'+x.id+'" style="transform:translateX(-'+i*100+'%)">'+sl+'</div>'+gp(x,s)+'</div><div class="pb"><h4 onclick="openP('+x.id+')">'+x.n+'</h4><div class="rvln" data-r="'+x.id+'">'+rvLine(x.id)+'</div>'+atr(x)+'<div class="sws">'+sw+(x.cols.length>4?'<span class="swm" onclick="openP('+x.id+')">+'+(x.cols.length-4)+'</span>':'')+'</div>'+(x.sz?'<select class="sel" data-p="'+x.id+'" onchange="setSz('+x.id+',this.value)">'+o+'</select>':'')+'<div class="bt"><div class="pr pp" data-p="'+x.id+'">'+pf(price(x,i,s),x)+'</div>'+stk(x)+'<button class="btn ab" data-p="'+x.id+'" onclick="addP('+x.id+')"'+(isOut(x,i)?' disabled':'')+'>'+(isOut(x,i)?'Épuisé':PKONLY[x.id]?'Voir le pack':'Ajouter au panier')+'</button><button class="btn shr" onclick="shrP('+x.id+')">'+SHI+' Partager</button></div></div></div>';
 }
 function upd(id){
 var x=pr(id),i=idx[id]||0,s=ssel(x);
@@ -387,7 +387,7 @@ if(c.contains("sl")){e.style.transform="translateX(-"+i*100+"%)";var im=e.childr
 else if(c.contains("pp"))e.innerHTML=pf(price(x,i,s),x);
 else if(c.contains("sw"))c.toggle("on",e.dataset.i==i);
 else if(c.contains("sel"))e.value=s;
-else if(c.contains("ab")){var oo=isOut(x,i);e.disabled=oo;e.textContent=oo?"Épuisé":"Ajouter au panier"}
+else if(c.contains("ab")){var oo=isOut(x,i);e.disabled=oo;e.textContent=oo?"Épuisé":PKONLY[id]?"Voir le pack":"Ajouter au panier"}
 else if(c.contains("avb"))e.innerHTML=avH(x,i);else if(c.contains("gpr"))e.innerHTML=glab(x,s);else if(c.contains("hrt"))c.toggle("on",!!fav[id]);
 });
 }
@@ -406,7 +406,7 @@ if(m)sw+='<button class="sw'+(k==i?' on':'')+'" data-p="'+x.id+'" data-i="'+k+'"
 });
 if(x.sz)x.sz.forEach(function(z,k){o+='<option value="'+k+'"'+(k==s?' selected':'')+'>'+szl(z)+(x.pr==null?' · '+f(szp(z)):'')+'</option>'});
 (SPECS[id]||[]).forEach(function(t){sp+='<li>'+t+'</li>'});
-$("dbox").innerHTML='<div class="pi'+(x.dg?' dgp':'')+'"><button class="hrt'+(fav[x.id]?' on':'')+'" data-p="'+x.id+'" aria-label="Favori" onclick="togFav('+x.id+')">♥</button><div class="sl" data-p="'+x.id+'" style="transform:translateX(-'+i*100+'%)">'+sl+'</div>'+gp(x,s)+'</div><div class="pb"><h4>'+x.n+'</h4><div class="rvln big" data-r="'+x.id+'">'+rvLine(x.id,1)+'</div><div class="sws">'+sw+'</div>'+(x.sz?'<select class="sel" data-p="'+x.id+'" onchange="setSz('+x.id+',this.value)">'+o+'</select>':'')+'<div class="avb" data-p="'+x.id+'">'+avH(x,i)+'</div>'+garH(x)+cpH(x)+'<ul class="spec">'+sp+'</ul>'+'<div class="sm2">Un doute pour ton appareil ? <a class="lnk" target="_blank" rel="noopener" href="'+wa("Bonjour, ce produit est-il compatible avec mon appareil ? "+x.n)+'">Demande-nous sur WhatsApp</a></div>'+'<div class="trust"><span>🧡 Paiement Orange Money'+(WAVE?' ou Wave':'')+'</span><span>💬 Commande confirmée sur WhatsApp</span><span>↩️ Remboursé si non expédié</span></div>'+rvH(x)+simH(x)+'<div class="bt"><div class="pr pp" data-p="'+x.id+'">'+pf(price(x,i,s),x)+'</div><button class="btn ab" data-p="'+x.id+'" onclick="addP('+x.id+')"'+(out?' disabled':'')+'>'+(out?'Épuisé':'Ajouter au panier')+'</button><button class="btn shr" onclick="shrP('+x.id+')">'+SHI+' Partager</button></div></div>';
+$("dbox").innerHTML='<div class="pi'+(x.dg?' dgp':'')+'"><button class="hrt'+(fav[x.id]?' on':'')+'" data-p="'+x.id+'" aria-label="Favori" onclick="togFav('+x.id+')">♥</button><div class="sl" data-p="'+x.id+'" style="transform:translateX(-'+i*100+'%)">'+sl+'</div>'+gp(x,s)+'</div><div class="pb"><h4>'+x.n+'</h4><div class="rvln big" data-r="'+x.id+'">'+rvLine(x.id,1)+'</div><div class="sws">'+sw+'</div>'+(x.sz?'<select class="sel" data-p="'+x.id+'" onchange="setSz('+x.id+',this.value)">'+o+'</select>':'')+'<div class="avb" data-p="'+x.id+'">'+avH(x,i)+'</div>'+garH(x)+cpH(x)+'<ul class="spec">'+sp+'</ul>'+'<div class="sm2">Un doute pour ton appareil ? <a class="lnk" target="_blank" rel="noopener" href="'+wa("Bonjour, ce produit est-il compatible avec mon appareil ? "+x.n)+'">Demande-nous sur WhatsApp</a></div>'+'<div class="trust"><span>🧡 Paiement Orange Money'+(WAVE?' ou Wave':'')+'</span><span>💬 Commande confirmée sur WhatsApp</span><span>↩️ Remboursé si non expédié</span></div>'+rvH(x)+simH(x)+'<div class="bt"><div class="pr pp" data-p="'+x.id+'">'+pf(price(x,i,s),x)+'</div><button class="btn ab" data-p="'+x.id+'" onclick="addP('+x.id+')"'+(out?' disabled':'')+'>'+(out?'Épuisé':PKONLY[x.id]?'Voir le pack':'Ajouter au panier')+'</button><button class="btn shr" onclick="shrP('+x.id+')">'+SHI+' Partager</button></div></div>';
 ov.classList.add("on");rvLoad();
 }
 function pick(id,i){idx[id]=i;lk[id]=Date.now()+8000;upd(id);save()}
@@ -683,7 +683,8 @@ h+='</div></div>';
 $("cats").innerHTML=h;rvObs();twScan();
 }
 function isOut(x,i){return !!(x.out||x.cols[i].out)}
-function addP(id){var x=pr(id),i=idx[id]||0,s=ssel(x),k=id+"|"+i+"|"+s;if(isOut(x,i))return;cart[k]=cart[k]||{id:id,i:i,s:s,q:0};cart[k].q++;save();render();flyAdd(id,x.cols[i].im?IM[x.cols[i].im]:"");addSh(x,i,s)}
+var PKONLY={16:7,17:7};function pkGo(id){var pk=pkById(id);openP(0);tab("pack");setTimeout(function(){var e=$("pk"+id);if(e)e.scrollIntoView({block:"start",behavior:"smooth"})},150);sht({ic:"i",t:"Vendus ensemble, en pack",s:esc(pk.n)+" · "+f(pkPrice(pk))})}
+function addP(id){if(PKONLY[id]){pkGo(PKONLY[id]);return}var x=pr(id),i=idx[id]||0,s=ssel(x),k=id+"|"+i+"|"+s;if(isOut(x,i))return;cart[k]=cart[k]||{id:id,i:i,s:s,q:0};cart[k].q++;save();render();flyAdd(id,x.cols[i].im?IM[x.cols[i].im]:"");addSh(x,i,s)}
 function chg(k,d){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];save();render()}
 var SHI='<svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 var PK=[
@@ -692,6 +693,7 @@ var PK=[
 {id:2,n:"Pack Débutant",d:"Tout pour bien commencer : souris, clavier 60 %, tapis et casque.",items:[{p:2,i:1},{p:12,kb:1},{p:10,i:0},{p:11,i:0}],pr:null,rm:5000},
 {id:3,n:"Pack Clavier + Souris",d:"Le duo pour jouer et taper avec précision.",items:[{p:3,kb:1},{p:2,i:0}],pr:null,rm:5000},
 {id:4,n:"Pack Souris + Tapis",d:"Un capteur précis et une glisse parfaite.",items:[{p:2,i:3},{p:9,i:0}],pr:null,rm:5000},
+{id:7,n:"Pack Manette",d:"Les rehausseurs Contrôle Freak et les anneaux Precision Ring : plus de précision sur tes joysticks. Vendus uniquement ensemble.",items:[{p:16,kb:1},{p:17,i:2}],pr:null,rm:0,kl:"Couleur des Contrôle Freak"},
 {id:5,n:"Pack Pro",d:"Le haut de gamme : R1 Pro MAX, HERO 68HE, tapis dragon et casque V9 Pro.",items:[{p:7,i:1},{p:4,kb:1},{p:10,i:0},{p:5,i:0}],pr:null,rm:5000}
 ];
 function pkById(id){return PK.filter(function(k){return k.id==id})[0]}
@@ -718,8 +720,8 @@ imgs+='<figure><img src="'+IM[c.im]+'" alt="'+esc(x.n)+'" loading="lazy" decodin
 if(it.kb){kx=x;kc=c.n}
 lines+='<li><img src="'+IMT[c.im]+'" alt="" loading="lazy"><span>'+esc(x.n)+'</span><small>'+esc(c.n)+'</small></li>';
 });
-if(kx)kx.cols.forEach(function(c,k){sw+='<button class="sw'+(k==kb?' on':'')+'" title="'+c.n+'" aria-label="Clavier '+c.n+'" onclick="pkPick('+pk.id+','+k+')"><img src="'+IMT[c.im]+'" alt="" loading="lazy" decoding="async"></button>'});
-h+='<article class="pkc pk2'+(pkSeen[pk.id]?'':' pkr')+'" id="pk'+pk.id+'" style="--d:'+(n%3)*90+'ms"><div class="pkv n'+pk.items.length+'">'+imgs+'<span class="pkq">'+pk.items.length+' produits</span></div><div class="pkb"><div class="pkt"><h4>'+pk.n+'</h4><div class="pr">'+(pkOld(pk)?'<s class="pkold">'+f(pkOld(pk))+'</s>':'')+pf(pkPrice(pk))+(pkOld(pk)?'<em class="pksv">−'+f(pkOld(pk)-pkPrice(pk))+'</em>':'')+'</div></div><p class="pkd">'+pk.d+'</p><ul class="pki">'+lines+'</ul>'+(sw?'<div class="pkk"><small>Couleur du clavier : <b>'+esc(kc)+'</b></small><div class="sws">'+sw+'</div></div>':'')+'<div class="pka"><button class="btn pkadd" onclick="addPk('+pk.id+')">Ajouter le pack au panier</button><button class="pksh" onclick="shrK('+pk.id+')" aria-label="Partager le '+esc(pk.n)+'">'+SHI+'</button></div></div></article>';
+if(kx)kx.cols.forEach(function(c,k){sw+='<button class="sw'+(k==kb?' on':'')+'" title="'+c.n+'" aria-label="'+(pk.kl?'':'Clavier ')+c.n+'" onclick="pkPick('+pk.id+','+k+')"><img src="'+IMT[c.im]+'" alt="" loading="lazy" decoding="async"></button>'});
+h+='<article class="pkc pk2'+(pkSeen[pk.id]?'':' pkr')+'" id="pk'+pk.id+'" style="--d:'+(n%3)*90+'ms"><div class="pkv n'+pk.items.length+'">'+imgs+'<span class="pkq">'+pk.items.length+' produits</span></div><div class="pkb"><div class="pkt"><h4>'+pk.n+'</h4><div class="pr">'+(pkOld(pk)?'<s class="pkold">'+f(pkOld(pk))+'</s>':'')+pf(pkPrice(pk))+(pkOld(pk)?'<em class="pksv">−'+f(pkOld(pk)-pkPrice(pk))+'</em>':'')+'</div></div><p class="pkd">'+pk.d+'</p><ul class="pki">'+lines+'</ul>'+(sw?'<div class="pkk"><small>'+(pk.kl||'Couleur du clavier')+' : <b>'+esc(kc)+'</b></small><div class="sws">'+sw+'</div></div>':'')+'<div class="pka"><button class="btn pkadd" onclick="addPk('+pk.id+')">Ajouter le pack au panier</button><button class="pksh" onclick="shrK('+pk.id+')" aria-label="Partager le '+esc(pk.n)+'">'+SHI+'</button></div></div></article>';
 });
 $("v-pack").innerHTML=h+'</div>';pkObs();
 }

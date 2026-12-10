@@ -239,3 +239,7 @@ Langue du site et des échanges : **français**.
 - Textes au « tu » (connexion, code promo, Mon compte, « Les setups de nos clients ») ; les pages légales de Infos & aide restent au « vous ».
 - Intro X3 sur téléphone : 500 px de haut, texte en bas de l'intro (bas de `css/studio.css`). Cartes cadeaux sur une ligne qui défile de côté et placées après les rayons (`mobPos()`).
 - Zones de toucher agrandies (pastilles coloris, cœur) par `::before`, sans changer l'apparence. Icônes du haut (☾ ☀, code promo, WhatsApp) en SVG au trait.
+
+## Pack Manette et écouteurs PS5 (10/12/2026)
+- **Pack Manette** (`PK` id 7) : Contrôle Freak (couleur au choix, `kb`) + Precision Ring « Mixte », 8 000 FCFA (somme, `rm:0`). Libellé du choix par pack : `pk.kl` (sinon « Couleur du clavier »). **Contrôle Freak (16) et Precision Ring (17) ne se vendent qu'en pack** (demande du client) : `PKONLY={16:7,17:7}`, leur bouton devient « Voir le pack » et `addP()` ouvre le pack (`pkGo()`). Un pack n'est pas compté comme accessoire manette (`isMnt`), donc le Pack Manette se commande seul ; la règle `MNMIN` ne reste utile que pour le Skin (18).
+- Écouteurs TANGZU Wan’er SG (id 8) : PS5 / PS4 (prise jack de la manette) dans `CPT`, `SPECS` et la description.
