@@ -936,7 +936,7 @@ if(fd){var fl="Fidélité : "+(fnb*FID.palier)+" pts = −"+f(fd);lastPromo=(las
 h+='<div class="row tot"><b>Total</b><b class="pr">'+f(fin)+'</b></div>';
 var gp=Math.floor(Math.max(0,fin-fee)/FID.pas);if(gp>0)h+='<div class="sm2 fidg">⭐ '+(u?'Cette commande te rapportera <b>'+gp+' points</b> fidélité.':'Crée un compte pour gagner <b>'+gp+' points</b> fidélité avec cette commande.')+'</div>';
 lastTotal=fin;lastFee=fee;
-var mOnly=!!mHas[17]&&!ks.some(function(k){var o=cart[k];return !isDg(o)&&o.id!=17});var ok=!mOnly&&(tp==0||ship.adr.trim().length>3)&&ship.tel.replace(/\D/g,"").length>=8&&(cur||(ship.nom||"").trim().length>1);
+var mOnly=!!mHas[17]&&!ks.some(function(k){var o=cart[k];return o.id!=17||o.pk});var ok=!mOnly&&(tp==0||ship.adr.trim().length>3)&&ship.tel.replace(/\D/g,"").length>=8&&(cur||(ship.nom||"").trim().length>1);
 lastShip=(tp==0?"Cartes cadeaux – code par WhatsApp":ship.ville+", "+ship.adr.trim())+" – Tél : "+ship.tel.trim()+(ship.note.trim()?" – Remarque : "+ship.note.trim():"");
 msg+="Livraison : "+(tp==0?"code numérique par WhatsApp":(fee?f(fee):"offerte"))+" ("+lastShip+")"+(tp>0?"\nLivraison estimée : "+DELAI+delDt():"")+"\nTotal : "+f(fin)+"\nPaiement : "+pm().n+" (après votre confirmation)"+"\nSuivi de ma commande : "+SITE+"#suivi="+pend;
 $("cart").innerHTML=h+'<button class="lnk" style="margin-top:8px" onclick="clr()">Vider le panier</button>';
