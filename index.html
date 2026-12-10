@@ -130,12 +130,12 @@ var OFFRE={fin:"2026-12-31T23:59:59Z",txt:"Offre de lancement",code:"AST7X"};
 var INFPCT=5,INF=[];
 var VILLES=[["Bamako",1],["Kati",1],["Koulikoro",2],["Sikasso",2],["Ségou",2],["Mopti",2],["Koutiala",2],["Kayes",2],["Gao",2],["Tombouctou",2],["Autre ville",2]];
 var SPECS={
-17:["Anneaux de précision pour les joysticks de manette","Taille : 2 cm × 0,5 cm","Assortiment mixte (souple et dur) dans le pack","Vendus uniquement en pack avec les rehausseurs Contrôle Freak (Pack Manette)"],
-18:["Housse de protection en silicone pour manette PS5","Protège la manette et améliore la prise en main","7 motifs au choix","Se commande avec un autre produit (souris, clavier, casque, tapis…) ou dès 10 000 FCFA d’accessoires manette"],
+17:["Anneaux de précision pour les joysticks de manette","Taille : 2 cm × 0,5 cm","Noir souple, gris dur ou assortiment mixte","Se commande avec les Contrôle Freak (ou le Pack Manette), ou avec un autre produit d’au moins 10 000 FCFA"],
+18:["Housse de protection en silicone pour manette PS5","Protège la manette et améliore la prise en main","7 motifs au choix","Se commande avec un autre produit d’au moins 10 000 FCFA (souris, clavier, casque, tapis…)"],
 13:["Clavier esport à interrupteurs magnétiques","Précision 0,01 mm, taux de retour 8K","Rétroéclairage RGB"],
 14:["Clavier esport à interrupteurs magnétiques","Boîtier aluminium (version Pro), format compact","Plusieurs versions : blanc RGB, V2, Pro relief et 68 touches noir"],
 15:["Souris sans fil avec base de charge magnétique","Base RGB avec port USB pour le récepteur","Coloris rouge, blanc ou noir"],
-16:["Rehausseurs de joysticks pour manette","Meilleure précision et meilleure prise en main","Vendus par paire, en blanc, violet ou noir","Vendus uniquement en pack avec les anneaux Precision Ring (Pack Manette)"],
+16:["Rehausseurs de joysticks pour manette","Meilleure précision et meilleure prise en main","Vendus par paire, en blanc, violet ou noir","Se commande avec les Precision Ring (ou le Pack Manette), ou avec un autre produit d’au moins 10 000 FCFA"],
 20:["Recharge ton portefeuille PlayStation Store","Code numérique envoyé par WhatsApp","Aucun frais de livraison"],
 21:["Monnaie du jeu Fortnite : skins, passes, objets","Code numérique envoyé par WhatsApp","Aucun frais de livraison"],
 24:["Moins cher : les V-Bucks sont ajoutés directement sur ton compte Epic Games","⚠️ Moins sécurisé que la carte V-Bucks classique : tu dois nous donner accès à ton compte Epic Games (on te guide sur WhatsApp). Pense à changer ton mot de passe après","Tu préfères le plus sûr ? Prends la carte V-Bucks classique (code à utiliser toi-même)","Aucun frais de livraison"],
@@ -683,7 +683,7 @@ h+='</div></div>';
 $("cats").innerHTML=h;rvObs();twScan();
 }
 function isOut(x,i){return !!(x.out||x.cols[i].out)}
-var PKONLY={16:7,17:7};function pkGo(id){var pk=pkById(id);openP(0);tab("pack");setTimeout(function(){var e=$("pk"+id);if(e)e.scrollIntoView({block:"start",behavior:"smooth"})},150);sht({ic:"i",t:"Vendus ensemble, en pack",s:esc(pk.n)+" · "+f(pkPrice(pk))})}
+var PKONLY={};function pkGo(id){var pk=pkById(id);openP(0);tab("pack");setTimeout(function(){var e=$("pk"+id);if(e)e.scrollIntoView({block:"start",behavior:"smooth"})},150);sht({ic:"i",t:"Vendus ensemble, en pack",s:esc(pk.n)+" · "+f(pkPrice(pk))})}
 function addP(id){if(PKONLY[id]){pkGo(PKONLY[id]);return}var x=pr(id),i=idx[id]||0,s=ssel(x),k=id+"|"+i+"|"+s;if(isOut(x,i))return;cart[k]=cart[k]||{id:id,i:i,s:s,q:0};cart[k].q++;save();render();flyAdd(id,x.cols[i].im?IM[x.cols[i].im]:"");addSh(x,i,s)}
 function chg(k,d){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];save();render()}
 var SHI='<svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
@@ -693,7 +693,7 @@ var PK=[
 {id:2,n:"Pack Débutant",d:"Tout pour bien commencer : souris, clavier 60 %, tapis et casque.",items:[{p:2,i:1},{p:12,kb:1},{p:10,i:0},{p:11,i:0}],pr:null,rm:5000},
 {id:3,n:"Pack Clavier + Souris",d:"Le duo pour jouer et taper avec précision.",items:[{p:3,kb:1},{p:2,i:0}],pr:null,rm:5000},
 {id:4,n:"Pack Souris + Tapis",d:"Un capteur précis et une glisse parfaite.",items:[{p:2,i:3},{p:9,i:0}],pr:null,rm:5000},
-{id:7,n:"Pack Manette",d:"Les rehausseurs Contrôle Freak et les anneaux Precision Ring : plus de précision sur tes joysticks. Vendus uniquement ensemble.",items:[{p:16,kb:1},{p:17,i:2}],pr:null,rm:0,kl:"Couleur des Contrôle Freak"},
+{id:7,n:"Pack Manette",d:"Les rehausseurs Contrôle Freak et les anneaux Precision Ring : plus de précision sur tes joysticks.",items:[{p:16,kb:1},{p:17,i:2}],pr:null,rm:0,kl:"Couleur des Contrôle Freak"},
 {id:5,n:"Pack Pro",d:"Le haut de gamme : R1 Pro MAX, HERO 68HE, tapis dragon et casque V9 Pro.",items:[{p:7,i:1},{p:4,kb:1},{p:10,i:0},{p:5,i:0}],pr:null,rm:5000}
 ];
 function pkById(id){return PK.filter(function(k){return k.id==id})[0]}
@@ -888,7 +888,7 @@ function adrsH(){var h='<h2 class="s">📍 Mes adresses</h2>';if(!adrs.length)re
 h+='<div class="box adbx"><div class="adh"><b>📍 Mes adresses</b><span>'+adrs.length+' enregistrée'+(adrs.length>1?'s':'')+'</span></div>';adrs.forEach(function(a){h+='<div class="row adr1"><div><b>'+esc(a.lb)+'</b><div class="adx">'+esc(a.ville)+' · '+esc(a.adr)+'</div><small>'+esc(a.tel)+(a.note?' · '+esc(a.note):'')+'</small></div><button type="button" class="lnk" onclick="adrDel(\''+a.id+'\')">Retirer</button></div>'});return h+'<small class="sm2">'+adrWhere()+'</small></div>'}
 /* Accessoires manette (10/12/2026) : trop légers pour payer le transport seuls → avec un autre produit ou dès MNMIN d'accessoires */
 var MNMIN=10000;function isMnt(o){if(!o||o.pk)return false;var x=pr(o.id);return !!(x&&x.c=="manette")}
-function mnGo(){toast("Ajoute un autre produit ou encore des accessoires manette");try{openP(0)}catch(e){}tab("shop");setTimeout(function(){try{go("manette")}catch(e){}},80)}
+function mnGo(){toast("Ajoute un produit d’au moins "+f(MNMIN)+", ou Contrôle Freak + Precision Ring");try{openP(0)}catch(e){}tab("shop");setTimeout(function(){try{go("manette")}catch(e){}},80)}
 function shipMiss(tp){var m=[];if(!cur&&(ship.nom||"").trim().length<2)m.push("ton nom");if(tp>0&&ship.adr.trim().length<4)m.push("ton adresse");if(ship.tel.replace(/\D/g,"").length<8)m.push("ton téléphone");return m.join(", ").replace(/, ([^,]*)$/," et $1")}
 function shipGo(){var e=document.querySelector("#shipbox .fld:not(.ok):not(.opt) .in");if(!e){var x=$("shipbox");if(x)x.scrollIntoView({behavior:"smooth",block:"center"});return}e.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{e.focus({preventScroll:true})}catch(_){e.focus()}},350);var fl=e.closest(".fld");fl.classList.remove("need");void fl.offsetWidth;fl.classList.add("need")}
 function shipChk(tp){var c=[["f-adr",tp==0||ship.adr.trim().length>3],["f-nom",cur||(ship.nom||"").trim().length>1],["f-tel",ship.tel.replace(/\D/g,"").length>=8]],m=0;
@@ -901,9 +901,9 @@ lastItems=[];lastPromo="";pend=mgRef();
 var msg="Bonjour, c’est "+nm+(cur?" ("+cur+")":" (commande sans compte)")+". Je souhaite commander ("+pend+") :\n";
 if(!ks.length){$("cart").innerHTML='<div class="empt"><div class="empi">🛒</div><b>Ton panier est vide</b><small>Découvre nos souris, claviers et casques livrés au Mali.</small><button class="btn" onclick="tab(\'shop\')">Découvrir la boutique</button></div>';$("co").innerHTML="";ckShow(0)}
 else{
-var mnt=0;ks.forEach(function(k){
+var mnt=0,mBig=0,mHas={};ks.forEach(function(k){
 var o=cart[k],sub=unit(o)*o.q,line=o.q+" x "+lbl(o)+" = "+f(sub);
-t+=sub;n+=o.q;if(isDg(o))hasDg=true;else{tp+=sub;if(isMnt(o))mnt+=sub}msg+="- "+line+"\n";lastItems.push(line);
+t+=sub;n+=o.q;if(isDg(o))hasDg=true;else{tp+=sub;if(isMnt(o)){mnt+=sub;mHas[o.id]=1}else{if(o.pk==7)mHas[16]=mHas[17]=1;if(unit(o)>=MNMIN)mBig=1}}msg+="- "+line+"\n";lastItems.push(line);
 h+='<div class="row ir">'+thumbOf(o)+'<div class="im"><span>'+lbl(o)+'</span><span class="q"><button onclick="chg(\''+k+'\',-1)">−</button> '+o.q+' <button onclick="chg(\''+k+'\',1)">+</button></span></div><b>'+f(sub)+'</b></div>';
 });
 var d=tp>0?pinfo(tp):null,disc=d?d.amt:0,base=tp-disc,fee=tp==0?0:(FREE>0&&base>=FREE?0:shipFee()),fin=t-disc+fee,fs=u?fidSt():null;
@@ -936,11 +936,11 @@ if(fd){var fl="Fidélité : "+(fnb*FID.palier)+" pts = −"+f(fd);lastPromo=(las
 h+='<div class="row tot"><b>Total</b><b class="pr">'+f(fin)+'</b></div>';
 var gp=Math.floor(Math.max(0,fin-fee)/FID.pas);if(gp>0)h+='<div class="sm2 fidg">⭐ '+(u?'Cette commande te rapportera <b>'+gp+' points</b> fidélité.':'Crée un compte pour gagner <b>'+gp+' points</b> fidélité avec cette commande.')+'</div>';
 lastTotal=fin;lastFee=fee;
-var mOnly=mnt>0&&mnt==tp&&mnt<MNMIN;var ok=!mOnly&&(tp==0||ship.adr.trim().length>3)&&ship.tel.replace(/\D/g,"").length>=8&&(cur||(ship.nom||"").trim().length>1);
+var mOnly=mnt>0&&!mBig&&!(mHas[16]&&mHas[17]);var ok=!mOnly&&(tp==0||ship.adr.trim().length>3)&&ship.tel.replace(/\D/g,"").length>=8&&(cur||(ship.nom||"").trim().length>1);
 lastShip=(tp==0?"Cartes cadeaux – code par WhatsApp":ship.ville+", "+ship.adr.trim())+" – Tél : "+ship.tel.trim()+(ship.note.trim()?" – Remarque : "+ship.note.trim():"");
 msg+="Livraison : "+(tp==0?"code numérique par WhatsApp":(fee?f(fee):"offerte"))+" ("+lastShip+")"+(tp>0?"\nLivraison estimée : "+DELAI+delDt():"")+"\nTotal : "+f(fin)+"\nPaiement : "+pm().n+" (après votre confirmation)"+"\nSuivi de ma commande : "+SITE+"#suivi="+pend;
 $("cart").innerHTML=h+'<button class="lnk" style="margin-top:8px" onclick="clr()">Vider le panier</button>';
-ckShow(1);payR(fin,tp,ok);$("co").innerHTML=ok?'<a class="btn wa cta" target="_blank" rel="noopener" href="'+wa(msg)+'" onclick="placeOrder()">'+WAI+'<span>Commander sur WhatsApp</span><b>'+f(fin)+'</b></a><div class="sm2"><b>Sans engagement :</b> tu ne paies qu’après notre confirmation sur WhatsApp.<br>'+(tp==0?"Code envoyé par WhatsApp après confirmation du paiement.":(hasDg?"Cartes : code par WhatsApp. Autres produits : ":"")+"Délai estimé : "+DELAI+delDt())+'</div>':'<button type="button" class="btn wa cta off" onclick="'+(mOnly?'mnGo()':'shipGo()')+'">'+WAI+'<span>Commander sur WhatsApp</span><b>'+f(fin)+'</b></button><div class="err">'+(mOnly?'Les accessoires manette partent avec un autre produit (souris, clavier, casque, tapis…) ou dès '+f(MNMIN)+' d’accessoires. Ajoute encore '+f(MNMIN-mnt)+' ou un autre produit.':'Il manque : '+shipMiss(tp)+'.')+'</div>';setTimeout(ckBar,0);
+ckShow(1);payR(fin,tp,ok);$("co").innerHTML=ok?'<a class="btn wa cta" target="_blank" rel="noopener" href="'+wa(msg)+'" onclick="placeOrder()">'+WAI+'<span>Commander sur WhatsApp</span><b>'+f(fin)+'</b></a><div class="sm2"><b>Sans engagement :</b> tu ne paies qu’après notre confirmation sur WhatsApp.<br>'+(tp==0?"Code envoyé par WhatsApp après confirmation du paiement.":(hasDg?"Cartes : code par WhatsApp. Autres produits : ":"")+"Délai estimé : "+DELAI+delDt())+'</div>':'<button type="button" class="btn wa cta off" onclick="'+(mOnly?'mnGo()':'shipGo()')+'">'+WAI+'<span>Commander sur WhatsApp</span><b>'+f(fin)+'</b></button><div class="err">'+(mOnly?'Les accessoires manette se commandent avec un autre produit d’au moins '+f(MNMIN)+' (souris, clavier, casque, tapis…), ou Contrôle Freak et Precision Ring ensemble.':'Il manque : '+shipMiss(tp)+'.')+'</div>';setTimeout(ckBar,0);
 if(!cur)$("co").innerHTML+='<div class="sm2">Aucun compte nécessaire. <button class="lnk" onclick="showGate(\'up\')">Créer un compte (facultatif)</button> pour suivre tes commandes.</div>';
 }
 var c=$("cnt");c.textContent=n;c.style.display=n?"inline-block":"none";cartSync(nm);pstate();sugR();
