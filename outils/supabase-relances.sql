@@ -81,7 +81,7 @@ begin
     perform public.nl_send(em, 'Bienvenue chez AST Store',
       public.nl_html('Bienvenue chez ast.store',
         'Merci pour ton inscription. Chaque semaine, tu recevras nos nouveautés, nos packs et nos bons plans : souris, claviers, casques et cartes cadeaux, livrés partout au Mali.'
-        || case when now() < '2027-01-01' then '<br><br>Pour fêter ça, utilise le code <b style="color:#111">AST7X</b> pour −5 % sur ta première commande.' else '' end,
+        || '<br><br>🎁 Ton cadeau de bienvenue : le code <b style="color:#111;font-size:17px">BIENVENUE5</b> = −5 % sur ta première commande. Tape-le dans ton panier (ou appuie sur 🏷️ en haut du site).',
         'f75', 'Voir la boutique', 'https://ast-store.com/', r.token), r.token);
     update public.newsletter set last_sent = now() where id = r.id;
   end if;
@@ -135,3 +135,7 @@ revoke all on function public.nl_weekly() from public, anon, authenticated;
 -- 7) Tous les jours à 10 h (heure du Mali) : envoie à ceux dont la dernière relance date d'une semaine
 select cron.unschedule('relance-hebdo') where exists (select 1 from cron.job where jobname = 'relance-hebdo');
 select cron.schedule('relance-hebdo', '0 10 * * *', 'select public.nl_weekly()');
+
+-- 10/12/2026 : code de bienvenue des inscrits (table promo_codes, modifiable dans admin.html « 🎟️ Codes promo »)
+insert into public.promo_codes(code, pct, first, note) values ('BIENVENUE5', 5, true, 'Cadeau inscription newsletter (email de bienvenue)')
+on conflict (code) do nothing;
