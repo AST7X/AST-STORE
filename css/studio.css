@@ -813,3 +813,24 @@ html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-
 .pyd[open]>summary::after{transform:rotate(-135deg)}
 .pyd .pys{margin:0;padding:0 14px 12px 14px}
 @media (prefers-reduced-motion:reduce){.pyd>summary::after{transition:none}}
+
+/* Téléphone (10/12/2026) : intro X3 plus courte, cartes cadeaux sur une ligne, zones de toucher plus grandes, bouton WhatsApp plus petit, icônes du haut au trait */
+.top .ic svg{display:block;margin:auto}
+.top .mtog .mi1,.top .mtog .mi2{display:grid;place-items:center}
+@media(max-width:899px){
+  html[data-skin="studio"] .x3h,html[data-skin="studio"] .x3h.pin,html[data-skin="studio"] .x3h.post{height:500px;min-height:0}
+  html[data-skin="studio"] .x3stage{top:31%;width:72vw}
+  html[data-skin="studio"] .x3txt{top:auto;bottom:12px;height:0}
+  html[data-skin="studio"] .x3p{top:auto;bottom:0;padding:12px 14px}
+  html[data-skin="studio"] .x3p h2{font-size:1.45rem;margin-bottom:6px}
+  html[data-skin="studio"] .x3p p{font-size:.86rem;line-height:1.4}
+  html[data-skin="studio"] .car.wrap.gcg{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
+  html[data-skin="studio"] .car.wrap.gcg::-webkit-scrollbar{display:none}
+  html[data-skin="studio"] .car.wrap.gcg .pc{flex:0 0 calc(46% - 5px);max-width:none;scroll-snap-align:start}
+  html[data-skin="studio"] .pc .sw,html[data-skin="studio"] .pc .hrt,html[data-skin="studio"] .dsheet .sw{position:relative}
+  html[data-skin="studio"] .pc .sw::before{content:"";position:absolute;inset:-6px -3px}
+  html[data-skin="studio"] .pc .hrt::before{content:"";position:absolute;inset:-7px}
+  html[data-skin="studio"] .waf{height:46px;min-width:46px;padding:0 12px;right:12px}
+  html[data-skin="studio"] .waf svg{width:20px;height:20px}
+  html[data-skin="studio"] .waf{transition:opacity .25s,transform .25s}
+}

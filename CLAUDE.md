@@ -229,3 +229,12 @@ Langue du site et des échanges : **français**.
 - Bloc newsletter (`nlR()`) : « 🎁 Cadeau de bienvenue : −5 % sur ta 1re commande », bouton « Recevoir mon code ». Code **BIENVENUE5** (table `promo_codes`, 5 %, 1re commande, sans date de fin, modifiable/pausable dans admin.html « 🎟️ Codes promo ») donné dans l'e-mail de bienvenue (`nl_subscribe()`, `outils/supabase-relances.sql`, relancé le 10/12) et dans le message après inscription.
 - Panier « on confirme d'abord, tu paies ensuite » : en-tête paiement, « Montant à payer après confirmation », étapes « Comment ça marche ? » (envoie → on confirme → tu paies → on commande et livre), « Sans engagement » sous le bouton, message après envoi, FAQ et Infos, message WhatsApp « Paiement : Orange Money (après votre confirmation) ». Encadré livraison : garantie `GAR.t` au lieu de l'ancien « sous 7 jours ».
 - État au 10/12/2026 : 152 visites / 30 jours, 0 commande, 7 paniers avec téléphone, 0 inscrit newsletter.
+
+## Téléphone, améliorations (10/12/2026)
+- Photos des pastilles coloris, packs, panier et détourées en `loading="lazy"` (avant : ~160 images chargées à l'ouverture).
+- Liste des tailles sur les cartes : taille seule (le prix est déjà dessous) ; la fiche produit garde « taille · prix ».
+- Plus de pastille `bd` (« Meilleur clavier du marché ») sur les produits (demande du client) ; « BEST-SELLER » reste.
+- Bouton WhatsApp `#waf` sur téléphone : 46 px, caché quand on fait défiler vers le bas, réapparaît en remontant ou en bas de page (`wafUp.dn` dans `wafUp()`).
+- Textes au « tu » (connexion, code promo, Mon compte, « Les setups de nos clients ») ; les pages légales de Infos & aide restent au « vous ».
+- Intro X3 sur téléphone : 500 px de haut, texte en bas de l'intro (bas de `css/studio.css`). Cartes cadeaux sur une ligne qui défile de côté et placées après les rayons (`mobPos()`).
+- Zones de toucher agrandies (pastilles coloris, cœur) par `::before`, sans changer l'apparence. Icônes du haut (☾ ☀, code promo, WhatsApp) en SVG au trait.
