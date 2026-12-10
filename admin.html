@@ -298,12 +298,12 @@ body.vh #nav{display:none!important}
 <!-- Réponses rapides WhatsApp -->
 <section class="card hide" id="qrc">
 <h2>💬 Réponses rapides</h2>
-<p class="m">Les questions qui reviennent tout le temps : appuie sur une réponse, elle se met dans le message (tu peux la modifier), puis « Copier » ou « Ouvrir dans WhatsApp ». Les chiffres (délai, livraison, code promo…) viennent de tes réglages.</p>
+<p class="m">Les questions qui reviennent tout le temps : appuie sur une réponse, elle se met dans le message (tu peux la modifier). Le prénom, le n° de commande (montant, articles, téléphone) et le produit tapés en haut sont mis dans le message tout de suite, puis « Copier » ou « Ouvrir dans WhatsApp ». Les chiffres (délai, livraison, code promo…) viennent de tes réglages.</p>
 <div class="g"><div><label for="qrT">Téléphone du client (facultatif)</label><input id="qrT" type="tel" inputmode="tel" placeholder="70 00 00 00"></div><div><label for="qrN">Prénom du client (facultatif)</label><input id="qrN" placeholder="Awa"></div>
 <div><label for="qrR">N° de commande (pour le suivi / le reçu)</label><input id="qrR" placeholder="MG-ABC123" autocapitalize="characters"></div><div><label for="qrP">Produit (pour envoyer son lien)</label><select id="qrP"><option value="">—</option></select></div></div>
 <input id="qrQ" placeholder="🔍 Chercher une réponse (délai, paiement, promo…)" style="margin-top:12px">
 <div id="qrL" class="ctc" style="margin-top:10px"></div>
-<label for="qrX" style="display:block;margin-top:12px">Message</label><textarea id="qrX" rows="6" style="min-height:130px"></textarea>
+<label for="qrX" style="display:block;margin-top:12px">Message</label><textarea id="qrX" rows="6" style="min-height:130px"></textarea><button class="btn gh" type="button" id="qrRf" style="display:none;margin-top:6px;padding:6px 12px">↻ Remettre le message avec les infos du client</button>
 <div class="row"><a class="btn wa" id="qrW" target="_blank" rel="noopener" href="#">Ouvrir dans WhatsApp</a><button class="btn gh" type="button" id="qrC">Copier</button><button class="btn gh" type="button" id="qrS">⭐ Garder comme ma réponse</button></div>
 <div class="msg" id="qrMsg"></div>
 <details style="margin-top:14px"><summary><b>Mes réponses</b> <small id="qrMc"></small></summary><div id="qrM" style="margin-top:8px"></div></details>
@@ -663,14 +663,18 @@ function noFree(t,X){return X.free?String(t):String(t).replace(/[^.!?\n]*\{free\
 function qrFill(t,ov){var X=qrCtx(ov);return noFree(t,X).replace(/\{(\w+)\}/g,function(m,a){return X[a]!=null?X[a]:m})}
 function qrR(){var q=($("qrQ").value||"").toLowerCase(),L=QRM.map(function(x,i){return [x.t,x.x,"m"+i]}).concat(QR.map(function(x,i){return [x[0],x[1],"b"+i]}));
 $("qrL").innerHTML=L.filter(function(x){return !q||(x[0]+" "+x[1]).toLowerCase().indexOf(q)>-1}).map(function(x){return '<button type="button" data-q="'+x[2]+'">'+(x[2][0]=="m"?"⭐ ":"")+esc(x[0])+'</button>'}).join("")||'<small>Aucune réponse ne correspond.</small>';
-[].forEach.call($("qrL").querySelectorAll("button"),function(b){b.onclick=function(){var k=b.dataset.q,t=k[0]=="m"?QRM[+k.slice(1)].x:QR[+k.slice(1)][1];$("qrX").value=qrFill(t);qrUp();$("qrX").focus();$("qrMsg").innerHTML=""}});
+[].forEach.call($("qrL").querySelectorAll("button"),function(b){b.onclick=function(){var k=b.dataset.q,t=k[0]=="m"?QRM[+k.slice(1)].x:QR[+k.slice(1)][1];qrCur=t;$("qrX").value=qrLast=qrFill(t);qrUp();$("qrX").focus();$("qrMsg").innerHTML=""}});
 $("qrMc").textContent=QRM.length?"("+QRM.length+")":"";$("qrM").innerHTML=QRM.length?QRM.map(function(x,i){return '<div class="av"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>⭐ '+esc(x.t)+'</b><button class="btn gh" style="padding:6px 12px" type="button" data-qd="'+i+'">Retirer</button></div><small style="white-space:pre-wrap">'+esc(x.x)+'</small></div>'}).join(""):'<small>Écris un message, puis « ⭐ Garder comme ma réponse » pour le retrouver ici. Tu peux mettre {nom}, {ref}, {suivi}, {delai}… ils seront remplis tout seuls.</small>';
 [].forEach.call($("qrM").querySelectorAll("button[data-qd]"),function(b){b.onclick=function(){if(!confirm("Retirer cette réponse ?"))return;QRM.splice(+b.dataset.qd,1);qrStore("Réponse retirée.")}})}
-function qrUp(){$("qrW").href=waLink($("qrT").value,$("qrX").value)}
+var qrCur="",qrLast="";
+function qrUp(){$("qrW").href=waLink($("qrT").value,$("qrX").value);var ed=qrCur&&$("qrX").value!=qrLast,b=$("qrRf");if(b)b.style.display=ed?"":"none"}
+function qrInfo(){var ref=$("qrR").value.trim().toUpperCase(),od=ref&&rows.length?rows.filter(function(y){return String(y.ref||"").toUpperCase()==ref})[0]:null;
+if(od&&!$("qrT").value.trim()){var tp=telOf(od);if(tp)$("qrT").value=tp}
+if(qrCur&&$("qrX").value==qrLast)$("qrX").value=qrLast=qrFill(qrCur);qrUp()}
 async function qrStore(okm){var d=Object.assign({},CR[0]||{},{qr:QRM}),r=await sb.from("catalog").upsert({id:0,d:d}).select("id");if(r.error||!r.data||!r.data.length){$("qrMsg").innerHTML='<span class="bad">Non enregistré : '+esc(r.error?r.error.message:"accès refusé")+'</span>';return}CR[0]=d;$("qrMsg").innerHTML='<span class="ok">'+okm+'</span>';qrR()}
 function qrInit(){$("qrc").classList.remove("hide");QRM=((CR[0]||{}).qr||[]).filter(function(x){return x&&x.t&&x.x});
 $("qrP").innerHTML='<option value="">—</option>'+(CP||[]).filter(function(x){return !(CR[x.id]||{}).hide}).map(function(x){return '<option value="'+x.id+'">'+esc(x.n)+'</option>'}).join("");
-$("qrQ").oninput=qrR;$("qrX").oninput=$("qrT").oninput=qrUp;
+$("qrQ").oninput=qrR;$("qrX").oninput=$("qrT").oninput=qrUp;$("qrN").oninput=$("qrR").oninput=$("qrP").onchange=qrInfo;$("qrRf").onclick=function(){if(qrCur){$("qrX").value=qrLast=qrFill(qrCur);qrUp()}};
 $("qrC").onclick=function(){var t=$("qrX").value;function ok(){$("qrMsg").innerHTML='<span class="ok">Message copié ✓ Colle-le dans WhatsApp.</span>'}try{navigator.clipboard.writeText(t).then(ok,function(){$("qrX").select();document.execCommand("copy");ok()})}catch(e){$("qrX").select();document.execCommand("copy");ok()}};
 $("qrS").onclick=function(){var x=$("qrX").value.trim();if(!x){$("qrMsg").innerHTML='<span class="bad">Écris d’abord le message.</span>';return}var t=prompt("Nom de cette réponse (ex. « Garantie », « Horaires ») :","");if(!t||!t.trim())return;if(QRM.length>=40){$("qrMsg").innerHTML='<span class="bad">40 réponses maximum.</span>';return}QRM.unshift({t:t.trim().slice(0,40),x:x.slice(0,1500)});qrStore("Réponse gardée ✓ Elle est en premier dans la liste.")};
 qrR();qrUp()}
