@@ -862,3 +862,26 @@ html[data-skin="studio"] .tpa strong{font-size:17px;white-space:nowrap}
 html[data-skin="studio"] .tpb{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
 html[data-skin="studio"] .tpb .papb:only-child{grid-column:1/-1}
 html[data-skin="studio"] .tpay .tpok{display:flex;justify-content:center;width:100%;box-sizing:border-box}
+/* Animations légères (11/12/2026) : seulement transform / opacity (rapide sur téléphone), rien si « réduire les animations » est activé.
+   Toucher = le bouton s'enfonce ; « ✓ Ajouté » sur le bouton ; cœur qui « pop » ; cartes en cascade ; raccourcis qui arrivent ; reflet sur les boutons importants. */
+@media (prefers-reduced-motion:no-preference){
+  .btn:active:not(:disabled),.qb:active,.nav button:active,.papb:active,.chip:active,.vwt button:active,.sw:active{scale:.95}
+  .pc .pi:active img{scale:.97}
+  html[data-skin="studio"] .btn.ab.aok{background:#1f9d55!important;color:#fff!important;border-color:#1f9d55!important;animation:abOk .45s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes abOk{0%{scale:.9}60%{scale:1.05}100%{scale:1}}
+  .hrt.pop{animation:hPop .5s cubic-bezier(.2,1.5,.4,1)}
+  .hrt.pop::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #e53935;animation:hRing .55s ease-out forwards;pointer-events:none}
+  @keyframes hPop{0%{scale:1}35%{scale:1.35}100%{scale:1}}
+  @keyframes hRing{from{opacity:.9;scale:.6}to{opacity:0;scale:1.6}}
+  .car .pc.rv:nth-child(2n){transition-delay:.09s!important}
+  .car .pc.rv:nth-child(3n){transition-delay:.18s!important}
+  .qn .qb{animation:qIn .5s cubic-bezier(.2,.8,.2,1) both}
+  .qn .qb:nth-child(2){animation-delay:.05s}.qn .qb:nth-child(3){animation-delay:.1s}.qn .qb:nth-child(4){animation-delay:.15s}
+  .qn .qb:nth-child(5){animation-delay:.2s}.qn .qb:nth-child(n+6){animation-delay:.25s}
+  @keyframes qIn{from{opacity:0;translate:16px 0}to{opacity:1;translate:0 0}}
+  .p3b,.cta:not(.off){position:relative;overflow:hidden}
+  .p3b::after,.cta:not(.off)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,#ffffff5c,transparent);transform:translateX(-120%) skewX(-20deg);animation:shine 5s ease-in-out 2s infinite;pointer-events:none}
+  @keyframes shine{0%,72%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
+  .nav button.on .nvi{animation:nvPop .4s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes nvPop{0%{scale:.8}60%{scale:1.12}100%{scale:1}}
+}
