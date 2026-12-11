@@ -822,8 +822,9 @@ html[data-skin="studio"] .cnt{top:3px;left:calc(50% + 5px);font-size:.62rem;min-
 .top .ic svg{display:block;margin:auto}
 .top .mtog .mi1,.top .mtog .mi2{display:grid;place-items:center}
 @media(max-width:899px){
-  html[data-skin="studio"] .x3h,html[data-skin="studio"] .x3h.pin,html[data-skin="studio"] .x3h.post{height:500px;min-height:0}
-  html[data-skin="studio"] .x3stage{top:31%;width:72vw}
+  html[data-skin="studio"] .x3h,html[data-skin="studio"] .x3h.pin,html[data-skin="studio"] .x3h.post{height:380px;min-height:0}
+  html[data-skin="studio"] .x3stage{top:30%;width:58vw}
+  html[data-skin="studio"] .top{padding:4px 0}
   html[data-skin="studio"] .x3txt{top:auto;bottom:12px;height:0}
   html[data-skin="studio"] .x3p{top:auto;bottom:0;padding:12px 14px}
   html[data-skin="studio"] .x3p h2{font-size:1.45rem;margin-bottom:6px}
