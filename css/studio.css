@@ -885,3 +885,16 @@ html[data-skin="studio"] .tpay .tpok{display:flex;justify-content:center;width:1
   .nav button.on .nvi{animation:nvPop .4s cubic-bezier(.2,1.5,.4,1)}
   @keyframes nvPop{0%{scale:.8}60%{scale:1.12}100%{scale:1}}
 }
+/* Petites animations en plus (14/12/2026) : changement d'onglet en fondu, compteur du panier qui rebondit, fenêtre d'erreur qui secoue, quantités qui s'enfoncent. Seulement transform / opacity. */
+@media (prefers-reduced-motion:no-preference){
+  #v-pack,#v-cart,#v-acct,#v-faq,#v-suivi,#v-info{animation:vIn .32s cubic-bezier(.2,.8,.2,1)}
+  @keyframes vIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+  #cnt.flip3,#cnt.bump{animation:cBmp .45s cubic-bezier(.2,1.6,.4,1)!important;transform:none!important}
+  @keyframes cBmp{0%{scale:1}40%{scale:1.45}100%{scale:1}}
+  #ash.on.ko{animation:ashKo .4s ease}
+  @keyframes ashKo{0%,100%{translate:0 0}20%{translate:-7px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:2px 0}}
+  .im .q button:active{scale:.85}
+  .sw.on{animation:swOn .3s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes swOn{0%{scale:.8}100%{scale:1}}
+  #ckn2.ok{animation:swOn .4s cubic-bezier(.2,1.6,.4,1)}
+}

@@ -18,6 +18,19 @@
   var fO = window.IntersectionObserver ? new IntersectionObserver(function (es) {
     es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("xin"); fO.unobserve(en.target); } });
   }, { threshold: 0.2 }) : null;
+  /* filet de sécurité : un titre déjà à l'écran (onglet Panier, Mon compte…) s'affiche même si l'observateur ne l'a pas vu */
+  function f3Chk() {
+    var h = innerHeight;
+    document.querySelectorAll(".f3:not(.xin)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.height && r.bottom > 0 && r.top < h) { el.classList.add("xin"); if (fO) fO.unobserve(el); }
+    });
+  }
+  var f3T = 0;
+  function f3Soon() { if (!f3T) f3T = setTimeout(function () { f3T = 0; f3Chk(); }, 120); }
+  addEventListener("scroll", f3Soon, { passive: true });
+  addEventListener("hashchange", f3Soon);
+  document.addEventListener("click", function () { setTimeout(f3Chk, 350); }, true);
 
   if (FINE && !RM) {
     var cur3 = null;
@@ -135,7 +148,7 @@
     var t = 0;
     new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = 0; scan3d(); reveal(); }, 60);
+      t = setTimeout(function () { t = 0; scan3d(); reveal(); setTimeout(f3Chk, 250); }, 60);
     }).observe(document.body, { childList: true, subtree: true });
     // petit effet "flip" sur le compteur du panier
     var cnt = document.getElementById("cnt");
