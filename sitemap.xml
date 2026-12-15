@@ -186,38 +186,44 @@
     <image:image><image:loc>https://ast-store.com/img/og/vxe-dragonfly-r1.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://ast-store.com/infos</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ast-store.com/boutique/souris-gaming-bamako</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/clavier-gaming-mali</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/casque-gaming-bamako</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/tapis-de-souris-bamako</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/accessoires-manette-ps5-mali</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/carte-playstation-mali</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

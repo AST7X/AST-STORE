@@ -8,7 +8,7 @@ la photo, le nom et le prix du produit, puis ouvre la fiche dans la boutique (#p
     python3 outils/genliens.py
 (Nécessite Node.js et Pillow.) Relance aussi outils/genseo.py (pages boutique/ + sitemap).
 """
-import html, json, os, re, subprocess, unicodedata
+import html, json, os, re, subprocess, unicodedata, urllib.parse
 from PIL import Image, ImageDraw, ImageFont
 
 SITE = "https://ast-store.com"
@@ -85,8 +85,8 @@ PAGE = """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/icon-192.png?v=4" type="image/png">
 <script>var q=location.search,r="";try{{r=document.referrer?new URL(document.referrer).hostname:""}}catch(e){{}}if(r&&!/ast-store\\.com$/.test(r))q+=(q?"&":"?")+"rf="+encodeURIComponent(r);location.replace("/"+q+"#p={id}")</script>
-<style>body{{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#000;color:#f5f5f7;display:grid;place-items:center;min-height:100vh;text-align:center;padding:16px;box-sizing:border-box}}img{{width:min(320px,80vw);height:auto;border-radius:24px;background:#fff}}a{{display:inline-block;margin-top:16px;padding:14px 26px;border-radius:999px;background:#fff;color:#000;font-weight:600;text-decoration:none}}p{{color:#a1a1a6}}</style>
-</head><body><main><img src="/{im}" alt="{n}"><h1>{n}</h1><p>{price} · {sub}</p><a href="/#p={id}">Voir sur AST Store</a></main></body></html>
+<style>body{{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#000;color:#f5f5f7;display:grid;place-items:center;min-height:100vh;text-align:center;padding:16px;box-sizing:border-box}}img{{width:min(320px,80vw);height:auto;border-radius:24px;background:#fff}}a{{display:inline-block;margin-top:16px;padding:14px 26px;border-radius:999px;background:#fff;color:#000;font-weight:600;text-decoration:none}}p{{color:#a1a1a6}}a.wa{{background:#25d366;color:#fff;margin-top:10px}}.sm{{font-size:.85rem}}a.ln{{display:inline;margin:0;padding:0;background:none;color:#f5f5f7;text-decoration:underline;font-weight:400}}</style>
+</head><body><main><img src="/{im}" alt="{n}"><h1>{n}</h1><p>{price} · {sub}</p><a href="/#p={id}">Acheter sur AST Store</a><br><a class="wa" href="{wa}">Commander sur WhatsApp</a><p class="sm">Paiement après confirmation · <a class="ln" href="/infos">Conditions et garantie</a></p></main></body></html>
 """
 
 os.makedirs(os.path.join(R, "p"), exist_ok=True); os.makedirs(os.path.join(R, "img/og"), exist_ok=True)
@@ -101,7 +101,8 @@ for x in P:
     open(os.path.join(R, "p", s + ".html"), "w", encoding="utf-8").write(PAGE.format(
         t=e(f"{x['n']} – {price} | AST Store"), n=e(x["n"]), id=x["id"], im=e(x["im"]), min=x["min"],
         desc=e(f"{x['d']}. {price}, {sub}. Paiement Orange Money{' ou Wave' if WAVE else ''}.{cols}"),
-        url=f"{SITE}/p/{s}", img=f"{SITE}/img/og/{s}.jpg", price=e(price), sub=sub))
+        url=f"{SITE}/p/{s}", img=f"{SITE}/img/og/{s}.jpg", price=e(price), sub=sub,
+        wa=e("https://wa.me/22379303841?text=" + urllib.parse.quote(f"Bonjour AST Store, je voudrais commander : {x['n']} ({price}). {SITE}/p/{s}"))))
 
 # Table id → nom de page, utilisée par le bouton Partager (var PL dans index.html)
 pl = "var PL=" + json.dumps({str(k): v for k, v in liens.items()}, separators=(",", ":")) + ";"
