@@ -12,7 +12,7 @@ begin
     insert into public.nl_campaigns(subject, title, body, img, button, link, total)
     values ('🎄 Un cadeau pour Noël ? Il est encore temps',
             'Les cartes cadeaux arrivent à temps pour Noël',
-            'Tu cherches un cadeau pour un gamer ? Les cartes cadeaux PlayStation, V-Bucks, Apple et Google Play ne demandent aucune livraison : le code est envoyé par WhatsApp dès ton paiement confirmé.'
+            'Tu cherches un cadeau pour un gamer ? Les cartes cadeaux PlayStation, V-Bucks, Apple et Google Play ne demandent aucune livraison : le code est envoyé par WhatsApp le jour même de ton paiement.'
             || chr(10) || chr(10) || 'Choisis la carte et le montant sur le site, envoie ta commande sur WhatsApp, et le code arrive directement sur ton téléphone. Joyeuses fêtes de la part d''AST Store !',
             'cartes', 'Voir les cartes cadeaux', 'https://ast-store.com/?src=noel',
             (select count(*) from public.newsletter where active))
@@ -20,7 +20,7 @@ begin
     perform public.nl_campaign_run();
   end if;
   perform public.push_send('🎄 Un cadeau pour Noël ?',
-    'Cartes PlayStation, V-Bucks, Apple, Google Play : code envoyé par WhatsApp, pas de livraison à attendre.',
+    'Cartes PlayStation, V-Bucks, Apple, Google Play : code envoyé par WhatsApp le jour même, pas de livraison à attendre.',
     'https://ast-store.com/?src=noel', null, null, true);
   perform cron.unschedule('noel-cartes');
 end $$;

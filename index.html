@@ -190,7 +190,7 @@ var IMT={"x3k":"img/t/x3k.webp","x3u":"img/t/x3u.webp","x3v":"img/t/x3v.webp","s
 var ENSTOCK=[];
 var ATTR={2:"Sans fil · 49 g · 26 000 DPI",7:"Sans fil · Bluetooth + 2.4G · 26 000 DPI",3:"Sans fil tri-mode · 75 % · hot-swap",4:"Filaire · Rapid Trigger · 8K",12:"Filaire · 60 % · RGB",5:"Sans fil · son 7.1 · micro",8:"Intra-auriculaires · jack 3,5 mm",11:"Filaire · jack 3,5 mm · micro",6:"Tapis gaming · plusieurs tailles",9:"Tapis gaming · plusieurs tailles",10:"Tapis gaming · plusieurs tailles",13:"Magnétique · 8K · RGB",14:"Magnétique · esport",15:"Sans fil · base de charge RGB",16:"Vendus par paire · 3 coloris",17:"Anneaux 2 cm × 0,5 cm · souple ou dur",18:"Silicone · manette PS5 · 7 motifs",20:"Code numérique",21:"Code numérique · le plus sûr",24:"Sur ton compte Epic · moins sécurisé",22:"Code numérique",23:"Code numérique"};
 function atr(x){return ATTR[x.id]?'<div class="atr">'+ATTR[x.id]+'</div>':""}
-function stk(x){var fs=FREE>0&&!x.dg&&!x.out&&price(x,0,0)>=FREE;return '<div class="stk">'+(x.out?'⛔ Épuisé':(x.dg?'⚡ Code livré par WhatsApp':(qty(x)>0?(qty(x)<=3?'✅ Plus que '+qty(x)+' en stock':'✅ En stock'):'🕓 Sur commande · '+DELAI)))+'</div>'+(fs?'<div class="stk fsh">🚚 Livraison offerte</div>':'')}
+function stk(x){var fs=FREE>0&&!x.dg&&!x.out&&price(x,0,0)>=FREE;return '<div class="stk">'+(x.out?'⛔ Épuisé':(x.dg?'⚡ Code envoyé le jour même':(qty(x)>0?(qty(x)<=3?'✅ Plus que '+qty(x)+' en stock':'✅ En stock'):'🕓 Sur commande · '+DELAI)))+'</div>'+(fs?'<div class="stk fsh">🚚 Livraison offerte</div>':'')}
 var AVIS=[];
 function avisH(){
 var h='<h2 class="ttl" style="margin-top:44px">Les setups de nos clients</h2>';
@@ -677,7 +677,7 @@ var ims="";if(x.im){ims='<div class="bimgs">';x.im.forEach(function(k,j){ims+='<
 h+='<div class="ban'+(x.im?' hasim':'')+'" style="background:'+x.bg+'">'+(x.im?ims:'<span class="big">'+x.i+'</span>')+'<div><h3>'+x.t+'</h3><p>'+x.s+'</p></div><button class="glass" onclick="go(\''+x.c+'\')">'+x.b+'</button></div>'});
 $("bans").innerHTML=h;
 var g="";P.filter(function(x){return x.c=="cartes"}).forEach(function(x){g+=card(x)});
-$("gc").innerHTML='<div id="s-cartes"><div class="ttl big">Cartes cadeaux</div><p class="gcs">🎁 PlayStation · V-Bucks · Apple · Google Play : code livré par WhatsApp</p><div class="car wrap gcg" id="car-cartes">'+g+'</div></div>';
+$("gc").innerHTML='<div id="s-cartes"><div class="ttl big">Cartes cadeaux</div><p class="gcs">🎁 PlayStation · V-Bucks · Apple · Google Play : code envoyé par WhatsApp le jour même du paiement</p><div class="car wrap gcg" id="car-cartes">'+g+'</div></div>';
 h=selR();
 $("hype").innerHTML=h;clubR();askR();nlR();recR();
 h="";vwBtn();
@@ -1200,13 +1200,13 @@ function hideGate(){if(!cur){enterGuest();return}$("gate").style.display="none";
 function enterGuest(){var g=ld("mg_guest")||{};cart=g.cart||{};idx=g.idx||{};sel=g.sel||{};promo=g.promo||"";ship=(g.ship&&g.ship.ville)?g.ship:{ville:"Bamako",adr:"",tel:"",note:""};fav=g.fav||{};adrs=Array.isArray(g.adrs)?g.adrs:[];orders=ld("mg_gorders")||[];cur=null;enter()}
 function mergeGuest(){var g=ld("mg_guest");if(!g||!g.cart)return;(g.adrs||[]).forEach(function(a){if(!adrs.some(function(b){return adrKey(b)==adrKey(a)})&&adrs.length<6)adrs.push(a)});Object.keys(g.cart).forEach(function(k){var o=g.cart[k];if(cart[k])cart[k].q+=o.q;else cart[k]=o});Object.keys(g.fav||{}).forEach(function(k){fav[k]=1});rm("mg_guest")}
 boot();</script><script>/* Noël 2026 (15/12) : bloc « cartes cadeaux pour Noël » + phrase du bandeau, affichés tout seuls du 15 au 25/12/2026 inclus (demande du client). */
-var XM={a:new Date(2026,11,15),b:new Date(2026,11,26),ids:[20,21,23,22],t:"🎄 Noël : cartes cadeaux, code envoyé par WhatsApp"};
+var XM={a:new Date(2026,11,15),b:new Date(2026,11,26),ids:[20,21,23,22],t:"🎄 Noël : cartes cadeaux, code envoyé le jour même"};
 function xmOn(){var n=new Date();return n>=XM.a&&n<XM.b}
 function xmAn(){if(!xmOn()||typeof AN=="undefined")return;if(AN.indexOf(XM.t)<0)AN.splice(Math.min(2,AN.length),0,XM.t)}
 function xmasR(){var e=$("xmas");if(!e)return;if(!xmOn()){e.innerHTML="";e.style.display="none";return}e.style.display="";
 var c=XM.ids.map(function(id){var x;try{x=pr(id)}catch(_){}if(!x||x.out)return"";var k=x.cols[0].im;return '<button type="button" class="xmc" onclick="openP('+id+')"><img src="'+(IMT[k]||IM[k])+'" alt="" loading="lazy"><span>'+esc(x.n.replace(/^Carte /,""))+'</span></button>'}).join("");
 var d=Math.ceil((new Date(2026,11,25)-new Date())/864e5);
-e.innerHTML='<div class="xmb"><div class="xmh"><span class="xmi" aria-hidden="true">🎄</span><div><b>Un cadeau pour Noël ?</b><p>Les cartes cadeaux arrivent à temps : le code est envoyé par WhatsApp dès ton paiement confirmé. Pas de livraison à attendre.</p></div></div><div class="xmr">'+c+'</div><button type="button" class="btn xmgo" onclick="go(\'cartes\')">Voir les cartes cadeaux</button><small>'+(d>0?'Noël dans '+d+' jour'+(d>1?'s':'')+' · ':'Joyeux Noël 🎄 · ')+'Souris, claviers et casques : livraison en '+esc(DELAI)+'.</small></div>'}
+e.innerHTML='<div class="xmb"><div class="xmh"><span class="xmi" aria-hidden="true">🎄</span><div><b>Un cadeau pour Noël ?</b><p>Les cartes cadeaux arrivent à temps : le code est envoyé par WhatsApp le jour même de ton paiement. Pas de livraison à attendre.</p></div></div><div class="xmr">'+c+'</div><button type="button" class="btn xmgo" onclick="go(\'cartes\')">Voir les cartes cadeaux</button><small>'+(d>0?'Noël dans '+d+' jour'+(d>1?'s':'')+' · ':'Joyeux Noël 🎄 · ')+'Souris, claviers et casques : livraison en '+esc(DELAI)+'.</small></div>'}
 (function(){xmAn();xmasR();if(typeof cfgApply=="function"){var o=cfgApply;cfgApply=function(){try{return o.apply(this,arguments)}finally{xmAn();xmasR()}}}})();
 </script><script>/* Animations (11/12/2026) : « ✓ Ajouté » sur le bouton touché, cœur qui « pop ». */
 (function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var lb=null,lt=0;
