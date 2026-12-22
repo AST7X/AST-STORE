@@ -912,3 +912,46 @@ html[data-skin="studio"] .btn.xmgo{background:#fff!important;color:#14532d!impor
 .xmb small{font-size:.74rem;color:#ffffffb3;text-align:center}
 @media(min-width:900px){.xmb{flex-direction:row;flex-wrap:wrap;align-items:center}.xmh{flex:1 1 320px}.xmr{flex:0 1 420px;margin-left:auto}.xmgo{flex:0 0 auto}.xmb small{width:100%}}
 @media (prefers-reduced-motion:no-preference){.xmi{display:inline-block;animation:xmSw 3s ease-in-out infinite;transform-origin:50% 90%}@keyframes xmSw{0%,100%{rotate:-6deg}50%{rotate:6deg}}.xmc:active{scale:.94}}
+
+/* Photos plus belles (22/12/2026) : fond studio clair identique dans tous les thèmes, le blanc des photos se fond dedans (multiply),
+   tapis en pleine image, cartes cadeaux sur un fond aux couleurs de la marque. */
+html[data-skin="studio"] .pi .sl1{background:radial-gradient(75% 65% at 50% 42%,#fff 0%,#f6f7f9 55%,#e6e8ed 100%)}
+html[data-skin="studio"] .pi:not(.dgp):not(.c-tapis) .sl1 img{mix-blend-mode:multiply;border-radius:0}
+html[data-skin="studio"] .pi.c-tapis .sl1{padding:0;background:#111}
+html[data-skin="studio"] .pi.c-tapis .sl1 img{width:100%;height:100%;object-fit:cover;border-radius:0}
+html[data-skin="studio"] .pi.c-clavier .sl1{padding:0 2%}
+html[data-skin="studio"] .pi.dgp .sl1 img{border-radius:0}
+html[data-skin="studio"] .dg20 .sl1,.xmc.dg20 img{background:radial-gradient(70% 60% at 50% 35%,#5fa8ff 0%,#1f5fd0 50%,#0a2a78 100%)}
+html[data-skin="studio"] .dg21 .sl1,.xmc.dg21 img{background:radial-gradient(70% 60% at 50% 40%,#e9b6ff 0%,#a855f7 45%,#4c1d95 100%)}
+html[data-skin="studio"] .dg24 .sl1{background:radial-gradient(70% 60% at 50% 40%,#a5f3fc 0%,#38a3f5 45%,#3730a3 100%)}
+html[data-skin="studio"] .dg22 .sl1,.xmc.dg22 img{background:radial-gradient(70% 60% at 50% 35%,#ffd1e3 0%,#fb7aa8 45%,#2aa198 105%)}
+html[data-skin="studio"] .dg23 .sl1,.xmc.dg23 img{background:radial-gradient(70% 60% at 50% 35%,#c9f7d9 0%,#34b46a 50%,#1a6fd1 110%)}
+html[data-skin="studio"] .pi.dgp .hrt{left:auto;right:8px}
+html[data-skin="studio"] .pc .pi.dgp .hrt{right:6px}
+.xmc img{border-radius:10px;padding:5px;box-sizing:border-box}
+.xmc em{font:600 .68rem var(--body,inherit);color:#5b5b60;font-style:normal;white-space:nowrap}
+/* Fiche produit : prix + partager, puis panier et WhatsApp côte à côte */
+.dsc{margin:2px 0 8px;font-size:.9rem;line-height:1.4;color:var(--mut)}
+.b2p{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html[data-skin="studio"] .bt.b2 .btn.shr{width:auto;flex:0 0 auto}
+.b2r{display:flex;gap:8px}
+html[data-skin="studio"] .bt.b2 .btn.ab{flex:1 1 58%;width:auto;padding:13px 10px;white-space:nowrap}
+html[data-skin="studio"] .bt.b2 .btn.b2w{flex:1 1 42%;width:auto;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;background:#1fa855!important;color:#fff!important;border:0}
+.b2w svg{width:19px;height:19px;flex:0 0 auto}
+.b2n{display:block;text-align:center;font-size:.76rem;color:var(--mut)}
+/* Prix de la X3 dans l'intro */
+.dsheet .sws:empty{display:none}
+.x3go{position:absolute;z-index:5;right:max(16px,calc(50vw - 500px));top:84px;border:0;border-radius:99px;background:#1a1a1c;color:#fff;font:500 .86rem var(--body,system-ui);padding:11px 16px;cursor:pointer;transition:opacity .3s}
+.x3go b{font-weight:700;margin-right:4px}
+.x3h.buy .x3go{opacity:0;pointer-events:none}
+.tru{display:none}
+@media(max-width:899px){
+  .tru{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:2px 0 10px}
+  .tru span{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font:500 .7rem/1.2 var(--body,inherit);color:var(--tx)}
+  .tru svg{width:19px;height:19px;color:var(--mut)}
+  .x3go{right:auto;left:14px;top:20px;padding:7px 11px;font-size:.76rem}
+  html[data-skin="studio"] .dsheet>.pi{aspect-ratio:1/.78}
+  .xmb{padding:14px;gap:10px}.btn.xmgo{display:none!important}
+  .xmh b{font-size:1.08rem}.xmh p{font-size:.82rem;margin-top:2px}.xmi{font-size:1.6rem}
+}
+html[data-skin="studio"] .x3h .x3st b{color:#fff!important;-webkit-text-fill-color:#fff}html[data-skin="studio"] .x3h .x3st div{background:#1d1d1f;color:#fff}

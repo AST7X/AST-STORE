@@ -240,8 +240,10 @@
     if (b.dataset.act === "see" && window.openP) openP(2);
   });
   H.querySelector(".x3skip").onclick = function () {
-    var l = document.getElementById("land") || H.nextElementSibling;
-    if (l) window.scrollTo({ top: l.getBoundingClientRect().top + scrollY - 10, behavior: "smooth" });
+    var l = document.getElementById("land");
+    // sur téléphone #land est caché : aller au premier bloc visible après l'intro (avant, le bouton ne faisait rien)
+    if (!l || !l.offsetHeight) { l = H.nextElementSibling; while (l && !l.offsetHeight) l = l.nextElementSibling; }
+    if (l) window.scrollTo({ top: l.getBoundingClientRect().top + scrollY - (innerWidth < 900 ? 76 : 10), behavior: "smooth" });
   };
 
   /* ---- lecture automatique, comme une vidéo ---- */
@@ -274,6 +276,7 @@
     dots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === s); });
     segs.forEach(function (sp, i) { sp.firstChild.style.transform = "scaleX(" + (i < s ? 1 : 0) + ")"; });
     if (STEPS[s].buy) { preCols(); syncBuy(); }
+    H.classList.toggle("buy", !!STEPS[s].buy); if (typeof goTx == "function" && go) goTx();
     if (STEPS[s].st) countUp(pan[s]);
     if (COLAT[s] != null && COLAT[s] !== ci) setColor(COLAT[s]);
     if (s === 0 && ci !== -1) setColor(-1);
@@ -305,6 +308,11 @@
     setStep(right ? Math.min(N - 1, step + 1) : Math.max(0, step - 1));
   });
   buyP.addEventListener("click", function () { stopEnd = true; });
+  /* prix de la X3 visible pendant toute la vidéo, un toucher ouvre la fiche (22/12/2026) */
+  var go = document.createElement("button"); go.type = "button"; go.className = "x3go";
+  function goTx() { var t = ""; try { var x = window.pr && pr(2); if (x) t = f(price(x, 0, 0)); } catch (e) {} go.innerHTML = "<b>" + t + "</b>›"; go.setAttribute("aria-label", "Voir la souris Attack Shark X3, " + t); }
+  go.onclick = function () { if (window.openP) openP(2); };
+  H.querySelector(".x3s").appendChild(go); goTx();
   setStep(0); setPlay(true); requestAnimationFrame(tick);
 
   /* tours automatiques sur l'écran d'accueil : retirés, la X3 blanche reste affichée */
