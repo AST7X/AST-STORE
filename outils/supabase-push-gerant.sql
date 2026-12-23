@@ -56,11 +56,16 @@ grant execute on function public.push_admin_test() to authenticated;
 -- Nouvelle commande → notification au gérant (ni téléphone ni adresse du client)
 create or replace function public.orders_admin_push() returns trigger
 language plpgsql security definer set search_path = public as $$
-declare n int := 0;
+declare prods text := '';
 begin
-  begin n := coalesce(jsonb_array_length(case when jsonb_typeof(new.items) = 'array' then new.items else '[]'::jsonb end), 0); exception when others then n := 0; end;
+  -- articles achetés, sans leur prix : « 1 x Carte PlayStation – 10 € » (23/12/2026)
+  begin
+    select coalesce(string_agg(regexp_replace(x, '\s*=[^=]*$', ''), E'\n'), '') into prods
+      from (select jsonb_array_elements_text(case when jsonb_typeof(new.items) = 'array' then new.items else '[]'::jsonb end) x limit 6) t;
+  exception when others then prods := ''; end;
   perform public.push_send_adm('🛒 Nouvelle commande ' || coalesce(new.ref, ''),
-    coalesce(nullif(split_part(trim(coalesce(new.name, '')), ' ', 1), ''), 'Client') || ' · ' || trim(to_char(coalesce(new.total, 0), 'FM999G999G999')) || ' FCFA · ' || n || ' article' || case when n > 1 then 's' else '' end,
+    coalesce(nullif(split_part(trim(coalesce(new.name, '')), ' ', 1), ''), 'Client') || ' · ' || replace(to_char(coalesce(new.total, 0), 'FM999,999,999'), ',', ' ') || ' FCFA'
+      || case when prods = '' then '' else E'\n' || left(prods, 300) end,
     'https://ast-store.com/admin.html#v=odc');
   return new;
 exception when others then return new;
