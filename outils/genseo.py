@@ -72,6 +72,10 @@ CAT = [
    "Tu paies par " + PAYE + " depuis le Mali et le code t’est envoyé sur WhatsApp : pas de livraison à attendre."]),
 ]
 
+# Bouton du bas : ouvre la boutique directement au bon rayon (/#rayon=…), jamais en haut de l'accueil
+CHOIX = {"souris": "Choisir ma souris", "clavier": "Choisir mon clavier", "casque": "Choisir mon casque",
+         "tapis": "Choisir mon tapis", "manette": "Choisir mes accessoires", "cartes": "Choisir ma carte"}
+
 PAGE = """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
@@ -97,7 +101,7 @@ h1{{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.03em;mar
 .c{{display:flex;flex-direction:column;border:1px solid #eee;border-radius:18px;overflow:hidden;text-decoration:none;background:#fff}}
 .c img{{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#f5f5f7;display:block}}
 .c div{{padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px;flex:1}}.c h2{{font-size:.98rem;margin:0;line-height:1.25}}
-.c small{{color:#777;font-size:.78rem}}.c b{{margin-top:auto;padding-top:6px;font-size:1.05rem}}
+.c small{{color:#777;font-size:.78rem}}.c b{{margin-top:auto;padding-top:6px;font-size:1.05rem}}.go{{margin-top:8px;padding:11px 10px;border-radius:999px;background:#111;color:#fff;text-align:center;font-weight:600;font-size:.92rem}}.c:active .go{{opacity:.75}}
 h3{{font-size:1.2rem;margin:34px 0 10px;letter-spacing:-.02em}}
 .info{{display:grid;gap:10px}}@media(min-width:720px){{.info{{grid-template-columns:repeat(3,1fr)}}}}
 .info div{{border:1px solid #eee;border-radius:16px;padding:14px 16px;background:#fafafa}}.info b{{display:block;margin-bottom:4px}}.info p{{margin:0;color:#555;font-size:.92rem}}
@@ -119,7 +123,7 @@ footer{{margin-top:40px;border-top:1px solid #eee;padding:22px 0 40px;font-size:
 <div><b>Paiement</b><p>Par {paye} sur le +223 79 30 38 41, avec le montant indiqué au moment de la commande.</p></div>
 <div><b>Suivi</b><p>Chaque commande a un numéro : tu suis chaque étape sur la page « Suivre ma commande » de la boutique.</p></div>
 </div>
-<div class="cta"><a href="/">Commander sur AST Store</a><a class="wa" href="https://wa.me/22379303841?text={wtxt}" rel="noopener">Une question sur WhatsApp</a></div>
+<div class="cta"><a href="/#rayon={c}">{choix}</a><a class="wa" href="https://wa.me/22379303841?text={wtxt}" rel="noopener">Une question sur WhatsApp</a></div>
 <h3>Autres catégories</h3>
 <ul class="ot">{others}</ul>
 </main>
@@ -140,7 +144,7 @@ for c, slug, h1, h1s, desc, intro in CAT:
         cards += (f'<a class="c" href="/#p={x["id"]}"><img src="/{e(x["im"])}" alt="{e(x["n"])}" loading="lazy" decoding="async" width="300" height="300">'
                   f'<div><h2>{e(x["n"])}</h2><small>{e(sub)}</small>'
                   + (f'<small>{len(x["cols"])} coloris</small>' if len(x["cols"]) > 1 else "")
-                  + f'<b>{"Épuisé" if x["out"] else e(prix)}</b></div></a>')
+                  + f'<b>{"Épuisé" if x["out"] else e(prix)}</b><span class="go">{"Voir" if x["out"] else "Commander"}</span></div></a>')
     liv = (("Code envoyé sur WhatsApp juste après le paiement, aucun frais de livraison."
             if c == "cartes" else
             f"Partout au Mali en {DELAI}. Livraison : {fcfa(FRAIS)}{(", offerte dès "+fcfa(FREE)+" d’achat") if FREE else ""}. Les produits en stock à Bamako partent tout de suite."))
@@ -158,7 +162,8 @@ for c, slug, h1, h1s, desc, intro in CAT:
             {"@type": "ListItem", "position": 2, "name": h1s, "item": url}]},
         {"@type": "ItemList", "name": h1, "itemListElement": items}]}
     others = "".join(f'<li><a href="/boutique/{s2}">{e(t2)}</a></li>' for c2, s2, t2, *_ in CAT if c2 != c)
-    out = PAGE.format(title=e(f"{h1} – prix en FCFA | AST Store"), desc=e(desc), url=url, h1=e(h1), h1s=e(h1s),
+    out = PAGE.format(c=c, choix=e(CHOIX[c]),
+                      title=e(f"{h1} – prix en FCFA | AST Store"), desc=e(desc), url=url, h1=e(h1), h1s=e(h1s),
                       intro="".join(f"<p>{e(p)}</p>" for p in intro), freeli=(f"<li>📦 Offerte dès {e(fcfa(FREE))}</li>" if FREE else "<li>🛵 Bamako, Kati et toutes les villes</li>"), paye=e(PAYE), cards=cards, liv=e(liv),
                       wtxt=urllib.parse.quote("Bonjour, j’ai une question sur : " + h1s),
                       others=others, ogimg=f"{SITE}/og-image.png",
