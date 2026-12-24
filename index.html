@@ -205,7 +205,7 @@ var BAN=[
 {t:"Casques & tapis",s:"Son immersif, glisse parfaite",c:"casque",b:"J’en profite",bg:"linear-gradient(135deg,#150a0a,#6b1d1d)",i:"🎧"}
 ];
 var SZ1=[[180,220,2,13000],[300,350,2,14000],[300,600,2,15000],[400,450,2,16000],[400,500,2,17000],[350,600,2,18000],[300,700,2,19000],[300,800,2,20000],[300,900,2,21000],[400,700,2,22000],[400,800,2,23000],[400,900,2,24000]];
-var SZX=[[220,180,2,13000],[200,200,2,14000],[250,200,2,15000],[220,180,4,16000],[250,250,2,16500],[300,250,2,17500],[320,285,2,18500],[320,285,3,19500],[450,400,2,20500],[450,400,3,21000],[500,500,2,22000],[450,400,4,23000],[450,400,5,24000]];
+var SZX=[[220,180,2,13000],[200,200,2,14000],[250,200,2,15000],[220,180,4,16000],[250,250,2,16500],[300,250,2,17500],[320,285,2,18500],[320,285,3,19500],[450,400,2,20500],[450,400,3,21000],[500,500,2,22000],[450,400,4,27000],[450,400,5,24000]];
 var SZD=[[220,180,2,13000],[250,200,2,14500],[250,250,2,16000],[300,250,2,17000],[450,400,2,18500],[450,400,3,20000],[500,500,2,21000],[450,400,4,22500],[450,400,5,24000]];
 function szl(a){return a.l||(a[0]/10+"×"+a[1]/10+" cm · "+a[2]+" mm")}
 function szp(a){if(a.p!=null)return a.p;if(a[3])return a[3];return Math.max(3000,Math.round(a[0]*a[1]/100*3.2/500)*500)+(a[2]-2)*1000}
@@ -227,9 +227,9 @@ var P=[
 {id:15,c:"souris",n:"Attack Shark X11",d:"Souris sans fil avec base de charge RGB",pr:35500,cols:[{n:"Rouge",p:0,im:"x11r"},{n:"Blanc",p:0,im:"x11w"},{n:"Noir",p:0,im:"x11n"}]},
 {id:16,c:"manette",n:"Contrôle Freak",d:"Rehausseurs de joysticks pour manette (la paire)",pr:5000,cols:[{n:"Blanc",p:0,im:"kf1"},{n:"Violet",p:0,im:"kf2"},{n:"Noir",p:0,im:"kf3"}]},
 {id:17,c:"manette",n:"Precision Ring",d:"Anneaux de précision pour joysticks de manette",pr:3000,cols:[{n:"Noir souple",p:0,im:"pr_noir_souple"},{n:"Gris dur",p:0,im:"pr_gris_dur"},{n:"Mixte",p:0,im:"pr_mixte"}]},
-{id:18,c:"manette",n:"Skin cover manette PS5",d:"Housse en silicone pour manette PS5",pr:5000,cols:[{n:"Camo noir",p:0,im:"sk_camo_noir"},{n:"Noir relief",p:0,im:"sk_noir_relief"},{n:"Bird",p:0,im:"sk_bird"},{n:"Bomb",p:0,im:"sk_bomb"},{n:"Rainbow",p:0,im:"sk_rainbow"},{n:"Camo gris",p:0,im:"sk_camo_gris"},{n:"Octopus",p:0,im:"sk_octopus"}]},
-{id:20,c:"cartes",dg:1,n:"Carte PlayStation",d:"Carte cadeau PlayStation Store code numérique",sz:[{l:"10 €",p:8000},{l:"20 €",p:15000},{l:"25 €",p:18500},{l:"50 €",p:36500},{l:"100 €",p:72000}],sd:2,cols:[{n:"Code numérique",p:0,im:"gc1"}]},
-{id:21,c:"cartes",dg:1,n:"Carte V-Bucks",d:"Carte cadeau V-Bucks Fortnite code numérique",sz:[{l:"800 V-Bucks",p:6500},{l:"2 400 V-Bucks",p:16500},{l:"4 500 V-Bucks",p:25000},{l:"12 500 V-Bucks",p:63500}],sd:1,cols:[{n:"Code numérique",p:0,im:"gc2"}]},
+{id:18,c:"manette",n:"Skin cover manette PS5",d:"Housse en silicone pour manette PS5",pr:7250,cols:[{n:"Camo noir",p:0,im:"sk_camo_noir"},{n:"Noir relief",p:0,im:"sk_noir_relief"},{n:"Bird",p:0,im:"sk_bird"},{n:"Bomb",p:0,im:"sk_bomb"},{n:"Rainbow",p:0,im:"sk_rainbow"},{n:"Camo gris",p:0,im:"sk_camo_gris"},{n:"Octopus",p:0,im:"sk_octopus"}]},
+{id:20,c:"cartes",dg:1,n:"Carte PlayStation",d:"Carte cadeau PlayStation Store code numérique",sz:[{l:"10 €",p:7500},{l:"20 €",p:14250},{l:"25 €",p:18250},{l:"50 €",p:36500},{l:"100 €",p:72000}],sd:2,cols:[{n:"Code numérique",p:0,im:"gc1"}]},
+{id:21,c:"cartes",dg:1,n:"Carte V-Bucks",d:"Carte cadeau V-Bucks Fortnite code numérique",sz:[{l:"800 V-Bucks",p:7000},{l:"2 400 V-Bucks",p:17000},{l:"4 500 V-Bucks",p:25500},{l:"12 500 V-Bucks",p:67500}],sd:1,cols:[{n:"Code numérique",p:0,im:"gc2"}]},
 {id:24,c:"cartes",dg:1,n:"V-Bucks petit prix",d:"V-Bucks Fortnite moins chers, ajoutés sur ton compte Epic Games (moins sécurisé que la carte classique)",sz:[{l:"800 V-Bucks",p:4500},{l:"2 400 V-Bucks",p:6200},{l:"4 500 V-Bucks",p:14000},{l:"12 500 V-Bucks",p:26500}],sd:0,cols:[{n:"Sur ton compte",p:0,im:"gc2"}]},
 {id:22,c:"cartes",dg:1,n:"Carte Apple",d:"Carte cadeau Apple App Store iTunes code numérique",sz:[{l:"10 €",p:7000},{l:"25 €",p:17000},{l:"50 €",p:33500},{l:"100 €",p:67000}],sd:1,cols:[{n:"Code numérique",p:0,im:"gc3"}]},
 {id:23,c:"cartes",dg:1,n:"Carte Google Play",d:"Carte cadeau Google Play Store code numérique",sz:[{l:"10 €",p:7000},{l:"25 €",p:17000},{l:"50 €",p:33500},{l:"100 €",p:67000}],sd:1,cols:[{n:"Code numérique",p:0,im:"gc4"}]}
