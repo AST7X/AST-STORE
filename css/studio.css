@@ -955,3 +955,44 @@ html[data-skin="studio"] .bt.b2 .btn.b2w{flex:1 1 42%;width:auto;display:flex;al
   .xmh b{font-size:1.08rem}.xmh p{font-size:.82rem;margin-top:2px}.xmi{font-size:1.6rem}
 }
 html[data-skin="studio"] .x3h .x3st b{color:#fff!important;-webkit-text-fill-color:#fff}html[data-skin="studio"] .x3h .x3st div{background:#1d1d1f;color:#fff}
+
+/* Animations « premium » (25/12/2026), avec le script du même nom dans index.html. Rien si « réduire les animations » est activé. */
+.hlq{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.hlq svg{width:62%;height:62%;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  /* 1. Cœur liquide */
+  html[data-skin="studio"] .hrt.liq{color:transparent!important}
+  .hlu{animation:hlUp .8s cubic-bezier(.3,.7,.3,1) both}
+  .hlw{animation:hlWa .8s linear both}
+  @keyframes hlUp{from{transform:translateY(20px)}to{transform:translateY(-1px)}}
+  @keyframes hlWa{from{transform:translateX(0)}to{transform:translateX(24px)}}
+  /* 4. Fenêtre qui sort du bouton */
+  .ov.grw .mn{animation:mnGo .34s cubic-bezier(.2,1.15,.35,1) both}
+  .ov.grw{animation:ovIn .2s ease both}
+  .ov.bye{display:block;pointer-events:none;animation:ovOut .19s ease both}
+  .ov.bye .mn{animation:mnBk .19s cubic-bezier(.5,0,.9,.4) both}
+  @keyframes mnGo{from{opacity:0;transform:scale(.12)}45%{opacity:1}to{opacity:1;transform:none}}
+  @keyframes mnBk{to{opacity:0;transform:scale(.12)}}
+  @keyframes ovIn{from{background-color:#0000}}
+  @keyframes ovOut{to{background-color:#0000}}
+  /* 6. « Ajouter au panier » qui se remplit puis passe au vert */
+  html[data-skin="studio"] .btn.ab.aok{position:relative;isolation:isolate;overflow:hidden;background:#14663a!important;border-color:transparent!important}
+  .btn.ab.aok::before{content:"";position:absolute;inset:0;z-index:-1;background:#1f9d55;transform-origin:0 50%;animation:abFil .38s cubic-bezier(.3,.6,.3,1) both}
+  @keyframes abFil{from{transform:scaleX(0)}to{transform:none}}
+  /* 7. Photos */
+  .sl1.sk,.sl1.skr{position:relative;overflow:hidden}
+  .sl1.sk.v::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#ffffffb0 50%,transparent 80%);transform:translateX(-100%);animation:skSh 1.2s ease-in-out infinite}
+  html[data-skin="studio"] .pi .sl1.sk{background:#e3e5ea}
+  @keyframes skSh{to{transform:translateX(100%)}}
+  .sl1.skr img{animation:skRv .6s cubic-bezier(.3,.7,.2,1) both}
+  @keyframes skRv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  /* 8. Pastille */
+  .pilon{position:relative}
+  .pil{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--pbg);pointer-events:none}
+  .pil.d{transition:right .2s cubic-bezier(.3,.7,.3,1),left .42s cubic-bezier(.3,.8,.2,1)}
+  .pil.g{transition:left .2s cubic-bezier(.3,.7,.3,1),right .42s cubic-bezier(.3,.8,.2,1)}
+  html[data-skin="studio"] .pilon button{position:relative;transition:color .25s}
+  html[data-skin="studio"] .pilon button.on{background:transparent}
+  /* 2. Aimant */
+  .mgt{transition:translate .18s ease-out}
+}
