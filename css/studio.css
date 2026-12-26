@@ -996,3 +996,5 @@ html[data-skin="studio"] .x3h .x3st b{color:#fff!important;-webkit-text-fill-col
   /* 2. Aimant */
   .mgt{transition:translate .18s ease-out}
 }
+/* Panier avec seulement des cartes cadeaux : pas de ville, d'adresse ni de texte de livraison (26/12/2026) */
+#shipbox.dgo .fvl,#shipbox.dgo #f-adr,#shipbox.dgo #adrl,#shipbox.dgo #adrsv,#shipbox.dgo .shi{display:none}

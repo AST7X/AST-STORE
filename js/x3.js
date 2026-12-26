@@ -89,8 +89,8 @@
     }
     var land = document.getElementById("land");
     if (land && !document.querySelector(".adv")) {
-      var fr = "75 000 FCFA"; try { if (window.f && window.FREE) fr = f(FREE); } catch (e) {}
-      var it = ["🚚 Livraison offerte dès " + fr, "🧡 Paiement Orange Money", "💬 Commande sur WhatsApp", "🎁 Cartes cadeaux : code envoyé par WhatsApp", "⭐ Packs setup complets", "📍 Livraison partout au Mali"];
+      var fr = ""; try { if (window.f && window.FREE > 0) fr = f(FREE); } catch (e) {}
+      var it = [fr ? "🚚 Livraison offerte dès " + fr : "🚚 Livraison à Bamako", "🧡 Paiement Orange Money", "💬 Commande sur WhatsApp", "🎁 Cartes cadeaux : code envoyé par WhatsApp", "⭐ Packs setup complets", "📍 Cartes cadeaux partout au Mali"];
       var h = it.map(function (x) { return "<span>" + x + "</span>"; }).join("");
       var d = document.createElement("div"); d.className = "adv"; d.setAttribute("aria-label", "Nos avantages");
       d.innerHTML = '<div class="tr">' + h + h + "</div>";

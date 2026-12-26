@@ -40,7 +40,7 @@ select '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="v
 ||case when img is null then '' else '<tr><td align="center" style="padding:20px 28px 0"><a href="'||lien||'"><img src="https://ast-store.com/img/mail/'||img||'.jpg" width="440" alt="" style="width:100%;max-width:440px;height:auto;border:0;border-radius:14px;display:block"></a></td></tr>' end
 ||'<tr><td align="center" style="padding:24px 28px 6px"><a href="'||lien||'" style="display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px">'||bouton||'</a></td></tr>'
 ||case when now() < '2027-01-01' then '<tr><td align="center" style="padding:14px 28px 0;font-size:13px;color:#6e6e73">Code <b style="color:#111">AST7X</b> : −5 % sur ta commande jusqu’au 31 décembre.</td></tr>' else '' end
-||'<tr><td style="padding:26px 28px 24px;font-size:12px;line-height:1.5;color:#86868b;border-top:1px solid #eee">Commande sur WhatsApp +223 79 30 38 41 · Paiement Orange Money · Livraison partout au Mali.<br>'
+||'<tr><td style="padding:26px 28px 24px;font-size:12px;line-height:1.5;color:#86868b;border-top:1px solid #eee">Commande sur WhatsApp +223 79 30 38 41 · Paiement Orange Money · Livraison à Bamako.<br>'
 ||'Tu reçois cet email car tu t’es inscrit sur ast-store.com. <a href="https://ast-store.com/#stop='||tok||'" style="color:#86868b">Se désinscrire</a></td></tr>'
 ||'</table></td></tr></table></body></html>'
 $$;
@@ -80,7 +80,7 @@ begin
   if (select count(*) from public.newsletter where last_sent > now() - interval '1 hour' and sent_count = 0) < 60 then
     perform public.nl_send(em, 'Bienvenue chez AST Store',
       public.nl_html('Bienvenue chez ast.store',
-        'Merci pour ton inscription. Chaque semaine, tu recevras nos nouveautés, nos packs et nos bons plans : souris, claviers, casques et cartes cadeaux, livrés partout au Mali.'
+        'Merci pour ton inscription. Chaque semaine, tu recevras nos nouveautés, nos packs et nos bons plans : souris, claviers et casques livrés à Bamako, cartes cadeaux partout au Mali.'
         || '<br><br>🎁 Ton cadeau de bienvenue : le code <b style="color:#111;font-size:17px">BIENVENUE5</b> = −5 % sur ta première commande. Tape-le dans ton panier (ou appuie sur 🏷️ en haut du site).',
         'f75', 'Voir la boutique', 'https://ast-store.com/', r.token), r.token);
     update public.newsletter set last_sent = now() where id = r.id;

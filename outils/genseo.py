@@ -45,27 +45,27 @@ e = lambda v: html.escape(str(v), quote=True)
 # Catégories : adresse, titres, texte (honnête : rien d'inventé sur les produits)
 CAT = [
  ("souris", "souris-gaming-bamako", "Souris gaming à Bamako", "Souris gaming au Mali",
-  "Souris gaming sans fil et légères à Bamako : Attack Shark X3, X11 et VXE Dragonfly R1, capteur PAW3395. Prix en FCFA, livraison partout au Mali, paiement " + PAYE + ".",
+  "Souris gaming sans fil et légères à Bamako : Attack Shark X3, X11 et VXE Dragonfly R1, capteur PAW3395. Prix en FCFA, livraison à Bamako, paiement " + PAYE + ".",
   ["Des souris gaming sans fil choisies pour le jeu compétitif : légères, précises et avec une bonne autonomie. "
    "Toutes les souris de la boutique ont un vrai capteur gaming (PAW3395 sur la X3 et la Dragonfly R1) et se connectent en 2.4G sans fil.",
-   "Tu commandes en ligne ou sur WhatsApp depuis Bamako, Kati, Ségou, Sikasso ou n’importe où au Mali, tu paies par " + PAYE + ", et on te livre."]),
+   "Tu commandes en ligne ou sur WhatsApp, tu paies par " + PAYE + ", et on te livre à Bamako."]),
  ("clavier", "clavier-gaming-mali", "Claviers gaming à Bamako", "Clavier gaming au Mali",
-  "Claviers gaming mécaniques et magnétiques (Rapid Trigger) à Bamako : AULA F75, AULA HERO 68HE, Attack Shark 68HE, MAD 60 HE, K61. Livraison partout au Mali.",
+  "Claviers gaming mécaniques et magnétiques (Rapid Trigger) à Bamako : AULA F75, AULA HERO 68HE, Attack Shark 68HE, MAD 60 HE, K61. Livraison à Bamako.",
   ["Claviers mécaniques et claviers magnétiques à effet Hall (Rapid Trigger) pour jouer plus vite à Valorant, CS2 ou Fortnite. "
    "Formats compacts 60 %, 65 % et 75 % pour garder de la place pour la souris.",
-   "Chaque clavier est présenté avec ses coloris et son prix en FCFA. Commande en ligne, paiement " + PAYE + ", livraison à Bamako et dans tout le Mali."]),
+   "Chaque clavier est présenté avec ses coloris et son prix en FCFA. Commande en ligne, paiement " + PAYE + ", livraison à Bamako."]),
  ("casque", "casque-gaming-bamako", "Casques et écouteurs gaming à Bamako", "Casque gaming au Mali",
-  "Casques gaming sans fil et filaires, écouteurs intra-auriculaires à Bamako : MCHOSE V9 Pro, TANGZU Wan’er SG. Prix en FCFA, livraison partout au Mali.",
+  "Casques gaming sans fil et filaires, écouteurs intra-auriculaires à Bamako : MCHOSE V9 Pro, TANGZU Wan’er SG. Prix en FCFA, livraison à Bamako.",
   ["Casques gaming avec micro pour jouer et discuter avec ton équipe, et écouteurs Hi-Fi pour le jeu sur téléphone ou console.",
-   "Commande depuis Bamako ou n’importe quelle ville du Mali, paiement " + PAYE + "."]),
+   "Commande en ligne, livraison à Bamako, paiement " + PAYE + "."]),
  ("tapis", "tapis-de-souris-bamako", "Tapis de souris gaming à Bamako", "Tapis de souris au Mali",
   "Tapis de souris gaming à Bamako, plusieurs tailles et épaisseurs : X-Raypad Equate Plus V2, ATK Dragon japonais, tapis topographique. Dès 13 000 FCFA.",
   ["Grands tapis de bureau et tapis gaming en plusieurs tailles et épaisseurs. Le prix dépend de la taille choisie : plus le tapis est grand ou épais, plus il coûte.",
-   "Livraison à Bamako et partout au Mali, paiement " + PAYE + "."]),
+   "Livraison à Bamako, paiement " + PAYE + "."]),
  ("manette", "accessoires-manette-ps5-mali", "Accessoires manette PS5 au Mali", "Accessoires manette au Mali",
   "Accessoires pour manette PS5 au Mali : rehausseurs de joysticks, anneaux de précision, housses en silicone. Petits prix en FCFA, livraison à Bamako.",
   ["Petits accessoires pour améliorer ta prise en main et ta précision à la manette : rehausseurs de joysticks, anneaux de précision et housses en silicone.",
-   "Parfait en complément d’une commande ou en cadeau. Paiement " + PAYE + ", livraison partout au Mali."]),
+   "Parfait en complément d’une commande ou en cadeau. Paiement " + PAYE + ", livraison à Bamako."]),
  ("cartes", "carte-playstation-mali", "Cartes PlayStation, V-Bucks et cadeaux au Mali", "Cartes cadeaux au Mali",
   "Cartes PlayStation Store, V-Bucks Fortnite, Apple et Google Play au Mali, payées par " + PAYE + ". Code numérique envoyé sur WhatsApp.",
   ["Cartes cadeaux numériques pour recharger ton compte PlayStation, acheter des V-Bucks sur Fortnite ou payer sur l’App Store et Google Play.",
@@ -115,9 +115,9 @@ footer{{margin-top:40px;border-top:1px solid #eee;padding:22px 0 40px;font-size:
 <nav class="bc" aria-label="Fil d’Ariane"><a href="/">AST Store</a> › {h1s}</nav>
 <h1>{h1}</h1>
 <div class="in">{intro}</div>
-<ul class="pts"><li>🚚 Livraison partout au Mali</li>{freeli}<li>📱 Paiement {paye}</li><li>💬 Commande sur WhatsApp</li></ul>
+<ul class="pts"><li>{livt}</li>{freeli}<li>📱 Paiement {paye}</li><li>💬 Commande sur WhatsApp</li></ul>
 <div class="g">{cards}</div>
-<h3>Commander depuis Bamako ou le reste du Mali</h3>
+<h3>Commande et livraison</h3>
 <div class="info">
 <div><b>Livraison</b><p>{liv}</p></div>
 <div><b>Paiement</b><p>Par {paye} sur le +223 79 30 38 41, avec le montant indiqué au moment de la commande.</p></div>
@@ -147,7 +147,7 @@ for c, slug, h1, h1s, desc, intro in CAT:
                   + f'<b>{"Épuisé" if x["out"] else e(prix)}</b><span class="go">{"Voir" if x["out"] else "Commander"}</span></div></a>')
     liv = (("Code envoyé sur WhatsApp juste après le paiement, aucun frais de livraison."
             if c == "cartes" else
-            f"Partout au Mali en {DELAI}. Livraison : {fcfa(FRAIS)}{(", offerte dès "+fcfa(FREE)+" d’achat") if FREE else ""}. Les produits en stock à Bamako partent tout de suite."))
+            f"À Bamako seulement, en {DELAI}. Livraison : {fcfa(FRAIS)}{(", offerte dès "+fcfa(FREE)+" d’achat") if FREE else ""}. Les produits en stock à Bamako partent tout de suite."))
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/#p={x['id']}", "item": {
         "@type": "Product", "name": x["n"], "description": x["d"], "image": f"{SITE}/{x['im']}", "sku": f"AST-{x['id']}",
         "offers": ({"@type": "AggregateOffer", "lowPrice": x["min"], "highPrice": x["max"], "priceCurrency": "XOF"} if x["max"] > x["min"]
@@ -164,7 +164,7 @@ for c, slug, h1, h1s, desc, intro in CAT:
     others = "".join(f'<li><a href="/boutique/{s2}">{e(t2)}</a></li>' for c2, s2, t2, *_ in CAT if c2 != c)
     out = PAGE.format(c=c, choix=e(CHOIX[c]),
                       title=e(f"{h1} – prix en FCFA | AST Store"), desc=e(desc), url=url, h1=e(h1), h1s=e(h1s),
-                      intro="".join(f"<p>{e(p)}</p>" for p in intro), freeli=(f"<li>📦 Offerte dès {e(fcfa(FREE))}</li>" if FREE else "<li>🛵 Bamako, Kati et toutes les villes</li>"), paye=e(PAYE), cards=cards, liv=e(liv),
+                      intro="".join(f"<p>{e(p)}</p>" for p in intro), livt=("⚡ Code envoyé sur WhatsApp partout au Mali" if c == "cartes" else "🚚 Livraison à Bamako"), freeli=(f"<li>📦 Offerte dès {e(fcfa(FREE))}</li>" if FREE else ""), paye=e(PAYE), cards=cards, liv=e(liv),
                       wtxt=urllib.parse.quote("Bonjour, j’ai une question sur : " + h1s),
                       others=others, ogimg=f"{SITE}/og-image.png",
                       ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))

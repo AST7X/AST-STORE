@@ -64,7 +64,7 @@ def og(x, out):
         d.text((X, y), l, font=f, fill="#111111"); y += 70
     y += 18
     d.text((X, y), ("Dès " if x["var"] else "") + fcfa(x["min"]), font=font("Bold", 46), fill="#111111"); y += 72
-    sub = "Code envoyé sur WhatsApp" if x["dg"] else "Livraison partout au Mali"
+    sub = "Code envoyé sur WhatsApp" if x["dg"] else "Livraison à Bamako"
     d.text((X, y), sub, font=font("Medium", 30), fill="#6e6e73")
     d.rounded_rectangle((X, 500, X + 360, 568), 34, fill="#111111")
     d.text((X + 180, 534), "Commander", font=font("SemiBold", 30), fill="#ffffff", anchor="mm")
@@ -95,7 +95,7 @@ for x in P:
     s = slug(x["n"]); liens[x["id"]] = s
     og(x, os.path.join(R, "img/og", s + ".jpg"))
     price = ("Dès " if x["var"] else "") + fcfa(x["min"])
-    sub = "code envoyé sur WhatsApp" if x["dg"] else "livraison partout au Mali"
+    sub = "code envoyé sur WhatsApp" if x["dg"] else "livraison à Bamako"
     cols = " Coloris : " + ", ".join(x["cols"]) + "." if len(x["cols"]) > 1 else ""
     e = lambda v: html.escape(str(v), quote=True)
     open(os.path.join(R, "p", s + ".html"), "w", encoding="utf-8").write(PAGE.format(
