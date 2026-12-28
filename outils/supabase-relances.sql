@@ -82,7 +82,7 @@ begin
       public.nl_html('Bienvenue chez ast.store',
         'Merci pour ton inscription. Chaque semaine, tu recevras nos nouveautés, nos packs et nos bons plans : souris, claviers et casques livrés à Bamako, cartes cadeaux partout au Mali.'
         || '<br><br>🎁 Ton cadeau de bienvenue : le code <b style="color:#111;font-size:17px">BIENVENUE5</b> = −5 % sur ta première commande. Tape-le dans ton panier (ou appuie sur 🏷️ en haut du site).',
-        'f75', 'Voir la boutique', 'https://ast-store.com/', r.token), r.token);
+        'x3', 'Voir la boutique', 'https://ast-store.com/', r.token), r.token);
     update public.newsletter set last_sent = now() where id = r.id;
   end if;
   return 'ok';
@@ -113,16 +113,16 @@ begin
     th := r.sent_count % 4;
     if th = 0 then
       sj := 'La souris la plus légère de la boutique'; tt := 'Attack Shark X3, 49 g.'; im := 'x3'; bt := 'Découvrir la X3';
-      tx := 'Capteur PAW3395, sans fil, 49 grammes seulement. La souris préférée de nos clients, en noir, blanc, rouge ou orange, à partir de 19 500 FCFA.';
+      tx := 'Capteur PAW3395, sans fil, 49 grammes seulement. La souris préférée de nos clients, en 7 coloris : noir, blanc, violet, orange et modèles à motifs.';
     elsif th = 1 then
       sj := 'Cartes cadeaux PlayStation, V-Bucks, Apple…'; tt := 'Tes cartes cadeaux, en quelques minutes.'; im := 'cartes'; bt := 'Voir les cartes cadeaux';
       tx := 'PlayStation, V-Bucks Fortnite, Apple et Google Play : commande sur WhatsApp, paie par Orange Money, reçois ton code rapidement. Idéal pour offrir.';
     elsif th = 2 then
-      sj := 'Le clavier des joueurs pros'; tt := 'AULA HERO 68HE.'; im := 'hero'; bt := 'Voir le clavier';
-      tx := 'Touches magnétiques Rapid Trigger, réglables au dixième de millimètre. Le clavier le plus rapide de la boutique, à 59 000 FCFA. Envie d’un setup complet ? Regarde aussi nos packs.';
+      sj := 'Un clavier magnétique pour jouer'; tt := 'Attack Shark 68HE.'; im := 'as68'; bt := 'Voir le clavier';
+      tx := 'Interrupteurs magnétiques, taux de retour 8K et rétroéclairage RGB. Envie d’un setup complet ? Regarde aussi nos packs.';
     else
-      sj := 'Une souris pro à petit prix'; tt := 'VXE Dragonfly R1.'; im := 'r1'; bt := 'Découvrir la R1';
-      tx := 'Capteur PAW3395, sans fil 2.4G et Bluetooth, très légère. La version SE Plus est à 23 500 FCFA, la Pro MAX pour les plus exigeants.';
+      sj := 'Une souris sans fil avec sa base de charge'; tt := 'Attack Shark X11.'; im := 'x11'; bt := 'Découvrir la X11';
+      tx := 'Sans fil, avec une base de charge magnétique RGB. En rouge, blanc ou noir.';
     end if;
     perform public.nl_send(r.email, sj, public.nl_html(tt, tx, im, bt, 'https://ast-store.com/', r.token), r.token);
     update public.newsletter set sent_count = sent_count + 1, last_sent = now() where id = r.id;

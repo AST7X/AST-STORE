@@ -42,17 +42,20 @@ PAYE = "Orange Money" + (" ou Wave" if WAVE else "")
 def fcfa(n): return f"{n:,}".replace(",", " ") + " FCFA"
 e = lambda v: html.escape(str(v), quote=True)
 
+# Produits retirés du site par le client (admin.html) : pas dans les pages Google
+RET = set(json.load(open(os.path.join(R, "outils", "retires.json"))))
+
 # Catégories : adresse, titres, texte (honnête : rien d'inventé sur les produits)
 CAT = [
  ("souris", "souris-gaming-bamako", "Souris gaming à Bamako", "Souris gaming au Mali",
-  "Souris gaming sans fil et légères à Bamako : Attack Shark X3, X11 et VXE Dragonfly R1, capteur PAW3395. Prix en FCFA, livraison à Bamako, paiement " + PAYE + ".",
+  "Souris gaming sans fil et légères à Bamako : Attack Shark X3 et X11. Prix en FCFA, livraison à Bamako, paiement " + PAYE + ".",
   ["Des souris gaming sans fil choisies pour le jeu compétitif : légères, précises et avec une bonne autonomie. "
-   "Toutes les souris de la boutique ont un vrai capteur gaming (PAW3395 sur la X3 et la Dragonfly R1) et se connectent en 2.4G sans fil.",
+   "Toutes les souris de la boutique ont un vrai capteur gaming (PAW3395 sur la X3) et se connectent en 2.4G sans fil.",
    "Tu commandes en ligne ou sur WhatsApp, tu paies par " + PAYE + ", et on te livre à Bamako."]),
  ("clavier", "clavier-gaming-mali", "Claviers gaming à Bamako", "Clavier gaming au Mali",
-  "Claviers gaming mécaniques et magnétiques (Rapid Trigger) à Bamako : AULA F75, AULA HERO 68HE, Attack Shark 68HE, MAD 60 HE, K61. Livraison à Bamako.",
+  "Claviers gaming mécaniques et magnétiques (Rapid Trigger) à Bamako : Attack Shark 68HE, MAD 60 HE, K61. Livraison à Bamako.",
   ["Claviers mécaniques et claviers magnétiques à effet Hall (Rapid Trigger) pour jouer plus vite à Valorant, CS2 ou Fortnite. "
-   "Formats compacts 60 %, 65 % et 75 % pour garder de la place pour la souris.",
+   "Formats compacts 60 % et 65 % pour garder de la place pour la souris.",
    "Chaque clavier est présenté avec ses coloris et son prix en FCFA. Commande en ligne, paiement " + PAYE + ", livraison à Bamako."]),
  ("casque", "casque-gaming-bamako", "Casques et écouteurs gaming à Bamako", "Casque gaming au Mali",
   "Casques gaming sans fil et filaires, écouteurs intra-auriculaires à Bamako : MCHOSE V9 Pro, TANGZU Wan’er SG. Prix en FCFA, livraison à Bamako.",
@@ -132,20 +135,21 @@ footer{{margin-top:40px;border-top:1px solid #eee;padding:22px 0 40px;font-size:
 <ul class="ot">{others}</ul>
 </main>
 <footer><div class="w">© AST Store · boutique en ligne d’accessoires gaming au Mali · Bamako · WhatsApp +223 79 30 38 41</div></footer>
+<script src="/config.js"></script><script src="/js/rayon.js?v=20261228a" defer></script>
 </body></html>
 """
 
 os.makedirs(os.path.join(R, "boutique"), exist_ok=True)
 pages = []
 for c, slug, h1, h1s, desc, intro in CAT:
-    L = [x for x in P if x["c"] == c]
+    L = [x for x in P if x["c"] == c and x["id"] not in RET]
     if not L: continue
     url = f"{SITE}/boutique/{slug}"
     cards = ""
     for x in L:
         prix = ("Dès " if x["max"] > x["min"] else "") + fcfa(x["min"])
         sub = ATTR.get(x["id"], x["d"])
-        cards += (f'<a class="c" href="/#p={x["id"]}"><img src="/{e(x["im"])}" alt="{e(x["n"])}" loading="lazy" decoding="async" width="300" height="300">'
+        cards += (f'<a class="c" data-id="{x["id"]}" data-pr="{x["min"] if x["max"] == x["min"] else 0}" href="/#p={x["id"]}"><img src="/{e(x["im"])}" alt="{e(x["n"])}" loading="lazy" decoding="async" width="300" height="300">'
                   f'<div><h2>{e(x["n"])}</h2><small>{e(sub)}</small>'
                   + (f'<small>{len(x["cols"])} coloris</small>' if len(x["cols"]) > 1 else "")
                   + f'<b>{"Épuisé" if x["out"] else e(prix)}</b><span class="go">{"Voir" if x["out"] else "Commander"}</span></div></a>')

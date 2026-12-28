@@ -12,16 +12,6 @@
     <image:image><image:loc>https://ast-store.com/img/x3k.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/x3u.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/x3v.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/r1b.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/r1w.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/f1.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/f2.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/f3.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/f4.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/h1.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/hp.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/hv.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/hk.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/k61n.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/k61b.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/v9wb.webp</image:loc></image:image>
@@ -87,16 +77,6 @@
     <loc>https://ast-store.com/p/attack-shark-x3</loc>
     <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://ast-store.com/img/og/attack-shark-x3.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://ast-store.com/p/aula-f75</loc>
-    <lastmod>2026-12-02</lastmod>
-    <image:image><image:loc>https://ast-store.com/img/og/aula-f75.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://ast-store.com/p/aula-hero-68he</loc>
-    <lastmod>2026-12-02</lastmod>
-    <image:image><image:loc>https://ast-store.com/img/og/aula-hero-68he.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ast-store.com/p/carte-apple</loc>
@@ -177,11 +157,6 @@
     <loc>https://ast-store.com/p/tapis-x-raypad-equate-plus-v2</loc>
     <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://ast-store.com/img/og/tapis-x-raypad-equate-plus-v2.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://ast-store.com/p/vxe-dragonfly-r1</loc>
-    <lastmod>2026-12-02</lastmod>
-    <image:image><image:loc>https://ast-store.com/img/og/vxe-dragonfly-r1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ast-store.com/infos</loc>

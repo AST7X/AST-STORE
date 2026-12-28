@@ -74,7 +74,7 @@ PAGE = """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <title>{t}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+{rob}<link rel="canonical" href="{url}">
 <meta property="og:type" content="product"><meta property="og:site_name" content="AST Store">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{desc}">
@@ -90,6 +90,8 @@ PAGE = """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 """
 
 os.makedirs(os.path.join(R, "p"), exist_ok=True); os.makedirs(os.path.join(R, "img/og"), exist_ok=True)
+# Produits retirés du site (admin.html) : la page reste (vieux liens) mais sort de Google
+RET = set(json.load(open(os.path.join(R, "outils", "retires.json"))))
 liens = {}
 for x in P:
     s = slug(x["n"]); liens[x["id"]] = s
@@ -99,6 +101,7 @@ for x in P:
     cols = " Coloris : " + ", ".join(x["cols"]) + "." if len(x["cols"]) > 1 else ""
     e = lambda v: html.escape(str(v), quote=True)
     open(os.path.join(R, "p", s + ".html"), "w", encoding="utf-8").write(PAGE.format(
+        rob='<meta name="robots" content="noindex">' if x["id"] in RET else "",
         t=e(f"{x['n']} – {price} | AST Store"), n=e(x["n"]), id=x["id"], im=e(x["im"]), min=x["min"],
         desc=e(f"{x['d']}. {price}, {sub}. Paiement Orange Money{' ou Wave' if WAVE else ''}.{cols}"),
         url=f"{SITE}/p/{s}", img=f"{SITE}/img/og/{s}.jpg", price=e(price), sub=sub,
@@ -107,6 +110,7 @@ for x in P:
 # Table id → nom de page, utilisée par le bouton Partager (var PL dans index.html)
 pl = "var PL=" + json.dumps({str(k): v for k, v in liens.items()}, separators=(",", ":")) + ";"
 src = re.sub(r"^var PL=\{.*?\};$", pl, SRC, flags=re.M)
+src = re.sub(r"^var RET0=\[.*?\];$", "var RET0=" + json.dumps(sorted(RET), separators=(",", ":")) + ";", src, flags=re.M)
 if src != SRC: open(os.path.join(R, "index.html"), "w", encoding="utf-8").write(src)
 print(len(P), "pages créées dans p/ ;", pl[:80], "…")
 subprocess.run(["python3", os.path.join(R, "outils", "genseo.py")], check=True)

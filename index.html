@@ -200,31 +200,31 @@ var CATS=[["clavier","Claviers"],["souris","Souris"],["tapis","Tapis de souris"]
 var CI={clavier:"⌨️",souris:"🖱️",tapis:"🟪",casque:"🎧",ecran:"🖥️",cartes:"🎁",manette:"🎮"};
 var BAN=[
 {t:"Cartes cadeaux",s:"PSN · V-Bucks · Apple · Google Play",c:"cartes",b:"Voir les cartes",bg:"linear-gradient(135deg,#0d1b3a,#1e4fa3)",im:["gc1","gc2","gc3","gc4"]},
-{t:"Souris gaming",s:"X3 · VXE Dragonfly R1",c:"souris",b:"J’y vais",bg:"linear-gradient(135deg,#1b1608,#7a5d10)",i:"🖱️"},
-{t:"Claviers mécaniques",s:"AULA F75 · HERO 68HE",c:"clavier",b:"Je découvre",bg:"linear-gradient(135deg,#0c0c14,#2b2b55)",i:"⌨️"},
+{t:"Souris gaming",s:"Attack Shark X3 · X11",c:"souris",b:"J’y vais",bg:"linear-gradient(135deg,#1b1608,#7a5d10)",i:"🖱️"},
+{t:"Claviers mécaniques",s:"Attack Shark 68HE · MAD 60 HE",c:"clavier",b:"Je découvre",bg:"linear-gradient(135deg,#0c0c14,#2b2b55)",i:"⌨️"},
 {t:"Casques & tapis",s:"Son immersif, glisse parfaite",c:"casque",b:"J’en profite",bg:"linear-gradient(135deg,#150a0a,#6b1d1d)",i:"🎧"}
 ];
-var SZ1=[[180,220,2,13000],[300,350,2,14000],[300,600,2,15000],[400,450,2,16000],[400,500,2,17000],[350,600,2,18000],[300,700,2,19000],[300,800,2,20000],[300,900,2,21000],[400,700,2,22000],[400,800,2,23000],[400,900,2,24000]];
-var SZX=[[220,180,2,13000],[200,200,2,14000],[250,200,2,15000],[220,180,4,16000],[250,250,2,16500],[300,250,2,17500],[320,285,2,18500],[320,285,3,19500],[450,400,2,20500],[450,400,3,21000],[500,500,2,22000],[450,400,4,27000],[450,400,5,24000]];
+var SZ1=[[180,220,2,13000],[300,350,2,14000],[300,600,2,15000],[400,450,2,16000],[400,500,2,17000],[350,600,2,18000],[300,700,2,19000],[300,800,2,20000],[300,900,2,21000],[400,700,2,22000],[400,800,2,23000],[400,900,2,27000]];
+var SZX=[[220,180,2,13000],[200,200,2,14000],[250,200,2,15000],[220,180,4,16000],[250,250,2,16500],[300,250,2,17500],[320,285,2,18500],[320,285,3,19500],[450,400,2,20500],[450,400,3,21000],[500,500,2,22000],[450,400,4,23000],[450,400,5,24000]];
 var SZD=[[220,180,2,13000],[250,200,2,14500],[250,250,2,16000],[300,250,2,17000],[450,400,2,18500],[450,400,3,20000],[500,500,2,21000],[450,400,4,22500],[450,400,5,24000]];
 function szl(a){return a.l||(a[0]/10+"×"+a[1]/10+" cm · "+a[2]+" mm")}
 function szp(a){if(a.p!=null)return a.p;if(a[3])return a[3];return Math.max(3000,Math.round(a[0]*a[1]/100*3.2/500)*500)+(a[2]-2)*1000}
 function ssel(x){return sel[x.id]!=null?sel[x.id]:(x.sd||0)}
 var P=[
-{id:2,c:"souris",n:"Attack Shark X3",d:"Souris sans fil 49 g PAW3395",pr:42000,cols:[{n:"Orange",p:42000,im:"x3o"},{n:"Rouge motifs",p:42000,im:"x3r"},{n:"Noir motifs",p:42000,im:"x3b"},{n:"Blanc motifs",p:42000,im:"x3w"},{n:"Noir",p:42000,im:"x3k"},{n:"Blanc",p:42000,im:"x3u"},{n:"Violet",p:42000,im:"x3v"}]},
+{id:2,c:"souris",n:"Attack Shark X3",d:"Souris sans fil 49 g PAW3395",pr:30000,cols:[{n:"Orange",p:30000,im:"x3o"},{n:"Rouge motifs",p:30000,im:"x3r"},{n:"Noir motifs",p:30000,im:"x3b"},{n:"Blanc motifs",p:30000,im:"x3w"},{n:"Noir",p:30000,im:"x3k"},{n:"Blanc",p:30000,im:"x3u"},{n:"Violet",p:30000,im:"x3v"}]},
 {id:7,c:"souris",n:"VXE Dragonfly R1",d:"Souris sans fil PAW3395 Bluetooth 2.4G",pr:45000,cols:[{n:"R1 SE Plus (noir)",p:45000,im:"r1b"},{n:"R1 Pro MAX (blanc)",p:45000,im:"r1w"}]},
 {id:3,c:"clavier",n:"AULA F75",d:"Clavier mécanique RGB 75 %",pr:88000,cols:[{n:"Bleu dégradé",p:83500,im:"f1"},{n:"Violet blanc bleu",p:80000,im:"f2"},{n:"Noir (Thunder Black)",p:77500,im:"f3"},{n:"Vert cèdre",p:77500,im:"f4"}]},
 {id:4,c:"clavier",n:"AULA HERO 68HE",d:"Clavier magnétique Rapid Trigger",pr:80000,cols:[{n:"Rouge contour",p:80000,im:"h1"},{n:"Rose",p:80000,im:"hp"},{n:"Violet",p:80000,im:"hv"},{n:"Noir",p:80000,im:"hk"}]},
-{id:12,c:"clavier",n:"Clavier K61 60 %",d:"Clavier mécanique 61 touches RGB",pr:37500,cols:[{n:"Noir",p:0,im:"k61n"},{n:"Blanc",p:0,im:"k61b"}]},
-{id:5,c:"casque",n:"MCHOSE V9 Pro",d:"Casque sans fil 2.4G Bluetooth 7.1, compatible PS5",pr:55000,cols:[{n:"Noir",p:55000,im:"v9n"},{n:"Blanc bleu",p:55000,im:"v9wb"},{n:"Noir rouge",p:55000,im:"v9nr"},{n:"Rose",p:55000,im:"v9p"}]},
+{id:12,c:"clavier",n:"Clavier K61 60 %",d:"Clavier mécanique 61 touches RGB",pr:23000,cols:[{n:"Noir",p:0,im:"k61n"},{n:"Blanc",p:0,im:"k61b"}]},
+{id:5,c:"casque",n:"MCHOSE V9 Pro",d:"Casque sans fil 2.4G Bluetooth 7.1, compatible PS5",pr:39000,cols:[{n:"Noir",p:39000,im:"v9n"},{n:"Blanc bleu",p:39000,im:"v9wb"},{n:"Noir rouge",p:39000,im:"v9nr"},{n:"Rose",p:39000,im:"v9p"}]},
 {id:8,c:"casque",n:"TANGZU Wan’er SG",d:"Écouteurs intra-auriculaires Hi-Fi, compatibles PS5",pr:10000,cols:[{n:"Noir",p:17000,im:"tz1"},{n:"Bleu avec micro",p:18000,im:"tz3"},{n:"Blanc",p:17000,im:"tz4"}]},
 {id:11,c:"casque",n:"Casque gaming filaire",d:"Casque gaming avec micro jack 3,5 mm",pr:20000,cols:[{n:"Bleu",p:0,im:"hb"},{n:"Rouge",p:0,im:"hr"}]},
 {id:6,c:"tapis",n:"Tapis topographique",d:"Grand tapis de bureau noir",sz:SZ1,cols:[{n:"Lignes grises",p:0,im:"tp1"},{n:"Lignes blanches",p:0,im:"tp3"}]},
 {id:9,c:"tapis",n:"Tapis X-Raypad Equate Plus V2",d:"Tapis gaming X-Raypad",sz:SZX,sd:11,cols:[{n:"Noir",p:0,im:"xr1"},{n:"Rouge",p:0,im:"xr2"},{n:"Rose",p:0,im:"xr3"},{n:"Bleu",p:0,im:"xr4"}]},
 {id:10,c:"tapis",n:"Tapis ATK Dragon japonais",d:"Tapis gaming dragon ATK GEAR",sz:SZD,sd:4,cols:[{n:"Noir",p:0,im:"dg1"},{n:"Blanc",p:0,im:"dg2"},{n:"Gris",p:0,im:"dg3"},{n:"Bleu",p:0,im:"dg4"},{n:"Rouge",p:0,im:"dg5"},{n:"Violet",p:0,im:"dg6"},{n:"Vert",p:0,im:"dg7"},{n:"Orange",p:0,im:"dg8"},{n:"Rose",p:0,im:"dg9"}]},
-{id:13,c:"clavier",n:"Attack Shark 68HE",d:"Clavier magnétique esport 8K RGB",pr:80000,cols:[{n:"Noir",p:0,im:"as68n"},{n:"Blanc",p:0,im:"as68b"}]},
-{id:14,c:"clavier",n:"MAD 60 HE",d:"Clavier magnétique esport MAD 60",pr:72000,cols:[{n:"Blanc RGB",p:0,im:"mad6r"},{n:"Blanc V2",p:0,im:"mad6v"},{n:"Blanc relief Pro",p:0,im:"mad6p"},{n:"Noir 68 touches",p:0,im:"mad68"}]},
-{id:15,c:"souris",n:"Attack Shark X11",d:"Souris sans fil avec base de charge RGB",pr:35500,cols:[{n:"Rouge",p:0,im:"x11r"},{n:"Blanc",p:0,im:"x11w"},{n:"Noir",p:0,im:"x11n"}]},
+{id:13,c:"clavier",n:"Attack Shark 68HE",d:"Clavier magnétique esport 8K RGB",pr:43000,cols:[{n:"Noir",p:0,im:"as68n"},{n:"Blanc",p:0,im:"as68b"}]},
+{id:14,c:"clavier",n:"MAD 60 HE",d:"Clavier magnétique esport MAD 60",pr:35000,cols:[{n:"Blanc RGB",p:0,im:"mad6r"},{n:"Blanc V2",p:0,im:"mad6v"},{n:"Blanc relief Pro",p:0,im:"mad6p"},{n:"Noir 68 touches",p:0,im:"mad68"}]},
+{id:15,c:"souris",n:"Attack Shark X11",d:"Souris sans fil avec base de charge RGB",pr:24000,cols:[{n:"Rouge",p:0,im:"x11r"},{n:"Blanc",p:0,im:"x11w"},{n:"Noir",p:0,im:"x11n"}]},
 {id:26,c:"ecran",n:"Écran gaming KTC",d:"Écran (moniteur) PC gaming KTC, dalle IPS 120 Hz, noir, avec son pied",pr:105000,cols:[{n:"Noir",p:0,im:"ktc"}]},
 {id:16,c:"manette",n:"Contrôle Freak",d:"Rehausseurs de joysticks pour manette (la paire)",pr:4500,cols:[{n:"Blanc",p:0,im:"kf1"},{n:"Violet",p:0,im:"kf2"},{n:"Noir",p:0,im:"kf3"}]},
 {id:25,c:"manette",n:"Pack Manette PS5",d:"Skin cover PS5 + Contrôle Freak + Precision Ring, les 3 ensemble",pr:14750,kit:["Skin cover manette PS5","Contrôle Freak","Precision Ring Mixte"],sz:[{l:"Blanc (Contrôle Freak)"},{l:"Violet (Contrôle Freak)"},{l:"Noir (Contrôle Freak)"}],sd:2,cols:[{n:"Camo noir",p:0,im:"pk_camo_noir"},{n:"Noir relief",p:0,im:"pk_noir_relief"},{n:"Bird",p:0,im:"pk_bird"},{n:"Bomb",p:0,im:"pk_bomb"},{n:"Rainbow",p:0,im:"pk_rainbow"},{n:"Camo gris",p:0,im:"pk_camo_gris"},{n:"Octopus",p:0,im:"pk_octopus"}]},
@@ -306,6 +306,7 @@ if(gone)setTimeout(function(){sht({ic:"🎮",t:"Skin et Precision Ring : en pack
 }
 function enter(){
 fixState();
+try{hidCart()}catch(e){}
 $("gate").style.display="none";document.body.style.overflow="";
 try{build()}catch(e){try{rvObs();twScan()}catch(x){}}
 packsR();shipR();render();acctR();infoR();chipsR();tab("shop");try{hashR()}catch(e){}setTimeout(function(){try{rvLoad()}catch(e){}},1200);
@@ -315,6 +316,10 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&am
 function wa(t){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(t)}
 var PA=null;/* Skin (18) et Precision Ring (17) ne se vendent plus seuls : seulement dans le Pack Manette PS5 (25), rayon manette (28/12/2026) */
 var OLDP={17:25,18:25};function kitN(x,i,s){return x.n+" ("+x.kit[0]+" "+x.cols[i].n+" + "+x.kit[1]+" "+szl(x.sz[s]).split(" (")[0]+" + "+x.kit[2]+")"}
+/* Produits « Retirés du site » dans admin.html (28/12/2026) : HID = leurs id. Ils ne doivent apparaître nulle part : À la une, packs, favoris, idées du panier, liens. */
+var HID={};function vis(id){return !!pr(id)&&!HID[id]}function pkOk(pk){return !!pk&&pk.items.every(function(it){return vis(it.p)})}
+function goneMsg(){sht({ic:"i",t:"Ce produit n’est plus en vente",s:"Regarde les autres produits du rayon",ms:4000})}
+function hidCart(){var g=0;Object.keys(cart).forEach(function(k){var o=cart[k];if(o&&(o.pk?!pkOk(pkById(o.pk)):HID[o.id])){delete cart[k];g=1}});if(g){save();setTimeout(function(){sht({ic:"🛒",t:"Ton panier a changé",s:"Un produit qui n’est plus en vente a été retiré",ms:6000,b:[["Voir mon panier",function(){tab("cart")}],["OK"]]})},2500)}}
 function pr(id){return (PA||P).filter(function(x){return x.id==id})[0]}
 function price(x,i,s){return x.pr!=null?x.pr:(x.sz?szp(x.sz[s]):x.cols[i].p)}
 function f(n){return n.toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+" FCFA"}
@@ -411,7 +416,7 @@ function arrGo(){var c=ARR;ARR="";if(c)setTimeout(function(){var v=$("v-shop"),e
 function rayGo(c){if(!$("s-"+c)&&vwM!="all")return;tab("shop");if(vwM=="all"&&c!="cartes")setVw("cat");if(!$("s-"+c))return;var n=0,ev=["touchstart","wheel","mousedown","keydown"],fin=function(){clearInterval(t);ev.forEach(function(x){window.removeEventListener(x,fin)})},t;
 function pos(){var e=$("s-"+c);if(!e||curP||e.offsetParent===null||n++>30)return fin();if(busy())return;var d=e.getBoundingClientRect().top-86;if(Math.abs(d)>4)window.scrollTo({top:window.scrollY+d,behavior:"instant"})}
 ev.forEach(function(x){window.addEventListener(x,fin,{passive:true})});t=setInterval(pos,130);pos()}
-function openP(id){id=OLDP[id]||id;
+function openP(id){id=OLDP[id]||id;if(id&&HID[id]){goneMsg();if(curP){openP(0);return}var hx=pr(id);ARR="";if(hx)setTimeout(function(){rayGo(hx.c)},80);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}return}
 var ov=$("dov");
 if(!id){ov.classList.remove("on");curP=0;recR();arrGo();if(/^#p=/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}return}
 curP=id;try{history.replaceState(null,"","#p="+id)}catch(e){}ov.scrollTop=0;
@@ -575,7 +580,7 @@ var o={id:id,c:String(np.c),n:String(np.n).slice(0,80),d:String(np.d||"").slice(
 if(np.sz&&np.sz.length){o.sz=np.sz.filter(function(z){return z&&z.l&&+z.p>0}).map(function(z){return {l:String(z.l).slice(0,40),p:+z.p}});o.sd=0;if(!o.sz.length)return null}else{o.pr=+np.pr;if(!(o.pr>0))return null}return o}
 function catApply(rows){if(!P0)P0=P.slice();if(!CAT0){CAT0={};P0.forEach(function(x){CAT0[x.id]={pr:x.pr,sp:x.sz?x.sz.map(function(z){return z.p}):null,out:!!x.out,co:x.cols.map(function(c){return !!c.out}),st:STOCK[x.id]}})}
 var H={},NW=[],CF=null;(rows||[]).forEach(function(r){var d=r.d||{};if(+r.id===0){CF=d.cfg||null;return}if(d.hide)H[+r.id]=1;if(+r.id>=1000&&d.np){var o=npMake(+r.id,d.np);if(o)NW.push(o)}});
-PA=P0.concat(NW);P=PA.filter(function(x){return !H[x.id]});try{cfgApply(CF)}catch(e){}
+PA=P0.concat(NW);HID=H;P=PA.filter(function(x){return !H[x.id]});try{cfgApply(CF)}catch(e){}
 P0.forEach(function(x){var o=CAT0[x.id];x.pr=o.pr;if(o.sp)x.sz.forEach(function(z,k){z.p=o.sp[k]});x.out=o.out;x.cols.forEach(function(c,k){c.out=o.co[k]});if(o.st==null)delete STOCK[x.id];else STOCK[x.id]=o.st});
 (rows||[]).forEach(function(r){var x=pr(+r.id),d=r.d||{};if(!x)return;
 if(+d.pr>0&&x.pr!=null)x.pr=+d.pr;
@@ -596,10 +601,12 @@ if(c.sel)["bs","nw","pm"].forEach(function(k){if(Array.isArray(c.sel[k]))SEL[k]=
 if(/^https:\/\/(g\.page|maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+|search\.google\.com|goo\.gl)\//.test(c.grev||""))GREV=c.grev;
 AN.length=0;AN.push("Livraison à Bamako en "+DELAI+" 🚚",FREE>0?"Livraison offerte dès "+f(FREE)+" 🎁":"Cartes cadeaux partout au Mali 🎁");an.forEach(function(t){if(AN.indexOf(t)<0)AN.push(t)});ai=0;try{ann(0);cdTick()}catch(e){}try{if($("v-info")&&$("v-info").innerHTML)infoR();if($("v-faq")&&$("v-faq").innerHTML)faqR()}catch(e){}}
 function garT(j){j=+j;return j==7?"1 semaine":j%7==0&&j<=28?(j/7)+" semaines":j==30?"1 mois":j%30==0&&j<360?(j/30)+" mois":j==365?"1 an":j+" jours"}
-function catLoad(){var c=null;try{c=JSON.parse(localStorage.getItem("ast_cat")||"null")}catch(e){}try{if(c)catApply(c)}catch(e){}
+/* Produits retirés, connus avant que le catalogue soit chargé (écrit par outils/genliens.py depuis outils/retires.json) */
+var RET0=[3,4,7];
+function catLoad(){var c=null;try{c=JSON.parse(localStorage.getItem("ast_cat")||"null")}catch(e){}try{if(c)catApply(c);else{if(!P0)P0=P.slice();PA=P0.slice();RET0.forEach(function(k){HID[k]=1});P=P0.filter(function(x){return !HID[x.id]})}}catch(e){}
 if(!SB_URL||!window.fetch)return;
 fetch(SB_URL+"/rest/v1/catalog?select=id,d",{headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY}}).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(rows){var t=JSON.stringify(rows);if(t==JSON.stringify(c))return;try{localStorage.setItem("ast_cat",t)}catch(e){}catApply(rows);seoLD();
-if($("gate")&&$("gate").style.display=="none"){try{build();packsR();render()}catch(e){}if(curP&&$("dov").classList.contains("on"))try{var st=$("dov").scrollTop;openP(curP);$("dov").scrollTop=st}catch(e){}}}).catch(function(){})}
+if($("gate")&&$("gate").style.display=="none"){try{hidCart();build();packsR();render();acctR()}catch(e){}if(curP&&$("dov").classList.contains("on"))try{var st=$("dov").scrollTop;openP(curP);$("dov").scrollTop=st}catch(e){}}}).catch(function(){})}
 function garH(x){if(x.dg)return "";return '<button type="button" class="garb" onclick="openP(0);openInfo(\'info-gar\')"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Garantie '+GAR.t+'</b> contre les pannes et défauts de fabrication</span><i aria-hidden="true">›</i></button>'}
 function avH(x,i){var q=qty(x);
 if(x.dg)return '<div class="av ok"><i></i><div><b>Disponible tout de suite</b><small>Code envoyé par WhatsApp après paiement</small></div></div>';
@@ -657,7 +664,7 @@ function itemP(l){var s=String(l||"").toLowerCase(),b=null;P.forEach(function(y)
 function selR(){
 function rb(x,t,c){return card(x).replace('<button class="hrt','<span class="rib '+c+'">'+t+'</span><button class="hrt')}
 var po=PROMOS[OFFRE.code],fo=Date.parse(OFFRE.fin);if(po&&fo&&fo<Date.now())po=null;
-var T=[["bs","❤️ Coups de cœur",SEL.bs,"Coup de cœur","rb-bs"],["nw","✨ Nouveautés",SEL.nw,"Nouveau","rb-nw"],["pm","🏷️ Promos",SEL.pm,po?"−"+po.pct+" % code "+OFFRE.code:"Promo","rb-pm"]].filter(function(t){return t[2]&&t[2].some(function(id){return pr(id)})});
+var T=[["bs","❤️ Coups de cœur",SEL.bs,"Coup de cœur","rb-bs"],["nw","✨ Nouveautés",SEL.nw,"Nouveau","rb-nw"],["pm","🏷️ Promos",SEL.pm,po?"−"+po.pct+" % code "+OFFRE.code:"Promo","rb-pm"]].filter(function(t){return t[2]&&t[2].some(vis)});
 var d=new Date(OFFRE.fin),fin=isNaN(d)?"":d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
 var h='<div id="s-sel"><h2 class="ttl">À la une</h2><div class="tabs3" role="tablist">';
 T.forEach(function(t,k){h+='<button type="button" role="tab" class="'+(k?'':'on')+'" aria-selected="'+(k?'false':'true')+'" onclick="selT(\''+t[0]+'\',this)">'+t[1]+'</button>'});
@@ -666,7 +673,7 @@ T.forEach(function(t,k){
 h+='<div class="selp'+(k?'':' on')+'" data-t="'+t[0]+'">';
 if(t[0]=="pm"&&po)h+='<div class="promo3"><div class="p3l"><small>'+esc(OFFRE.txt)+'</small><b><i>−'+po.pct+' %</i> '+(po.first?'sur ta 1<sup>re</sup> commande':'sur ta commande')+'</b><span>'+(fin?'Valable jusqu’au '+fin:'Durée limitée')+' · sur tout le site</span></div><div class="p3r"><button type="button" class="p3c" onclick="cpCode(this)" aria-label="Copier le code '+OFFRE.code+'"><span>Ton code</span><strong>'+OFFRE.code+'</strong><em>Copier</em></button><button type="button" class="btn p3b" onclick="useOffer()">Utiliser le code<span aria-hidden="true">→</span></button></div></div>';
 h+='<div class="car" id="car-'+t[0]+'">';
-t[2].forEach(function(id){var x=pr(id);if(x)h+=rb(x,t[3],t[4])});
+t[2].forEach(function(id){var x=vis(id)&&pr(id);if(x)h+=rb(x,t[3],t[4])});
 h+='</div></div>'});
 return h+'</div>'}
 function selT(t,b){document.querySelectorAll(".tabs3 button").forEach(function(x){var on=x==b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});document.querySelectorAll(".selp").forEach(function(p){p.classList.toggle("on",p.dataset.t==t)})}
@@ -712,11 +719,11 @@ $("cats").innerHTML=h;rvObs();twScan();
 }
 function isOut(x,i){return !!(x.out||x.cols[i].out)}
 var PKONLY={};function pkGo(id){var pk=pkById(id);openP(0);tab("pack");setTimeout(function(){var e=$("pk"+id);if(e)e.scrollIntoView({block:"start",behavior:"smooth"})},150);sht({ic:"i",t:"Vendus ensemble, en pack",s:esc(pk.n)+" · "+f(pkPrice(pk))})}
-function addP(id){if(PKONLY[id]){pkGo(PKONLY[id]);return}var x=pr(id),i=idx[id]||0,s=ssel(x),k=id+"|"+i+"|"+s;if(isOut(x,i))return;cart[k]=cart[k]||{id:id,i:i,s:s,q:0};cart[k].q++;save();render();flyAdd(id,x.cols[i].im?IM[x.cols[i].im]:"");addSh(x,i,s)}
+function addP(id){if(HID[id]){goneMsg();return}if(PKONLY[id]){pkGo(PKONLY[id]);return}var x=pr(id),i=idx[id]||0,s=ssel(x),k=id+"|"+i+"|"+s;if(isOut(x,i))return;cart[k]=cart[k]||{id:id,i:i,s:s,q:0};cart[k].q++;save();render();flyAdd(id,x.cols[i].im?IM[x.cols[i].im]:"");addSh(x,i,s)}
 function chg(k,d){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];save();render()}
 var SHI='<svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 var PK=[
-{id:6,n:"Pack Attack Shark",d:"La X3 de 49 g et le clavier magnétique Attack Shark 68HE, au meilleur prix.",items:[{p:2,i:4},{p:13,kb:1}],pr:107000},
+{id:6,n:"Pack Attack Shark",d:"La X3 de 49 g et le clavier magnétique Attack Shark 68HE, au meilleur prix.",items:[{p:2,i:4},{p:13,kb:1}],pr:null,rm:5000},
 {id:1,n:"Pack AST",d:"Le setup complet : souris, clavier, tapis et casque.",items:[{p:2,i:2},{p:4,kb:1},{p:9,i:0},{p:5,i:0}],pr:null,rm:5000},
 {id:2,n:"Pack Débutant",d:"Tout pour bien commencer : souris, clavier 60 %, tapis et casque.",items:[{p:2,i:1},{p:12,kb:1},{p:10,i:0},{p:11,i:0}],pr:null,rm:5000},
 {id:3,n:"Pack Clavier + Souris",d:"Le duo pour jouer et taper avec précision.",items:[{p:3,kb:1},{p:2,i:0}],pr:null,rm:5000},
@@ -727,9 +734,8 @@ function pkById(id){return PK.filter(function(k){return k.id==id})[0]}
 function pkk(pk){return sel["pk"+pk.id]||0}
 /* Prix d'un pack : pr fixe, sinon somme des produits moins la remise rm. pkOld = prix barré en rouge (old, sinon somme des produits) */
 function pkSum(pk){var t=0;pk.items.forEach(function(it){var x=pr(it.p);t+=price(x,it.i||0,ssel(x))});return t}
-/* Transport (09/12/2026) : hausse ajoutée à chaque produit (PKA, id → montant) ; un pack = anciens prix − remise + 12 000 une seule fois */
-var PKX=12000,PKA={2:12000,7:12000,3:10000,5:10000,14:12000,13:5000,15:7500,8:3000,12:5000};
-function pkPrice(pk){if(pk.pr!=null)return pk.pr;var a=0;pk.items.forEach(function(it){a+=PKA[it.p]||0});return Math.max(0,pkSum(pk)-(pk.rm||0)-a+(a?PKX:0))}
+/* 28/12/2026 : un pack = prix actuels des produits − remise (rm). Suit tout seul les prix changés dans admin.html. */
+function pkPrice(pk){if(pk.pr!=null)return pk.pr;return Math.max(0,pkSum(pk)-(pk.rm||0))}
 function pkOld(pk){var o=pk.old||pkSum(pk);return o>pkPrice(pk)?o:0}
 function isDg(o){return !o.pk&&!!pr(o.id).dg}
 function unit(o){return o.pk?pkPrice(pkById(o.pk)):price(pr(o.id),o.i,o.s)}
@@ -739,7 +745,7 @@ function shrK(id){var k=pkById(id);shr("Regarde ce pack sur AST Store : "+k.n+" 
 var PKP=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Un seul colis, une seule livraison','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Produits choisis pour aller ensemble','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="12" cy="16" r="3"/></svg>Couleur du clavier au choix'];
 function packsR(){
 var h='<header class="pkhd"><div class="ttl">Nos packs</div><p class="gcs">Des setups complets, prêts à jouer.</p><ul class="pkps">'+PKP.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul></header><div class="pkgr">';
-PK.forEach(function(pk,n){
+PK.filter(pkOk).forEach(function(pk,n){
 var kb=pkk(pk),imgs="",lines="",sw="",kx=null,kc="";
 pk.items.forEach(function(it){
 var x=pr(it.p),c=x.cols[it.kb?kb:(it.i||0)];
@@ -767,7 +773,7 @@ function setTheme(t){}
 function togFav(id){var on=!fav[id];if(on)fav[id]=1;else delete fav[id];upd(id);save();acctR();var x=pr(id),c=x&&x.cols[idx[id]||0];sht(on?{im:c&&c.im?IMT[c.im]||IM[c.im]:"",t:"♥ Ajouté à tes favoris",s:x?esc(x.n):"",m:uid?"On te prévient s’il baisse de prix":"Connecte-toi pour être prévenu des baisses de prix",b:[["Voir mes favoris",favGo],["Continuer"]]}:{ic:"♡",t:"Retiré de tes favoris",s:x?esc(x.n):""})}
 function favGo(){try{openP(0)}catch(e){}tab("acct");setTimeout(function(){var h=$("favs");if(h)h.scrollIntoView({block:"start"})},60)}
 function favH(){
-var ids=Object.keys(fav).filter(function(k){return fav[k]&&pr(+k)});
+var ids=Object.keys(fav).filter(function(k){return fav[k]&&vis(+k)});
 var h='<h2 class="s" id="favs">❤️ Mes favoris</h2>';
 if(!ids.length)return h+'<div class="box"><small>Touchez le cœur sur un produit pour le garder ici.</small></div>';
 h+='<div class="box">';
@@ -781,8 +787,8 @@ if(!ks.length){el.innerHTML="";return}
 var have={};ks.forEach(function(k){var o=cart[k];if(o.pk){have.souris=have.clavier=have.tapis=have.casque=1}else have[pr(o.id).c]=1});
 var picks={souris:2,clavier:3,tapis:9,casque:5},h="",n=0;
 ["souris","clavier","tapis","casque"].forEach(function(c){
-if(have[c]||n>=3)return;n++;
-var x=pr(picks[c]),i=idx[x.id]||0;
+if(have[c]||n>=3)return;
+var x=vis(picks[c])?pr(picks[c]):P.filter(function(y){return y.c==c&&!y.out})[0];if(!x)return;n++;var i=idx[x.id]||0;
 h+='<div class="sg"><img src="'+IM[x.cols[i].im]+'" alt=""><div><b>'+x.n+'</b><br><span class="pr">'+pf(price(x,i,ssel(x)),x)+'</span></div><button class="btn" onclick="addP('+x.id+')">+ Ajouter</button></div>';
 });
 el.innerHTML=h?'<h3 class="sgt">✨ Complète ton setup</h3><div class="box">'+h+'</div>':"";
@@ -1173,7 +1179,7 @@ var cats=[["souris","🖱️","Souris","Légères, sans fil, précises"],["clavi
 cats.forEach(function(x,i){c+='<div class="tl rv '+(i%2?'r':'l')+'" onclick="go(\''+x[0]+'\')"><span class="tli"><img class="cth" src="img/cat/'+x[0]+'.webp" alt="'+x[2]+' gaming" loading="lazy" decoding="async"></span><h3>'+x[2]+'</h3><p>'+x[3]+'</p></div>'});
 var wd="Souris — Claviers — Tapis — Casques — Souris — Claviers — ",pr=["x3r","tz1","x3w","hb","x3o","tz3","x3b","hr"],sp="";
 pr.forEach(function(k){sp+=cimg(k)});
-el.innerHTML='<section class="hero2"><h1 class="hl">Du matériel gaming pour tous les joueurs.</h1><p class="hs">Souris, claviers, casques et tapis livrés au Mali.</p><div class="hc"><button class="btn" onclick="$(\'qn\').scrollIntoView({behavior:\'smooth\'})">Découvrir la boutique</button></div><div class="pxs sb"><span class="sbg"></span><img class="sb1" src="img/x3/kb68.webp" alt="Clavier Attack Shark 68HE" loading="lazy" decoding="async" onclick="openP(13)"><img class="sb2" src="img/x3/r1b.webp" alt="Souris VXE Dragonfly R1" loading="lazy" decoding="async" onclick="openP(7)"></div></section><div class="lg l5">'+c+'</div>';
+el.innerHTML='<section class="hero2"><h1 class="hl">Du matériel gaming pour tous les joueurs.</h1><p class="hs">Souris, claviers, casques, écrans et tapis livrés à Bamako.</p><div class="hc"><button class="btn" onclick="$(\'qn\').scrollIntoView({behavior:\'smooth\'})">Découvrir la boutique</button></div><div class="pxs sb"><span class="sbg"></span><img class="sb1" src="img/x3/kb68.webp" alt="Clavier Attack Shark 68HE" loading="lazy" decoding="async" onclick="openP(13)"><img class="sb2" src="img/x3/x3kp.webp" alt="Souris Attack Shark X3" loading="lazy" decoding="async" onclick="openP(2)"></div></section><div class="lg l5">'+c+'</div>';
 var why=[FREE>0?["🚚","Livraison offerte","dès "+f(FREE)+" d’achat"]:["🚚","Livraison à Bamako","Frais : "+f(FRAIS[1])],["🧡","Orange Money","Paiement simple et sûr"],["💬","WhatsApp","On confirme chaque commande"]],w="";
 why.forEach(function(x,i){w+='<div class="tl rv '+(i%2?'r':'l')+'"><span class="tli">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'});
 $("why").innerHTML='<h2 class="ttl" style="margin-top:56px">Pourquoi AST Store</h2><div class="lg l3">'+w+'</div>'+avisH();
