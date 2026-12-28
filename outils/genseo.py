@@ -64,7 +64,7 @@ CAT = [
    "Livraison à Bamako, paiement " + PAYE + "."]),
  ("manette", "accessoires-manette-ps5-mali", "Accessoires manette PS5 au Mali", "Accessoires manette au Mali",
   "Accessoires pour manette PS5 au Mali : rehausseurs de joysticks, anneaux de précision, housses en silicone. Petits prix en FCFA, livraison à Bamako.",
-  ["Petits accessoires pour améliorer ta prise en main et ta précision à la manette : rehausseurs de joysticks, anneaux de précision et housses en silicone.",
+  ["Des accessoires pour améliorer ta prise en main et ta précision à la manette : les Contrôle Freak (rehausseurs de joysticks) seuls, ou le Pack Manette PS5 avec la housse en silicone, les Contrôle Freak et les anneaux Precision Ring.",
    "Parfait en complément d’une commande ou en cadeau. Paiement " + PAYE + ", livraison à Bamako."]),
  ("cartes", "carte-playstation-mali", "Cartes PlayStation, V-Bucks et cadeaux au Mali", "Cartes cadeaux au Mali",
   "Cartes PlayStation Store, V-Bucks Fortnite, Apple et Google Play au Mali, payées par " + PAYE + ". Code numérique envoyé sur WhatsApp.",

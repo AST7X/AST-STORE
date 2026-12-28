@@ -616,7 +616,7 @@ P.onchange=opts;C.onchange=S.onchange=function(){var x=ocX(d);U.value=ocPrice(x,
 d.querySelector(".npx").onclick=function(){d.remove();ocTot()};$("ocL").appendChild(d);opts()}
 function ocX(d){var id=+d.querySelector('[data-f=p]').value;return CP.filter(function(x){return x.id==id})[0]}
 function ocLines(){return [].map.call($("ocL").children,function(d){var x=ocX(d),i=+d.querySelector('[data-f=c]').value||0,k=+d.querySelector('[data-f=s]').value||0,q=Math.max(1,Math.round(+d.querySelector('[data-f=q]').value||1)),u=Math.max(0,Math.round(+d.querySelector('[data-f=u]').value||0)),l=x.n;
-if(x.cols[0].im&&!x.dg)l+=" – "+x.cols[i].n;if(x.sz)l+=" – "+ocSzl(x.sz[k]);return {x:x,q:q,u:u,txt:q+" x "+l+" = "+f(q*u),dg:!!x.dg}})}
+if(x.cols[0].im&&!x.dg)l+=" – "+x.cols[i].n;if(x.sz)l+=" – "+ocSzl(x.sz[k]);if(x.kit)l=x.n+" ("+x.kit[0]+" "+x.cols[i].n+" + "+x.kit[1]+" "+ocSzl(x.sz[k]).split(" (")[0]+" + "+x.kit[2]+")";return {x:x,q:q,u:u,txt:q+" x "+l+" = "+f(q*u),dg:!!x.dg}})}
 function ocTot(){var L=ocLines(),sub=L.reduce(function(a,l){return a+l.q*l.u},0),fe=Math.max(0,Math.round(+$("ocF").value||0)),rd=Math.max(0,Math.round(+$("ocR").value||0)),t=Math.max(0,sub+fe-rd);$("ocTot").textContent=f(t);$("ocSub").textContent=L.length?"Produits "+f(sub)+" + livraison "+f(fe)+(rd?" − réduction "+f(rd):""):"";return {L:L,sub:sub,fe:fe,rd:rd,t:t}}
 function ocAcc(){var e=$("ocE").value.trim().toLowerCase(),a=(window.AC||[]).filter(function(x){return (x.email||"").toLowerCase()==e})[0];$("ocEm").textContent=e?(a?"✓ Compte trouvé : "+(a.name||a.email)+" (la commande apparaîtra dans son compte)":"Aucun compte avec cet e-mail : la commande sera enregistrée sans compte."):"";
 if(a){if(!$("ocN").value.trim()&&a.name)$("ocN").value=a.name;if(!$("ocT").value.trim()&&a.tel)$("ocT").value=a.tel}return a}
@@ -731,7 +731,7 @@ $("cL").innerHTML=h||'<small>Aucun produit.</small>';
 [].forEach.call($("cL").querySelectorAll("button[data-s]"),function(b){b.onclick=function(){ctSave(b.closest(".ct"),b)}});[].forEach.call($("cL").querySelectorAll("button[data-h]"),function(b){b.onclick=function(){ctHide(b)}});[].forEach.call($("cL").querySelectorAll("button[data-x]"),function(b){b.onclick=function(){npDel(b)}});
 [].forEach.call($("cL").querySelectorAll("button[data-r]"),function(b){b.onclick=async function(){var id=+b.closest(".ct").getAttribute("data-id");if(!confirm("Remettre les prix et le stock d’origine du site pour ce produit ?"))return;b.disabled=true;var r=await sb.from("catalog").delete().eq("id",id).select("id");b.disabled=false;if(r.error){ctSay("Non retiré : "+esc(r.error.message),false);return}delete CR[id];ctSay("Valeurs d’origine remises ✓",true);ctR()}})}
 /* Calcul des prix (10/12/2026) : table privée prod_costs (outils/supabase-calcul-prix.sql). id 0 = {tarif, mg} ; id produit = {ali, kg, mg} */
-var PZ={},PZOK=false,PZW={2:.35,7:.2,3:1.3,4:1,12:.85,5:.7,8:.16,11:.45,6:.55,9:.45,10:.45,13:2,14:1.1,15:.35,16:.03,17:.02,18:.1};
+var PZ={},PZOK=false,PZW={2:.35,7:.2,3:1.3,4:1,12:.85,5:.7,8:.16,11:.45,6:.55,9:.45,10:.45,13:2,14:1.1,15:.35,16:.03,25:.15};
 async function pzLoad(){PZ={};PZOK=false;try{var z=await sb.from("prod_costs").select("id,d");if(!z.error){PZOK=true;(z.data||[]).forEach(function(x){PZ[x.id]=x.d||{}})}}catch(e){}
 var g=PZ[0]||{};$("pzT").value=g.tarif!=null?g.tarif:17000;$("pzM").value=g.mg!=null?g.mg:25;if(!PZOK)$("pzS").innerHTML='<span class="bad">Calcul non activé : lance outils/supabase-calcul-prix.sql.</span>'}
 function pzG(){return {t:Math.max(0,+$("pzT").value||0),m:Math.max(0,+$("pzM").value||0)}}

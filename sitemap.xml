@@ -60,16 +60,13 @@
     <image:image><image:loc>https://ast-store.com/img/kf1.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/kf2.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/kf3.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/pr_noir_souple.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/pr_gris_dur.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/pr_mixte.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/sk_camo_noir.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/sk_noir_relief.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/sk_bird.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/sk_bomb.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/sk_rainbow.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/sk_camo_gris.webp</image:loc></image:image>
-    <image:image><image:loc>https://ast-store.com/img/sk_octopus.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/pk_camo_noir.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/pk_noir_relief.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/pk_bird.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/pk_bomb.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/pk_rainbow.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/pk_camo_gris.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/pk_octopus.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/gc1.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/gc2.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/gc3.webp</image:loc></image:image>
@@ -151,14 +148,9 @@
     <image:image><image:loc>https://ast-store.com/img/og/mchose-v9-pro.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ast-store.com/p/precision-ring</loc>
+    <loc>https://ast-store.com/p/pack-manette-ps5</loc>
     <lastmod>2026-12-02</lastmod>
-    <image:image><image:loc>https://ast-store.com/img/og/precision-ring.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://ast-store.com/p/skin-cover-manette-ps5</loc>
-    <lastmod>2026-12-02</lastmod>
-    <image:image><image:loc>https://ast-store.com/img/og/skin-cover-manette-ps5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/og/pack-manette-ps5.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ast-store.com/p/tangzu-waner-sg</loc>
@@ -193,37 +185,37 @@
   </url>
   <url>
     <loc>https://ast-store.com/boutique/souris-gaming-bamako</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/clavier-gaming-mali</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/casque-gaming-bamako</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/tapis-de-souris-bamako</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/accessoires-manette-ps5-mali</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ast-store.com/boutique/carte-playstation-mali</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -4,3 +4,8 @@
 /supabase/* / 301
 /_headers / 301
 /_redirects / 301
+# Vendus seulement en pack depuis le 28/12/2026
+/p/precision-ring /p/pack-manette-ps5 301
+/p/precision-ring.html /p/pack-manette-ps5 301
+/p/skin-cover-manette-ps5 /p/pack-manette-ps5 301
+/p/skin-cover-manette-ps5.html /p/pack-manette-ps5 301
