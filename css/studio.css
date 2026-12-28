@@ -1001,3 +1001,6 @@ html[data-skin="studio"] .x3h .x3st b{color:#fff!important;-webkit-text-fill-col
 
 /* 7 catégories (28/12/2026) : les deux dernières tuiles remplissent la ligne sur ordinateur */
 @media(min-width:900px){html[data-skin="studio"] .lg.l5 .tl:nth-child(n+6){grid-column:span 2}html[data-skin="studio"] .lg.l5 .tl:nth-child(n+6) .tli{aspect-ratio:auto;height:176px}html[data-skin="studio"] .lg.l5 .tl:nth-child(n+6) .cth{height:100%;width:100%;object-fit:contain}}
+/* Packs avec écran (28/12/2026) : l'écran en entier, 5 produits = 1 grande photo + 4 */
+.pkv.n5 figure:first-child{grid-column:1/-1;aspect-ratio:2/1}
+.pkv .f-ecran{background:#fff}.pkv .f-ecran img{object-fit:contain}
