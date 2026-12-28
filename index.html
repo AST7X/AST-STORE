@@ -723,15 +723,15 @@ function addP(id){if(HID[id]){goneMsg();return}if(PKONLY[id]){pkGo(PKONLY[id]);r
 function chg(k,d){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];save();render()}
 var SHI='<svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 var PK=[
-{id:10,n:"Pack Setup Complet",d:"Tout ton bureau gaming d’un coup : écran 24″ 144 Hz, souris, clavier, tapis et casque.",items:[{p:26,i:0},{p:2,i:4},{p:12,kb:1},{p:10,i:0},{p:11,i:0}],pr:null,rm:5000},
-{id:9,n:"Pack Écran + Clavier + Souris",d:"L’essentiel pour jouer : écran 24″ 144 Hz, souris sans fil et clavier RGB.",items:[{p:26,i:0},{p:2,i:4},{p:12,kb:1}],pr:null,rm:5000},
-{id:8,n:"Pack Écran + Souris",d:"Une image fluide en 144 Hz et une souris légère de 49 g.",items:[{p:26,i:0},{p:2,i:4}],pr:null,rm:5000},
-{id:6,n:"Pack Attack Shark",d:"La X3 de 49 g et le clavier magnétique Attack Shark 68HE, au meilleur prix.",items:[{p:2,i:4},{p:13,kb:1}],pr:null,rm:5000},
-{id:1,n:"Pack AST",d:"Le setup complet : souris, clavier, tapis et casque.",items:[{p:2,i:2},{p:4,kb:1},{p:9,i:0},{p:5,i:0}],pr:null,rm:5000},
-{id:2,n:"Pack Débutant",d:"Tout pour bien commencer : souris, clavier 60 %, tapis et casque.",items:[{p:2,i:1},{p:12,kb:1},{p:10,i:0},{p:11,i:0}],pr:null,rm:5000},
-{id:3,n:"Pack Clavier + Souris",d:"Le duo pour jouer et taper avec précision.",items:[{p:3,kb:1},{p:2,i:0}],pr:null,rm:5000},
-{id:4,n:"Pack Souris + Tapis",d:"Un capteur précis et une glisse parfaite.",items:[{p:2,i:3},{p:9,i:0}],pr:null,rm:5000},
-{id:5,n:"Pack Pro",d:"Le haut de gamme : R1 Pro MAX, HERO 68HE, tapis dragon et casque V9 Pro.",items:[{p:7,i:1},{p:4,kb:1},{p:10,i:0},{p:5,i:0}],pr:null,rm:5000}
+{id:10,n:"Pack Setup Complet",d:"Tout ton bureau gaming d’un coup : écran 24″ 144 Hz, souris, clavier, tapis et casque.",items:[{p:26,i:0},{p:2,i:4},{p:12,kb:1},{p:10,i:0},{p:11,i:0}],pr:null,rm:0},
+{id:9,n:"Pack Écran + Clavier + Souris",d:"L’essentiel pour jouer : écran 24″ 144 Hz, souris sans fil et clavier RGB.",items:[{p:26,i:0},{p:2,i:4},{p:12,kb:1}],pr:null,rm:0},
+{id:8,n:"Pack Écran + Souris",d:"Une image fluide en 144 Hz et une souris légère de 49 g.",items:[{p:26,i:0},{p:2,i:4}],pr:null,rm:0},
+{id:6,n:"Pack Attack Shark",d:"La X3 de 49 g et le clavier magnétique Attack Shark 68HE, de la même marque.",items:[{p:2,i:4},{p:13,kb:1}],pr:null,rm:0},
+{id:1,n:"Pack AST",d:"Le setup complet : souris, clavier, tapis et casque.",items:[{p:2,i:2},{p:4,kb:1},{p:9,i:0},{p:5,i:0}],pr:null,rm:0},
+{id:2,n:"Pack Débutant",d:"Tout pour bien commencer : souris, clavier 60 %, tapis et casque.",items:[{p:2,i:1},{p:12,kb:1},{p:10,i:0},{p:11,i:0}],pr:null,rm:0},
+{id:3,n:"Pack Clavier + Souris",d:"Le duo pour jouer et taper avec précision.",items:[{p:3,kb:1},{p:2,i:0}],pr:null,rm:0},
+{id:4,n:"Pack Souris + Tapis",d:"Un capteur précis et une glisse parfaite.",items:[{p:2,i:3},{p:9,i:0}],pr:null,rm:0},
+{id:5,n:"Pack Pro",d:"Le haut de gamme : R1 Pro MAX, HERO 68HE, tapis dragon et casque V9 Pro.",items:[{p:7,i:1},{p:4,kb:1},{p:10,i:0},{p:5,i:0}],pr:null,rm:0}
 ];
 function pkById(id){return PK.filter(function(k){return k.id==id})[0]}
 function pkk(pk){return sel["pk"+pk.id]||0}
