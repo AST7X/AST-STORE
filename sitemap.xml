@@ -57,6 +57,7 @@
     <image:image><image:loc>https://ast-store.com/img/x11r.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/x11w.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/x11n.webp</image:loc></image:image>
+    <image:image><image:loc>https://ast-store.com/img/ktc.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/kf1.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/kf2.webp</image:loc></image:image>
     <image:image><image:loc>https://ast-store.com/img/kf3.webp</image:loc></image:image>
@@ -133,6 +134,11 @@
     <image:image><image:loc>https://ast-store.com/img/og/clavier-k61-60.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://ast-store.com/p/ecran-gaming-ktc</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://ast-store.com/img/og/ecran-gaming-ktc.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://ast-store.com/p/controle-freak</loc>
     <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://ast-store.com/img/og/controle-freak.jpg</image:loc></image:image>
@@ -203,6 +209,12 @@
   </url>
   <url>
     <loc>https://ast-store.com/boutique/tapis-de-souris-bamako</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ast-store.com/boutique/ecran-gaming-bamako</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

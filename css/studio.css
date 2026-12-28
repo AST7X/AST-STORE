@@ -998,3 +998,6 @@ html[data-skin="studio"] .x3h .x3st b{color:#fff!important;-webkit-text-fill-col
 }
 /* Panier avec seulement des cartes cadeaux : pas de ville, d'adresse ni de texte de livraison (26/12/2026) */
 #shipbox.dgo .fvl,#shipbox.dgo #f-adr,#shipbox.dgo #adrl,#shipbox.dgo #adrsv,#shipbox.dgo .shi{display:none}
+
+/* 7 catégories (28/12/2026) : les deux dernières tuiles remplissent la ligne sur ordinateur */
+@media(min-width:900px){html[data-skin="studio"] .lg.l5 .tl:nth-child(n+6){grid-column:span 2}html[data-skin="studio"] .lg.l5 .tl:nth-child(n+6) .tli{aspect-ratio:auto;height:176px}html[data-skin="studio"] .lg.l5 .tl:nth-child(n+6) .cth{height:100%;width:100%;object-fit:contain}}

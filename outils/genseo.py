@@ -62,6 +62,10 @@ CAT = [
   "Tapis de souris gaming à Bamako, plusieurs tailles et épaisseurs : X-Raypad Equate Plus V2, ATK Dragon japonais, tapis topographique. Dès 13 000 FCFA.",
   ["Grands tapis de bureau et tapis gaming en plusieurs tailles et épaisseurs. Le prix dépend de la taille choisie : plus le tapis est grand ou épais, plus il coûte.",
    "Livraison à Bamako, paiement " + PAYE + "."]),
+ ("ecran", "ecran-gaming-bamako", "Écrans gaming à Bamako", "Écran gaming au Mali",
+  "Écran PC gaming KTC à Bamako. Prix en FCFA, commande sur WhatsApp, livraison à Bamako, paiement " + PAYE + ".",
+  ["Un écran gaming pour compléter ton setup PC, livré avec son pied.",
+   "Une question sur la taille ou la fréquence ? Écris-nous sur WhatsApp avant de commander. Paiement " + PAYE + ", livraison à Bamako."]),
  ("manette", "accessoires-manette-ps5-mali", "Accessoires manette PS5 au Mali", "Accessoires manette au Mali",
   "Accessoires pour manette PS5 au Mali : rehausseurs de joysticks, anneaux de précision, housses en silicone. Petits prix en FCFA, livraison à Bamako.",
   ["Des accessoires pour améliorer ta prise en main et ta précision à la manette : les Contrôle Freak (rehausseurs de joysticks) seuls, ou le Pack Manette PS5 avec la housse en silicone, les Contrôle Freak et les anneaux Precision Ring.",
@@ -74,7 +78,7 @@ CAT = [
 
 # Bouton du bas : ouvre la boutique directement au bon rayon (/#rayon=…), jamais en haut de l'accueil
 CHOIX = {"souris": "Choisir ma souris", "clavier": "Choisir mon clavier", "casque": "Choisir mon casque",
-         "tapis": "Choisir mon tapis", "manette": "Choisir mes accessoires", "cartes": "Choisir ma carte"}
+         "tapis": "Choisir mon tapis", "ecran": "Choisir mon écran", "manette": "Choisir mes accessoires", "cartes": "Choisir ma carte"}
 
 PAGE = """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
