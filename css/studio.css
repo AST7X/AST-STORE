@@ -1103,3 +1103,25 @@ html[data-skin="studio"] body .box{margin-bottom:var(--e3)}
   html[data-skin="studio"] body .lg.lg.l3 .tl.rv.rv{padding:var(--e4)}
 }
 @media(max-width:349px){:root{--e4:13px}html[data-skin="studio"] body #cd#cd #cd-t small{white-space:normal}}
+/* Cartes sur les mêmes lignes (29/12/2026, demande du client) : photo, nom, coloris, taille, prix et bouton à la même hauteur sur toute la rangée.
+   - largeur de la photo écrite en clair : Safari calculait la hauteur sans enlever les marges (bande grise sous la photo) ;
+   - effet « souris au-dessus » seulement avec une vraie souris : sur iPhone il restait bloqué et la carte remontait de 6 px ;
+   - un produit sans taille montre sa petite description à la place de la liste, seulement si un voisin a une liste ;
+   - nom sur 2 lignes chez un voisin : même place réservée (nmFit() dans index.html). */
+html[data-skin="studio"] body .pc .pi{align-self:center;width:calc(100% - 16px);margin-left:0;margin-right:0;flex:0 0 auto}
+@media(hover:none){
+  html[data-skin="studio"] body .pc:hover{transform:none;border-color:var(--ln);box-shadow:none}
+  html[data-skin="studio"] body .pc:hover .sl1 img,html[data-skin="studio"] body .pc:hover .pi img{transform:none}
+}
+@media(max-width:899px){
+  html[data-skin="studio"] body .pc .pi{width:calc(100% - 10px)}
+  html[data-skin="studio"] body .car:not(.wrap),html[data-skin="studio"] body .car.wrap{align-items:stretch}
+  html[data-skin="studio"] body .pc .sws{order:1}
+  html[data-skin="studio"] body .pc .sel,html[data-skin="studio"] body .pc .atr{order:2}
+  html[data-skin="studio"] body .pc .bt{order:3}
+  html[data-skin="studio"] body .car:has(.sw) .sws{min-height:26px}
+  html[data-skin="studio"] body .car .pc .sel{height:32px}
+  html[data-skin="studio"] body .car:has(.sel) .pc:not(:has(.sel)) .atr{display:flex!important;align-items:center;height:32px;margin:0;font-size:.72rem;line-height:1.25;overflow:hidden}
+  html[data-skin="studio"] body .tabs3{display:flex}
+  html[data-skin="studio"] body .tabs3 button{flex:1 1 auto;padding:var(--e2) var(--e1);font-size:.78rem;white-space:nowrap}
+}
