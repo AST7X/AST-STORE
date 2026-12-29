@@ -1004,3 +1004,102 @@ html[data-skin="studio"] .x3h .x3st b{color:#fff!important;-webkit-text-fill-col
 /* Packs avec écran (28/12/2026) : l'écran en entier, 5 produits = 1 grande photo + 4 */
 .pkv.n5 figure:first-child{grid-column:1/-1;aspect-ratio:2/1}
 .pkv .f-ecran{background:#fff}.pkv .f-ecran img{object-fit:contain}
+
+/* ===== Espaces sur une seule suite (29/12/2026) : 5, 8, 13, 21, 34, 55, 89 (suite de Fibonacci) =====
+   Petit à l'intérieur d'un élément, plus grand entre les blocs. Toute nouvelle marge doit prendre une de ces variables. */
+:root{--e1:5px;--e2:8px;--e3:13px;--e4:21px;--e5:34px;--e6:55px;--e7:89px}
+/* Page et titres */
+html[data-skin="studio"] body .w{padding-left:var(--e4);padding-right:var(--e4)}
+html[data-skin="studio"] body .ttl{margin:var(--e7) 0 var(--e4)}
+html[data-skin="studio"] body #qn{gap:var(--e2)}
+html[data-skin="studio"] body #qn .qb{padding:var(--e2) var(--e3)}
+html[data-skin="studio"] body .srch{gap:var(--e2);margin-bottom:var(--e3)}
+html[data-skin="studio"] body .flt{gap:var(--e2);margin:var(--e3) 0}
+html[data-skin="studio"] body #cd{padding:var(--e4);gap:var(--e3) var(--e4);margin-top:var(--e3);margin-bottom:var(--e3)}
+html[data-skin="studio"] body #cd .cdn{gap:var(--e2)}
+html[data-skin="studio"] body #cd .p3b{padding:var(--e3) var(--e4)}
+/* Cartes produits */
+html[data-skin="studio"] body .car,html[data-skin="studio"] body .car.wrap{gap:var(--e4)}
+html[data-skin="studio"] body .car .pb{gap:var(--e2)}
+html[data-skin="studio"] body .sws{gap:var(--e2)}
+html[data-skin="studio"] body .car .sws{gap:var(--e1)}
+/* Blocs du bas de page */
+html[data-skin="studio"] body .ask{padding:var(--e4);gap:var(--e3)}
+html[data-skin="studio"] body .lg.l3{gap:var(--e3);margin-top:var(--e4)}
+html[data-skin="studio"] body .lg.l5{gap:var(--e3);margin-top:var(--e4);margin-bottom:var(--e4)}
+html[data-skin="studio"] body .lg.l3 .tl.rv{padding:var(--e4);column-gap:var(--e3)}
+html[data-skin="studio"] body .club{padding:var(--e4);column-gap:var(--e4)}
+html[data-skin="studio"] body footer{margin-top:var(--e7)}
+/* Panier */
+html[data-skin="studio"] body h2.s.ckh{margin:var(--e5) 0 var(--e3);gap:var(--e3)}
+html[data-skin="studio"] body #cart,html[data-skin="studio"] body #shipbox,html[data-skin="studio"] body #paybox{padding:var(--e4);margin-bottom:var(--e3)}
+html[data-skin="studio"] body #shipbox{gap:var(--e3)}
+html[data-skin="studio"] body #paybox{gap:var(--e4)}
+html[data-skin="studio"] body #cart .row{gap:var(--e2)}
+html[data-skin="studio"] body #cart .row.ir{gap:var(--e3);padding-top:var(--e3);padding-bottom:var(--e3)}
+html[data-skin="studio"] body #cart .row.tot{padding-top:var(--e3);padding-bottom:var(--e3)}
+html[data-skin="studio"] body #cart .promo{margin-top:var(--e3);gap:var(--e2)}
+html[data-skin="studio"] body #paybox .pyh{gap:var(--e3)}
+html[data-skin="studio"] body #paybox .pya{padding:var(--e4)}
+html[data-skin="studio"] body #paybox .pyn{padding:var(--e3) var(--e4)}
+html[data-skin="studio"] body #sug{margin-top:var(--e5)}
+/* Packs */
+html[data-skin="studio"] body .pkps{gap:var(--e2);margin-top:var(--e3)}
+html[data-skin="studio"] body .pkgr{gap:var(--e4);margin-top:var(--e4)}
+html[data-skin="studio"] body .pkv{gap:var(--e1)}
+html[data-skin="studio"] body .pk2 .pkb{padding:var(--e4) var(--e3) var(--e3);gap:var(--e3)}
+html[data-skin="studio"] body .pki li{padding:var(--e2) 0;gap:var(--e3)}
+html[data-skin="studio"] body .pkk{gap:var(--e2)}
+html[data-skin="studio"] body .pkadd{padding:var(--e3) var(--e4)}
+@media(max-width:899px){
+  html[data-skin="studio"] body .ttl{margin:var(--e6) 0 var(--e3)}
+  html[data-skin="studio"] body .ttl.big{margin-top:var(--e5)}
+  html[data-skin="studio"] body #cats .ttl{margin:var(--e5) 0 0}
+  html[data-skin="studio"] body .srch{margin:var(--e2) 0 var(--e3)}
+  html[data-skin="studio"] body #tru{margin-bottom:var(--e3)}
+  html[data-skin="studio"] body .tabs3{margin-top:var(--e3);margin-bottom:0}
+  /* les cartes commencent pile sous le titre, 8 px entre les deux colonnes */
+  html[data-skin="studio"] body .car:not(.wrap),html[data-skin="studio"] body .car.wrap{gap:var(--e2);padding:var(--e3) 0 var(--e1);scroll-padding-left:0}
+  html[data-skin="studio"] body .car:not(.wrap) .pc{flex:0 0 calc(50% - 4px)}
+  html[data-skin="studio"] body .car.wrap:not(.gcg) .pc{flex:1 1 calc(50% - 4px);max-width:calc(50% - 4px)}
+  html[data-skin="studio"] body .car .pb{padding:var(--e2) var(--e1) var(--e1);gap:var(--e1)}
+  html[data-skin="studio"] body .car .sws{gap:var(--e1)}
+  html[data-skin="studio"] body .pkps{margin-left:calc(-1*var(--e4));margin-right:calc(-1*var(--e4));padding:0 var(--e4)}
+  html[data-skin="studio"] body #cart,html[data-skin="studio"] body #shipbox,html[data-skin="studio"] body #paybox{padding:var(--e3)}
+  html[data-skin="studio"] body #shipbox,html[data-skin="studio"] body #paybox{padding-top:var(--e4);padding-bottom:var(--e4)}
+  html[data-skin="studio"] body #ckbar{gap:var(--e3);padding:var(--e2) var(--e4)}
+  html[data-skin="studio"] body .dsheet>.pb{padding:var(--e3) var(--e4) var(--e4)}
+  html[data-skin="studio"] body .dsheet .bt{margin:var(--e2) calc(-1*var(--e4)) calc(-1*var(--e4));padding:var(--e3) var(--e4) calc(var(--e3) + env(safe-area-inset-bottom,0px))}
+}
+@media(min-width:900px){
+  html[data-skin="studio"] body .car .pc{flex:0 0 calc(25% - 16px)}
+  html[data-skin="studio"] body .dsheet>.pb{padding:var(--e5) var(--e5) var(--e4)}
+  html[data-skin="studio"] body .dsheet .bt{margin:var(--e2) calc(-1*var(--e5)) calc(-1*var(--e4));padding-left:var(--e5);padding-right:var(--e5)}
+  html[data-skin="studio"] body .ask,html[data-skin="studio"] body .club{padding:var(--e5)}
+}
+/* Détails : offre, atouts, champs et boutons sur la même suite */
+html[data-skin="studio"] body #cd#cd{padding:var(--e4);gap:var(--e3) var(--e4);margin-top:var(--e3);margin-bottom:var(--e3)}
+html[data-skin="studio"] body #cd#cd #cd-t{gap:var(--e1) var(--e3)}
+html[data-skin="studio"] body #cd#cd .p3b,html[data-skin="studio"] body #nlb#nlb{padding:var(--e3) var(--e4)}
+html[data-skin="studio"] body .lg.lg.l3 .tl.rv.rv{padding:var(--e4);column-gap:var(--e3)}
+html[data-skin="studio"] body .lg.lg.l3{gap:var(--e3);margin-bottom:var(--e4)}
+html[data-skin="studio"] body .club.club{row-gap:var(--e3)}
+html[data-skin="studio"] body #q#q{padding-top:var(--e3);padding-bottom:var(--e3)}
+html[data-skin="studio"] body #akq#akq,html[data-skin="studio"] body #nlq#nlq{padding:var(--e3) var(--e4)}
+html[data-skin="studio"] body .tabs3 button,html[data-skin="studio"] body #vwt button{padding:var(--e2) var(--e3)}
+html[data-skin="studio"] body .sel,html[data-skin="studio"] body .in{padding-left:var(--e3)}
+html[data-skin="studio"] body #shipbox .in,html[data-skin="studio"] body #shipbox .sel,html[data-skin="studio"] body #pcode#pcode{padding-top:var(--e3);padding-bottom:var(--e3);padding-left:var(--e3)}
+html[data-skin="studio"] body #shs#shs{padding:var(--e3)}
+html[data-skin="studio"] body #paybox .pym{gap:var(--e2);margin-top:0}
+html[data-skin="studio"] body #paybox .papb{padding:var(--e2) var(--e3);margin-top:var(--e2)}
+html[data-skin="studio"] body #paybox .pyn,html[data-skin="studio"] body #paybox .pyf{gap:var(--e3)}
+html[data-skin="studio"] body .trs .trsg{gap:var(--e3)}
+html[data-skin="studio"] body .box{margin-bottom:var(--e3)}
+@media(max-width:899px){
+  html[data-skin="studio"] body #cd#cd{padding:var(--e4) var(--e3)}
+  html[data-skin="studio"] body #cd#cd #cd-t small{letter-spacing:.06em;white-space:nowrap;font-size:.68rem}
+  /* listes qui défilent : jusqu'au bord de l'écran, plus de coupure nette */
+  html[data-skin="studio"] body #qn,html[data-skin="studio"] body .car:not(.wrap),html[data-skin="studio"] body .car.wrap.gcg{margin-left:calc(-1*var(--e4));margin-right:calc(-1*var(--e4));padding-left:var(--e4);padding-right:var(--e4);scroll-padding-left:var(--e4)}
+  html[data-skin="studio"] body .lg.lg.l3 .tl.rv.rv{padding:var(--e4)}
+}
+@media(max-width:349px){:root{--e4:13px}html[data-skin="studio"] body #cd#cd #cd-t small{white-space:normal}}
